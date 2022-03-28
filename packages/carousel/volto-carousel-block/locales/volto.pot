@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Plone\n"
-"POT-Creation-Date: 2021-01-29T12:34:47.097Z\n"
+"POT-Creation-Date: 2022-03-28T12:57:14.431Z\n"
 "Last-Translator: Plone i18n <plone-i18n@lists.sourceforge.net>\n"
 "Language-Team: Plone i18n <plone-i18n@lists.sourceforge.net>\n"
 "MIME-Version: 1.0\n"
@@ -12,3 +12,74 @@ msgstr ""
 "Language-Name: English\n"
 "Preferred-Encodings: utf-8\n"
 "Domain: volto\n"
+
+#: components/schema
+# defaultMessage: Add item
+msgid "Add item"
+msgstr ""
+
+#: components/schema
+# defaultMessage: Carousel
+msgid "Carousel"
+msgstr ""
+
+#: components/schema
+# defaultMessage: Description
+msgid "Description"
+msgstr ""
+
+#: components/schema
+# defaultMessage: Headline
+msgid "Headline"
+msgstr ""
+
+#: components/schema
+# defaultMessage: Hide description
+msgid "Hide description"
+msgstr ""
+
+#: components/schema
+# defaultMessage: Image override
+msgid "Image override"
+msgstr ""
+
+#: components/schema
+# defaultMessage: Item
+msgid "Item"
+msgstr ""
+
+#: components/schema
+# defaultMessage: Items
+msgid "Items"
+msgstr ""
+
+#: components/schema
+# defaultMessage: Items to show
+msgid "Items to show"
+msgstr ""
+
+#: components/Body
+#: components/View
+# defaultMessage: Please choose an existing content as source for this element
+msgid "Please choose an existing content as source for this element"
+msgstr ""
+
+#: components/schema
+# defaultMessage: Settings
+msgid "Settings"
+msgstr ""
+
+#: components/schema
+# defaultMessage: Source
+msgid "Source"
+msgstr ""
+
+#: components/schema
+# defaultMessage: Title
+msgid "Title"
+msgstr ""
+
+#: components/Body
+# defaultMessage: More info
+msgid "moreInfo"
+msgstr ""
