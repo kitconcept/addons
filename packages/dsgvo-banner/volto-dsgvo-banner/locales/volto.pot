@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Plone\n"
-"POT-Creation-Date: 2021-01-29T12:34:47.097Z\n"
+"POT-Creation-Date: 2022-03-30T15:17:21.809Z\n"
 "Last-Translator: Plone i18n <plone-i18n@lists.sourceforge.net>\n"
 "Language-Team: Plone i18n <plone-i18n@lists.sourceforge.net>\n"
 "MIME-Version: 1.0\n"
@@ -12,3 +12,73 @@ msgstr ""
 "Language-Name: English\n"
 "Preferred-Encodings: utf-8\n"
 "Domain: volto\n"
+
+#: components/Banner/Banner
+# defaultMessage: Adjust privacy settings
+msgid "Adjust privacy settings"
+msgstr ""
+
+#: components/Banner/Banner
+# defaultMessage: Agree to all cookies
+msgid "Agree to all cookies"
+msgstr ""
+
+#: components/Banner/Banner
+# defaultMessage: Back
+msgid "Back"
+msgstr ""
+
+#: components/IfConfirm/IfConfirm
+# defaultMessage: Customize Privacy Settings
+msgid "Customize Privacy Settings"
+msgstr ""
+
+#: components/Banner/Banner
+# defaultMessage: Data protection
+msgid "Data protection"
+msgstr ""
+
+#: components/Banner/Banner
+# defaultMessage: Privacy Notice
+msgid "Privacy Notice"
+msgstr ""
+
+#: components/Banner/Banner
+# defaultMessage: Save
+msgid "Save"
+msgstr ""
+
+#: components/Banner/Banner
+# defaultMessage: Technically required
+msgid "Technically required"
+msgstr ""
+
+#: components/Banner/Banner
+# defaultMessage: To
+msgid "To"
+msgstr ""
+
+#: components/Banner/Banner
+# defaultMessage: To give you the best possible user experience, we use cookies on our website. Cookies required for the operation of the site are set automatically. You can also allow other cookies. You can {agree_all_cookies} or {adjust_privacy_settings}.
+msgid "To give you the best possible user experience, we use cookies on our website. Cookies required for the operation of the site are set automatically. You can also allow other cookies. You can {agree_all_cookies} or {adjust_privacy_settings}."
+msgstr ""
+
+#: components/Banner/Banner
+# defaultMessage: Tracking
+msgid "Tracking"
+msgstr ""
+
+#: components/IfConfirm/IfConfirm
+# defaultMessage: You can not view this content at this moment because you have selected to disable {module} cookies in the privacy settings.
+msgid "You can not view this content at this moment because you have selected to disable {module} cookies in the privacy settings."
+msgstr ""
+
+#: components/Banner/Banner
+# defaultMessage: adjust the privacy settings
+msgid "adjust the privacy settings"
+msgstr ""
+
+#: components/Banner/Banner
+# defaultMessage: agree to all cookies
+msgid "agree to all cookies"
+msgstr ""
