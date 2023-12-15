@@ -26,6 +26,11 @@ msgstr "Element hinzufügen"
 msgid "Description"
 msgstr "Beschreibung"
 
+#: components/DotsAndArrows
+# defaultMessage: Go to slide
+msgid "Go to slide"
+msgstr "Gehe zu Slide"
+
 #: components/schema
 # defaultMessage: Headtitle
 msgid "Headtitle"
@@ -46,22 +51,36 @@ msgstr "Element"
 msgid "Items"
 msgstr "Elemente"
 
+#: components/DotsAndArrows
+# defaultMessage: Next slide
+msgid "Next slide"
+msgstr "Nächster Slide"
+
 #: components/DefaultBody
 #: components/View
 # defaultMessage: Please choose an existing content as source for this element
 msgid "Please choose an existing content as source for this element"
 msgstr "Bitte wählen sie einen existierenden Inhalt als Quelle für dieses Element aus"
 
+#: components/DotsAndArrows
+# defaultMessage: Previous slide
+msgid "Previous slide"
+msgstr "Vorheriger Slide"
+
+#: components/DefaultBody
+# defaultMessage: Select target
+msgid "Select target"
+msgstr "Ziel"
+
 #: components/schema
 # defaultMessage: Slider
 msgid "Slider"
 msgstr "Slider"
 
-#: components/DefaultBody
 #: components/schema
-# defaultMessage: Source
-msgid "Source"
-msgstr "Quelle"
+# defaultMessage: Target
+msgid "Target"
+msgstr "Ziel"
 
 #: components/schema
 # defaultMessage: Title
