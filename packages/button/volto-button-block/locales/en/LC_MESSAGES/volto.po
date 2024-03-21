@@ -11,63 +11,63 @@ msgstr ""
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
 
+#. Default: "Inner Alignment"
 #: components/schema
-# defaultMessage: Inner Alignment
 msgid " Inner Alignment"
 msgstr ""
 
+#. Default: "Alignment"
 #: components/schema
-# defaultMessage: Alignment
 msgid "Alignment"
 msgstr ""
 
+#. Default: "Button"
 #: components/Data
 #: components/schema
-# defaultMessage: Button
 msgid "Button Block"
 msgstr ""
 
+#. Default: "Button text"
 #: components/View
-# defaultMessage: Button text
 msgid "Button text"
 msgstr ""
 
+#. Default: "Center"
 #: components/Widgets/AlignWidget
-# defaultMessage: Center
 msgid "Center"
 msgstr ""
 
+#. Default: "Full"
 #: components/Widgets/AlignWidget
-# defaultMessage: Full
 msgid "Full"
 msgstr ""
 
+#. Default: "Left"
 #: components/Widgets/AlignWidget
-# defaultMessage: Left
 msgid "Left"
 msgstr ""
 
+#. Default: "Link"
 #: components/schema
-# defaultMessage: Link
 msgid "Link"
 msgstr ""
 
+#. Default: "Open in a new tab"
 #: components/schema
-# defaultMessage: Open in a new tab
 msgid "Open in a new tab"
 msgstr ""
 
+#. Default: "Right"
 #: components/Widgets/AlignWidget
-# defaultMessage: Right
 msgid "Right"
 msgstr ""
 
+#. Default: "Title"
 #: components/schema
-# defaultMessage: Title
 msgid "Title"
 msgstr ""
 
+#. Default: "Wide"
 #: components/Widgets/AlignWidget
-# defaultMessage: Wide
 msgid "Wide"
 msgstr ""
