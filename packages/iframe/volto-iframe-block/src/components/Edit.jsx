@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { Button, Input, Message } from 'semantic-ui-react';
 
 import { defineMessages, useIntl } from 'react-intl';
 import { Icon, SidebarPortal } from '@plone/volto/components';
@@ -7,7 +6,7 @@ import clearSVG from '@plone/volto/icons/clear.svg';
 import aheadSVG from '@plone/volto/icons/ahead.svg';
 import videoBlockSVG from '@plone/volto/components/manage/Blocks/Video/block-video.svg';
 import IframeView from './View';
-import IframeSidebar from './IframeSidebar';
+import IframeSidebar from './Data';
 
 const messages = defineMessages({
   IframeBlockInputPlaceholder: {
@@ -51,19 +50,19 @@ const IframeEdit = (props) => {
       {data.src ? (
         <IframeView {...props} />
       ) : (
-        <Message>
+        <div>
           <center>
             <img src={videoBlockSVG} alt="" />
             <div className="toolbar-inner">
-              <Input
+              <input
                 onKeyDown={onKeyDownVariantMenuForm}
                 onChange={onChangeUrl}
                 placeholder={placeholder}
                 value={url}
               />
               {url && (
-                <Button.Group>
-                  <Button
+                <div>
+                  <button
                     basic
                     className="cancel"
                     onClick={(e) => {
@@ -72,11 +71,11 @@ const IframeEdit = (props) => {
                     }}
                   >
                     <Icon name={clearSVG} size="30px" />
-                  </Button>
-                </Button.Group>
+                  </button>
+                </div>
               )}
-              <Button.Group>
-                <Button
+              <div>
+                <button
                   basic
                   primary
                   onClick={(e) => {
@@ -85,11 +84,11 @@ const IframeEdit = (props) => {
                   }}
                 >
                   <Icon name={aheadSVG} size="30px" />
-                </Button>
-              </Button.Group>
+                </button>
+              </div>
             </div>
           </center>
-        </Message>
+        </div>
       )}
 
       <SidebarPortal selected={props.selected}>
