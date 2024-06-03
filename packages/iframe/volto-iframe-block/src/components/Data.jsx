@@ -1,6 +1,5 @@
 import React from 'react';
 import { BlockDataForm, Icon } from '@plone/volto/components';
-import { Segment } from 'semantic-ui-react';
 import { defineMessages, useIntl } from 'react-intl';
 import videoSVG from '@plone/volto/icons/videocamera.svg';
 import { IframeBlockSchema } from './schema';
@@ -24,10 +23,10 @@ const IframeSidebar = (props) => {
   return (
     <>
       {!data.src ? (
-        <Segment className="sidebar-metadata-container" secondary>
+        <div className="sidebar-metadata-container" secondary>
           {props.intl.formatMessage(messages.NoIframe)}
           <Icon name={videoSVG} size="100px" color="#b8c6c8" />
-        </Segment>
+        </div>
       ) : (
         <BlockDataForm
           schema={schema}

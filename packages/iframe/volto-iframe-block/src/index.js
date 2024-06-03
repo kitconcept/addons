@@ -1,13 +1,13 @@
 import BlockSettingsSchema from '@plone/volto/components/manage/Blocks/Block/Schema';
-import audioSVG from '@plone/volto/icons/audio.svg';
-import IframeView from './components/Blocks/Iframe/View';
-import IframeEdit from './components/Blocks/Iframe/Edit';
+import applicationSVG from '@plone/volto/icons/application.svg';
+import IframeView from './components/View';
+import IframeEdit from './components/Edit';
 
 const applyConfig = (config) => {
   config.blocks.blocksConfig.iframe = {
     id: 'iframe',
     title: 'Iframe',
-    icon: audioSVG,
+    icon: applicationSVG,
     group: 'common',
     view: IframeView,
     edit: IframeEdit,
