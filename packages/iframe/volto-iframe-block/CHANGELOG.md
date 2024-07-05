@@ -7,3 +7,10 @@
 -->
 
 <!-- towncrier release notes start -->
+
+## 1.0.0-alpha.1 (2024-07-05)
+
+### Breaking
+
+- Update to new setup with volto 18 @jonaspiterek [#1](https://github.com/kitconcept/volto-iframe-block/issue/1)
+- Update boilerplate @jonaspiterek [#3](https://github.com/kitconcept/volto-iframe-block/issue/3)
