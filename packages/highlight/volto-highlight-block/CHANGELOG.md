@@ -8,6 +8,19 @@
 
 <!-- towncrier release notes start -->
 
+## 4.0.0 (2024-07-08)
+
+### Breaking
+
+- Use latest Image upload widget @sneridagh
+
+  Breaking:
+  - The minimum required Volto versions have changed, so check them out in the README. [#9](https://github.com/kitconcept/volto-highlight-block/issue/9)
+
+### Internal
+
+- New setup @sneridagh [#8](https://github.com/kitconcept/volto-highlight-block/issue/8)
+
 ## 3.0.1 (2024-03-23)
 
 ### Internal
