@@ -8,6 +8,12 @@
 
 <!-- towncrier release notes start -->
 
+## 4.1.2 (2024-07-30)
+
+### Internal
+
+- Release after new setup @sneridagh [#0](https://github.com/kitconcept/volto-separator-block/issue/0)
+
 ## 4.1.1 (2024-03-23)
 
 ### Internal
