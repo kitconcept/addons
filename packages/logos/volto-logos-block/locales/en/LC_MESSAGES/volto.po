@@ -11,33 +11,33 @@ msgstr ""
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
 
+#. Default: "Description"
 #: components/Logo/schema
-# defaultMessage: Description
 msgid "Description"
 msgstr ""
 
+#. Default: "It is advised to use a svg graphic."
 #: components/Logo/schema
-# defaultMessage: It is advised to use a svg graphic.
 msgid "It is advised to use a svg graphic."
 msgstr "It is advised to use a svg graphic."
 
+#. Default: "Link"
 #: components/Logo/schema
-# defaultMessage: Link
 msgid "Link"
 msgstr ""
 
+#. Default: "Logo"
 #: components/Logo/Data
 #: components/Logo/schema
-# defaultMessage: Logo
 msgid "Logo"
 msgstr "Logo"
 
+#. Default: "Please choose a logo as source for this element"
 #: components/Logo/View
-# defaultMessage: Please choose a logo as source for this element
 msgid "Please choose a logo as source for this element"
 msgstr "Please choose a logo as source for this element"
 
+#. Default: "Title"
 #: components/Logo/schema
-# defaultMessage: Title
 msgid "Title"
 msgstr ""
