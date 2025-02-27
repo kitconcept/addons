@@ -1,15 +1,15 @@
 import { flattenToAppURL } from '@plone/volto/helpers';
 import config from '@plone/volto/registry';
+import cx from 'classnames';
 import React from 'react';
-import ImageInput from './Image/ImageInput';
 
 const View = (props) => {
-  const { data, isEditMode } = props;
+  const { className, data } = props;
   const Image = config.getComponent({ name: 'Image' }).component;
 
   return (
-    <div className="block banner">
-      {data.url ? (
+    <div className={cx('block banner', className)}>
+      {data.url && (
         <>
           <Image
             src={`${flattenToAppURL(data.url)}/@@images/image`}
@@ -18,12 +18,10 @@ const View = (props) => {
             loading="lazy"
           />
           <div className="text">
-            <p>{data?.text}</p>
-            <p>{data?.additionalText}</p>
+            {data.text && <p>{data?.text}</p>}
+            {data.additionalText && <p>{data?.additionalText}</p>}
           </div>
         </>
-      ) : (
-        isEditMode && <ImageInput {...props} />
       )}
     </div>
   );

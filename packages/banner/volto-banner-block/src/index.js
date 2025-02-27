@@ -1,8 +1,7 @@
-import './theme/main.scss';
-
 import BannerBlockEdit from './components/Edit';
 import BannerBlockView from './components/View';
-import { BannerBlockSchema } from './components/schema';
+import BannerBlockSchema from './components/schema';
+import './theme/main.scss';
 
 import showcaseSVG from '@plone/volto/icons/showcase.svg';
 

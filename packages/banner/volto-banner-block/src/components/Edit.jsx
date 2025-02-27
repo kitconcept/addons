@@ -1,8 +1,11 @@
 import { SidebarPortal } from '@plone/volto/components';
+import { ImageInput } from '@plone/volto/components/manage/Widgets/ImageWidget';
+import { flattenToAppURL } from '@plone/volto/helpers';
 import config from '@plone/volto/registry';
 import React from 'react';
-import BannerSidebar from './Data';
-import View from './View';
+
+import BannerSidebar from '@kitconcept/volto-banner-block/components/Data';
+import View from '@kitconcept/volto-banner-block/components/View';
 
 const Edit = (props) => {
   const {
@@ -15,6 +18,18 @@ const Edit = (props) => {
     onAddBlock,
     disableEnter = false,
   } = props;
+
+  const handleChange = React.useCallback(
+    async (id, image) => {
+      const url = image ? image['@id'] || image : '';
+
+      onChangeBlock(block, {
+        ...data,
+        url: flattenToAppURL(url),
+      });
+    },
+    [onChangeBlock, block, data],
+  );
 
   const handleEnterKey = (e, index) => {
     const isMultipleSelection = e.shiftKey;
@@ -34,7 +49,16 @@ const Edit = (props) => {
         handleEnterKey(e, props.index, props.id, props.blockNode.current)
       }
     >
-      <View {...props} isEditMode />
+      {data.url ? (
+        <View {...props} isEditMode />
+      ) : (
+        <ImageInput
+          onChange={handleChange}
+          block={block}
+          id={block}
+          objectBrowserPickerType={'image'}
+        />
+      )}
       <SidebarPortal selected={selected}>
         <BannerSidebar
           {...props}

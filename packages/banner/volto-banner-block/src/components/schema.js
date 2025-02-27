@@ -1,13 +1,9 @@
 import { defineMessages } from 'react-intl';
 
 const messages = defineMessages({
-  banner: {
+  Banner: {
     id: 'Banner',
     defaultMessage: 'Banner',
-  },
-  Source: {
-    id: 'Source',
-    defineMessage: 'Source',
   },
   AltText: {
     id: 'Alt text',
@@ -18,11 +14,11 @@ const messages = defineMessages({
     defaultMessage: 'Open in a new tab',
   },
   AltTextHint: {
-    id: 'Alt text hint',
+    id: 'Leave empty if the image is purely decorative.',
     defaultMessage: 'Leave empty if the image is purely decorative.',
   },
   AltTextHintLinkText: {
-    id: 'Alt text hint link text',
+    id: 'Describe the purpose of the image.',
     defaultMessage: 'Describe the purpose of the image.',
   },
   Line1: {
@@ -35,45 +31,41 @@ const messages = defineMessages({
   },
 });
 
-export const BannerBlockSchema = ({ formData, intl }) => {
+export const BannerBlockSchema = (props) => {
   return {
-    block: 'banner',
+    block: props.intl.formatMessage(messages.Banner),
     fieldsets: [
       {
         id: 'default',
         title: 'Default',
         fields: [
-          ...(formData?.url ? ['url', 'alt', 'text', 'additionalText'] : []),
+          ...(props.formData?.url ? ['alt', 'text', 'additionalText'] : []),
         ],
       },
     ],
 
     properties: {
-      url: {
-        title: intl.formatMessage(messages.Source),
-        widget: 'url',
-      },
       alt: {
-        title: intl.formatMessage(messages.AltText),
+        title: props.intl.formatMessage(messages.AltText),
         description: (
           <>
             <a
               href="https://www.w3.org/WAI/tutorials/images/decision-tree/"
-              title={intl.formatMessage(messages.openLinkInNewTab)}
+              title={props.intl.formatMessage(messages.openLinkInNewTab)}
               target="_blank"
               rel="noopener noreferrer"
             >
-              {intl.formatMessage(messages.AltTextHintLinkText)}
+              {props.intl.formatMessage(messages.AltTextHintLinkText)}
             </a>{' '}
-            {intl.formatMessage(messages.AltTextHint)}
+            {props.intl.formatMessage(messages.AltTextHint)}
           </>
         ),
       },
       text: {
-        title: intl.formatMessage(messages.Line1),
+        title: propsintl.formatMessage(messages.Line1),
       },
       additionalText: {
-        title: intl.formatMessage(messages.Line2),
+        title: props.intl.formatMessage(messages.Line2),
       },
     },
     required: [],
