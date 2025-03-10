@@ -8,6 +8,13 @@
 
 <!-- towncrier release notes start -->
 
+## 1.0.1 (2025-03-10)
+
+### Internal
+
+- Move to Cookieplone setup. @jnptk [#11](https://github.com/kitconcept/volto-banner-block/issue/11)
+- Update CI. @sneridagh [#13](https://github.com/kitconcept/volto-banner-block/issue/13)
+
 ## 1.0.0 (2024-10-07)
 
 ### Internal
