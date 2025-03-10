@@ -1,15 +1,23 @@
-import { flattenToAppURL } from '@plone/volto/helpers';
+import MaybeWrap from '@plone/volto/components/manage/MaybeWrap/MaybeWrap';
+import { flattenToAppURL } from '@plone/volto/helpers/Url/Url';
 import config from '@plone/volto/registry';
+import cx from 'classnames';
 import React from 'react';
-import ImageInput from './Image/ImageInput';
+
+const LegacyWrapper = (props) => (
+  <div className={cx('block banner', props.className)} style={props.style}>
+    {props.children}
+  </div>
+);
 
 const View = (props) => {
-  const { data, isEditMode } = props;
+  const { data, blocksConfig } = props;
+  const isBlockModelv3 = blocksConfig?.banner?.blockModel === 3;
   const Image = config.getComponent({ name: 'Image' }).component;
 
   return (
-    <div className="block banner">
-      {data.url ? (
+    <MaybeWrap {...props} condition={!isBlockModelv3} as={LegacyWrapper}>
+      {data.url && (
         <>
           <Image
             src={`${flattenToAppURL(data.url)}/@@images/image`}
@@ -18,14 +26,12 @@ const View = (props) => {
             loading="lazy"
           />
           <div className="text">
-            <p>{data?.text}</p>
-            <p>{data?.additionalText}</p>
+            {data.text && <p>{data?.text}</p>}
+            {data.additionalText && <p>{data?.additionalText}</p>}
           </div>
         </>
-      ) : (
-        isEditMode && <ImageInput {...props} />
       )}
-    </div>
+    </MaybeWrap>
   );
 };
 
