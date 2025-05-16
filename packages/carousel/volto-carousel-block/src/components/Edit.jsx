@@ -1,14 +1,17 @@
 import React from 'react';
 import { v4 as uuid } from 'uuid';
-import { map } from 'lodash';
-import View from './View';
-import { SidebarPortal } from '@plone/volto/components';
-import Sidebar from './Sidebar';
+import SidebarPortal from '@plone/volto/components/manage/Sidebar/SidebarPortal';
+import withBlockExtensions from '@plone/volto/helpers/Extensions/withBlockExtensions';
+
+import Sidebar from './Data';
+import CarouselView from './View';
 
 const CarouselEdit = (props) => {
   const { onChangeBlock, block, selected } = props;
+  // create default data so `data.columns` is never undefined.
   const data = {
-    columns: map([1, 2, 3, 4], () => ({ '@id': uuid() })),
+    columns: [1, 2, 3, 4].map(() => ({ '@id': uuid() })),
+    items_to_show: 4,
     ...props.data,
   };
   if (!props.data.columns) {
@@ -17,7 +20,7 @@ const CarouselEdit = (props) => {
 
   return (
     <>
-      <View {...props} isEditMode />
+      <CarouselView {...props} isEditMode />
       <SidebarPortal selected={selected}>
         <Sidebar
           {...props}
@@ -30,4 +33,4 @@ const CarouselEdit = (props) => {
   );
 };
 
-export default CarouselEdit;
+export default withBlockExtensions(CarouselEdit);

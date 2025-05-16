@@ -1,89 +1,107 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Plone\n"
+"Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2017-04-27T19:30:59.079Z\n"
-"PO-Revision-Date: 2016-10-22 16:41-0500\n"
-"Last-Translator: German <plone-i18n@lists.sf.net>\n"
+"POT-Creation-Date: \n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
 "Language: de\n"
-"Language-Team: German <plone-i18n@lists.sf.net>\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
-"MIME-Version: 1.0\n"
-"Language-Code: de\n"
-"Language-Name: Deutsch\n"
-"Preferred-Encodings: utf-8 latin1\n"
-"X-Is-Fallback-For: de-at de-li de-lu de-ch de-de\n"
+"Language-Team: \n"
+"Content-Type: \n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
 
+#. Default: "Add item"
 #: components/schema
-# defaultMessage: Add item
 msgid "Add item"
 msgstr "Element hinzufügen"
 
+#. Default: "Carousel"
 #: components/schema
-# defaultMessage: Carousel
 msgid "Carousel"
-msgstr "Karoussel"
+msgstr "Karussell"
 
+#. Default: "Description"
 #: components/schema
-# defaultMessage: Description
 msgid "Description"
 msgstr "Beschreibung"
 
+#. Default: "Go to slide"
+#: components/DotsAndArrows
+msgid "Go to slide"
+msgstr "Gehe zu Slide"
+
+#. Default: "Headline"
 #: components/schema
-# defaultMessage: Headline
 msgid "Headline"
 msgstr "Überschrift"
 
+#. Default: "Hide description"
 #: components/schema
-# defaultMessage: Hide description
 msgid "Hide description"
-msgstr "Beschreibung ausblenden"
+msgstr "Beschreibung verbergen"
 
+#. Default: "Image override"
 #: components/schema
-# defaultMessage: Image override
 msgid "Image override"
 msgstr "Bild überschreiben"
 
+#. Default: "Item"
 #: components/schema
-# defaultMessage: Item
 msgid "Item"
 msgstr "Element"
 
+#. Default: "Items"
 #: components/schema
-# defaultMessage: Items
 msgid "Items"
 msgstr "Elemente"
 
+#. Default: "Items to show"
 #: components/schema
-# defaultMessage: Items to show
 msgid "Items to show"
 msgstr "Anzuzeigende Elemente"
 
-#: components/Body
-#: components/View
-# defaultMessage: Please choose an existing content as source for this element
-msgid "Please choose an existing content as source for this element"
-msgstr "Bitte wählen sie einen existierenden Inhalt als Quelle für dieses Element aus"
-
+#. Default: "Loop"
 #: components/schema
-# defaultMessage: Settings
+msgid "Loop"
+msgstr ""
+
+#. Default: "Next slide"
+#: components/DotsAndArrows
+msgid "Next slide"
+msgstr "Nächster Slide"
+
+#. Default: "Open in a new tab"
+#: components/schema
+msgid "Open in a new tab"
+msgstr "In neuem Tab öffnen"
+
+#. Default: "Previous slide"
+#: components/DotsAndArrows
+msgid "Previous slide"
+msgstr "Vorheriger Slide"
+
+#. Default: "Settings"
+#: components/schema
 msgid "Settings"
 msgstr "Einstellungen"
 
-#: components/Body
+#. Default: "Source"
 #: components/schema
-# defaultMessage: Source
 msgid "Source"
 msgstr "Quelle"
 
+#. Default: "Target"
 #: components/schema
-# defaultMessage: Title
+msgid "Target"
+msgstr "Ziel"
+
+#. Default: "Title"
+#: components/schema
 msgid "Title"
 msgstr "Titel"
 
-#: components/Body
-# defaultMessage: More info
-msgid "moreInfo"
-msgstr "Mehr Info"
+#. Default: "Kicker"
+#: components/schema
+msgid "kicker"
+msgstr "Kopftitel"
