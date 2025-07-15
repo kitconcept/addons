@@ -152,8 +152,8 @@ const Banner = (props) => {
             <Modal.Content>
               <h2>
                 <FormattedMessage
-                  id="Privacy Notice"
-                  defaultMessage="Privacy Notice"
+                  id="Privacy Notice Change"
+                  defaultMessage="Privacy Notice Change"
                 />
               </h2>
 
