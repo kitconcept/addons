@@ -8,6 +8,12 @@
 
 <!-- towncrier release notes start -->
 
+## 1.1.0 (2025-07-23)
+
+### Feature
+
+- - Update to new setup & make it compatible with Block Model v3 @danalvrz [#5](https://github.com/kitconcept/volto-introduction-block/issue/5)
+
 ## 1.0.0 (2023-06-28)
 
 - Re-release 1.0.0-alpha.1 as 1.0.0. @sneridagh
