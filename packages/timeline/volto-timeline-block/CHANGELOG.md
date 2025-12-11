@@ -7,3 +7,9 @@
 -->
 
 <!-- towncrier release notes start -->
+
+## 1.0.0-alpha.1 (2025-12-11)
+
+### Internal
+
+- Update to latest plone/volto, VLT and improve code. @iFlameing [#1](https://github.com/kitconcept/volto-timeline-block/issue/1)
