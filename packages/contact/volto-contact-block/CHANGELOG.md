@@ -8,4 +8,10 @@
 
 <!-- towncrier release notes start -->
 
+## 1.0.0-alpha.2 (2026-01-29)
+
+### Internal
+
+- Update Makefile to the latest cookieplone standard. @ericof 
+
 ## 1.0.0-alpha.1 (2026-01-28)
