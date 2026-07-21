@@ -7,3 +7,13 @@
 -->
 
 <!-- towncrier release notes start -->
+
+## 1.0.0-alpha.1 (2026-07-21)
+
+### Feature
+
+- Add keyword manager control panel. @jnptk 
+
+### Internal
+
+- Renamed the frontend package from `volto-keywordmanager` to `@kitconcept/volto-keywordmanager`. @ericof
