@@ -48,7 +48,7 @@ Run those of the parts you changed. A change in a `*-core` package needs both ap
 
 | Part | Commands |
 | --- | --- |
-| Volto | in `volto/`: `pnpm lint`, `pnpm prettier`, `pnpm stylelint`, `pnpm typecheck`, `CI=1 pnpm test`, `pnpm build` |
+| Volto | in `volto/`: `pnpm lint`, `pnpm prettier`, `pnpm stylelint`, `pnpm typecheck`, `CI=1 pnpm test`, `pnpm build`, `make ci-i18n` |
 | Aurora | in `aurora/`: `pnpm lint`, `pnpm prettier`, `pnpm stylelint`, `pnpm i18n`, `pnpm typecheck`, `CI=1 pnpm test`, `pnpm build` |
 | Python | in `backend/`: `make ci-lint`, `make test` |
 | Workflows | `uvx --from actionlint-py actionlint` |

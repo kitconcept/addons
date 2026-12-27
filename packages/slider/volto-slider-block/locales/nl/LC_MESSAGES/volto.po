@@ -31,8 +31,7 @@ msgid "Button text"
 msgstr ""
 
 #. Default: "Continue reading"
-#: components/DefaultBody
-#: variants/Simple
+#: components/SlideBody
 msgid "Continue reading"
 msgstr ""
 
@@ -62,7 +61,7 @@ msgid "Flag align"
 msgstr ""
 
 #. Default: "Go to slide"
-#: components/DotsAndArrows
+#: components/View
 msgid "Go to slide"
 msgstr ""
 
@@ -92,19 +91,18 @@ msgid "Items"
 msgstr "Items"
 
 #. Default: "Next slide"
-#: components/DotsAndArrows
+#: components/View
 msgid "Next slide"
 msgstr ""
 
 #. Default: "Please choose an existing content as source for this element"
-#: components/DefaultBody
 #: components/Edit
-#: variants/Simple
+#: components/SlideBody
 msgid "Please choose an existing content as source for this element"
 msgstr "Kies een bestaand item als bron voor dit element"
 
 #. Default: "Previous slide"
-#: components/DotsAndArrows
+#: components/View
 msgid "Previous slide"
 msgstr ""
 
@@ -124,9 +122,8 @@ msgid "Slider"
 msgstr "Slider"
 
 #. Default: "Source"
-#: components/DefaultBody
 #: components/Edit
-#: variants/Simple
+#: components/SlideBody
 msgid "Source"
 msgstr ""
 
@@ -145,13 +142,12 @@ msgstr ""
 msgid "Title"
 msgstr "Titel"
 
+#. Default: "Flag color"
+#: components/schema
+msgid "flagColor"
+msgstr ""
+
 #. Default: "Kicker"
 #: components/schema
 msgid "head_title"
 msgstr ""
-
-#. Default: "More info"
-#: components/DefaultBody
-#: variants/Simple
-msgid "moreInfo"
-msgstr "Meer info"

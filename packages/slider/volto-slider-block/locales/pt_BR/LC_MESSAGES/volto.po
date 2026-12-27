@@ -1,5 +1,3 @@
-#. Translation of volto.pot to Portuguese
-#. Matheus N.S. <matheusnsantana@gmail.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Plone\n"
@@ -34,8 +32,7 @@ msgid "Button text"
 msgstr "Texto do botão"
 
 #. Default: "Continue reading"
-#: components/DefaultBody
-#: variants/Simple
+#: components/SlideBody
 msgid "Continue reading"
 msgstr "Continuar lendo"
 
@@ -65,7 +62,7 @@ msgid "Flag align"
 msgstr "Alinhamento"
 
 #. Default: "Go to slide"
-#: components/DotsAndArrows
+#: components/View
 msgid "Go to slide"
 msgstr "Ir para o slide"
 
@@ -95,19 +92,18 @@ msgid "Items"
 msgstr "Itens"
 
 #. Default: "Next slide"
-#: components/DotsAndArrows
+#: components/View
 msgid "Next slide"
 msgstr "Próximo slide"
 
 #. Default: "Please choose an existing content as source for this element"
-#: components/DefaultBody
 #: components/Edit
-#: variants/Simple
+#: components/SlideBody
 msgid "Please choose an existing content as source for this element"
 msgstr "Por favor selecione um conteúdo existe para ser a referência deste elemento"
 
 #. Default: "Previous slide"
-#: components/DotsAndArrows
+#: components/View
 msgid "Previous slide"
 msgstr "Slide anterior"
 
@@ -127,9 +123,8 @@ msgid "Slider"
 msgstr "Slider"
 
 #. Default: "Source"
-#: components/DefaultBody
 #: components/Edit
-#: variants/Simple
+#: components/SlideBody
 msgid "Source"
 msgstr "Fonte"
 
@@ -148,13 +143,12 @@ msgstr "O kicker é uma linha de texto exibida acima do título."
 msgid "Title"
 msgstr "Título"
 
+#. Default: "Flag color"
+#: components/schema
+msgid "flagColor"
+msgstr ""
+
 #. Default: "Kicker"
 #: components/schema
 msgid "head_title"
 msgstr "Kicker"
-
-#. Default: "More info"
-#: components/DefaultBody
-#: variants/Simple
-msgid "moreInfo"
-msgstr "Saiba mais"

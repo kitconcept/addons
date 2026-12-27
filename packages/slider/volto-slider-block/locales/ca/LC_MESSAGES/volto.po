@@ -1,4 +1,3 @@
-#. Víctor Fernández de Alba <victor a plone.org>, 2023
 msgid ""
 msgstr ""
 "Project-Id-Version: Plone\n"
@@ -34,8 +33,7 @@ msgid "Button text"
 msgstr ""
 
 #. Default: "Continue reading"
-#: components/DefaultBody
-#: variants/Simple
+#: components/SlideBody
 msgid "Continue reading"
 msgstr ""
 
@@ -65,7 +63,7 @@ msgid "Flag align"
 msgstr ""
 
 #. Default: "Go to slide"
-#: components/DotsAndArrows
+#: components/View
 msgid "Go to slide"
 msgstr "Vés a slide"
 
@@ -95,19 +93,18 @@ msgid "Items"
 msgstr "Elements"
 
 #. Default: "Next slide"
-#: components/DotsAndArrows
+#: components/View
 msgid "Next slide"
 msgstr "Següent slide"
 
 #. Default: "Please choose an existing content as source for this element"
-#: components/DefaultBody
 #: components/Edit
-#: variants/Simple
+#: components/SlideBody
 msgid "Please choose an existing content as source for this element"
 msgstr "Si us plau, escolleixi un contingut existent per aquest element"
 
 #. Default: "Previous slide"
-#: components/DotsAndArrows
+#: components/View
 msgid "Previous slide"
 msgstr "Anterior slide"
 
@@ -127,9 +124,8 @@ msgid "Slider"
 msgstr "Slider"
 
 #. Default: "Source"
-#: components/DefaultBody
 #: components/Edit
-#: variants/Simple
+#: components/SlideBody
 msgid "Source"
 msgstr ""
 
@@ -148,13 +144,12 @@ msgstr ""
 msgid "Title"
 msgstr "Títol"
 
+#. Default: "Flag color"
+#: components/schema
+msgid "flagColor"
+msgstr ""
+
 #. Default: "Kicker"
 #: components/schema
 msgid "head_title"
 msgstr ""
-
-#. Default: "More info"
-#: components/DefaultBody
-#: variants/Simple
-msgid "moreInfo"
-msgstr "Més informació"
