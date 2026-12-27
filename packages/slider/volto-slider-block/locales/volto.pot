@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Plone\n"
-"POT-Creation-Date: 2026-01-28T14:59:45.903Z\n"
+"POT-Creation-Date: 2026-12-27T11:27:34.360Z\n"
 "Last-Translator: Plone i18n <plone-i18n@lists.sourceforge.net>\n"
 "Language-Team: Plone i18n <plone-i18n@lists.sourceforge.net>\n"
 "Content-Type: text/plain; charset=utf-8\n"
@@ -29,8 +29,7 @@ msgid "Button text"
 msgstr ""
 
 #. Default: "Continue reading"
-#: components/DefaultBody
-#: variants/Simple
+#: components/SlideBody
 msgid "Continue reading"
 msgstr ""
 
@@ -60,7 +59,7 @@ msgid "Flag align"
 msgstr ""
 
 #. Default: "Go to slide"
-#: components/DotsAndArrows
+#: components/View
 msgid "Go to slide"
 msgstr ""
 
@@ -90,19 +89,18 @@ msgid "Items"
 msgstr ""
 
 #. Default: "Next slide"
-#: components/DotsAndArrows
+#: components/View
 msgid "Next slide"
 msgstr ""
 
 #. Default: "Please choose an existing content as source for this element"
-#: components/DefaultBody
 #: components/Edit
-#: variants/Simple
+#: components/SlideBody
 msgid "Please choose an existing content as source for this element"
 msgstr ""
 
 #. Default: "Previous slide"
-#: components/DotsAndArrows
+#: components/View
 msgid "Previous slide"
 msgstr ""
 
@@ -122,9 +120,8 @@ msgid "Slider"
 msgstr ""
 
 #. Default: "Source"
-#: components/DefaultBody
 #: components/Edit
-#: variants/Simple
+#: components/SlideBody
 msgid "Source"
 msgstr ""
 
@@ -143,13 +140,12 @@ msgstr ""
 msgid "Title"
 msgstr ""
 
+#. Default: "Flag color"
+#: components/schema
+msgid "flagColor"
+msgstr ""
+
 #. Default: "Kicker"
 #: components/schema
 msgid "head_title"
-msgstr ""
-
-#. Default: "More info"
-#: components/DefaultBody
-#: variants/Simple
-msgid "moreInfo"
 msgstr ""

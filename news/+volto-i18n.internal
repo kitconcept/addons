@@ -1,0 +1,1 @@
+Fix the Volto i18n job of the CI, and add it to the checks in `AGENTS.md`.

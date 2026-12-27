@@ -15,22 +15,32 @@ msgstr ""
 "Language-Name: Nederlands\n"
 "Preferred-Encodings: utf-8\n"
 
+#. Default: "Alignment"
 #: components/schema
-# defaultMessage: Alignment
 msgid "Alignment"
 msgstr ""
 
-#: index
-# defaultMessage: Separator
+#. Default: "Block Width"
+#: components/schema
+msgid "Block Width"
+msgstr ""
+
+#. Default: "Separator"
+#: components/index
 msgid "Separator"
 msgstr ""
 
+#. Default: "Separator"
 #: components/schema
-# defaultMessage: Separator
 msgid "Separator Block"
 msgstr ""
 
+#. Default: "Short line"
 #: components/schema
-# defaultMessage: Title
+msgid "Short line"
+msgstr ""
+
+#. Default: "Title"
+#: components/schema
 msgid "Title"
 msgstr ""

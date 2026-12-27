@@ -20,7 +20,7 @@ Button, Slider, Heading, Separator (Volto and Aurora) and Contact (Volto and Pyt
 
 Changed in comparison with the published packages, each with a news fragment: the Button view, the Slider carousel and arrows, and the error handling of the contact form.
 
-Not tested: the add-ons with VLT, the slider's settings in Volto's editor, the GitHub workflows, the Docker Compose stack, a real release, and anything with a distribution.
+Not tested: the add-ons with VLT, the slider's settings in Volto's editor, the Docker Compose stack, a real release, and anything with a distribution.
 
 ## Steps
 
@@ -28,7 +28,7 @@ Do them in this order. After each one, report the results and wait for the maint
 
 ### 1. First commit, with the history (done)
 
-`scripts/import-history.sh` imported 269 commits, back to 2022, and 96 tags of the five add-ons. The tags are only local until the maintainer says to push them.
+`scripts/import-history.sh` imported 269 commits, back to 2022, and 96 tags of the five add-ons. They are on GitHub, with `main`.
 
 Moving a published add-on later works the same way: import first, then change the files in a second commit. Look at the old paths of each repository first (`git log --name-only`): most had `src/` in the root before 2024. Keep the old repositories as they are; archiving them is the maintainer's decision.
 
@@ -101,7 +101,6 @@ Publishing is off. When the maintainer wants it on:
 Also for the maintainer to decide:
 
 - **The version.** repoplone gives all packages one version, and npm refuses a lower one as an update. The highest published so far is 7.2.0, of the Slider, so the first shared version has to be 8.0.0 or higher.
-- **The imported tags**: whether to push them to https://github.com/kitconcept/addons.
 - **Trusted publishing** on npm and PyPI for each package, and an environment called `release` on GitHub. New npm packages (`*-core`, `aurora-*`) may need a first manual publish.
 - **What happens to the old repositories and their open issues.**
 

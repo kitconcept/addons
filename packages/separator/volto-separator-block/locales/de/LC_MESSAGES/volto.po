@@ -16,22 +16,32 @@ msgstr ""
 "Preferred-Encodings: utf-8 latin1\n"
 "X-Is-Fallback-For: de-at de-li de-lu de-ch de-de\n"
 
+#. Default: "Alignment"
 #: components/schema
-# defaultMessage: Alignment
 msgid "Alignment"
 msgstr "Ausrichtung"
 
-#: index
-# defaultMessage: Separator
+#. Default: "Block Width"
+#: components/schema
+msgid "Block Width"
+msgstr ""
+
+#. Default: "Separator"
+#: components/index
 msgid "Separator"
 msgstr "Trenner"
 
+#. Default: "Separator"
 #: components/schema
-# defaultMessage: Separator
 msgid "Separator Block"
 msgstr "Trenner"
 
+#. Default: "Short line"
 #: components/schema
-# defaultMessage: Title
+msgid "Short line"
+msgstr ""
+
+#. Default: "Title"
+#: components/schema
 msgid "Title"
 msgstr "Titel"

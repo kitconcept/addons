@@ -32,8 +32,7 @@ msgid "Button text"
 msgstr "Button Text"
 
 #. Default: "Continue reading"
-#: components/DefaultBody
-#: variants/Simple
+#: components/SlideBody
 msgid "Continue reading"
 msgstr "Weiterlesen"
 
@@ -63,7 +62,7 @@ msgid "Flag align"
 msgstr "Flaggen Ausrichtung"
 
 #. Default: "Go to slide"
-#: components/DotsAndArrows
+#: components/View
 msgid "Go to slide"
 msgstr "Gehe zu Slide"
 
@@ -93,19 +92,18 @@ msgid "Items"
 msgstr "Elemente"
 
 #. Default: "Next slide"
-#: components/DotsAndArrows
+#: components/View
 msgid "Next slide"
 msgstr "Nächster Slide"
 
 #. Default: "Please choose an existing content as source for this element"
-#: components/DefaultBody
 #: components/Edit
-#: variants/Simple
+#: components/SlideBody
 msgid "Please choose an existing content as source for this element"
 msgstr "Bitte wählen sie einen existierenden Inhalt als Quelle für dieses Element aus"
 
 #. Default: "Previous slide"
-#: components/DotsAndArrows
+#: components/View
 msgid "Previous slide"
 msgstr "Vorheriger Slide"
 
@@ -125,9 +123,8 @@ msgid "Slider"
 msgstr "Slider"
 
 #. Default: "Source"
-#: components/DefaultBody
 #: components/Edit
-#: variants/Simple
+#: components/SlideBody
 msgid "Source"
 msgstr "Quelle"
 
@@ -146,13 +143,12 @@ msgstr "Der Kicker ist eine Textzeile, die oberhalb des Titels angezeigt wird."
 msgid "Title"
 msgstr "Titel"
 
+#. Default: "Flag color"
+#: components/schema
+msgid "flagColor"
+msgstr ""
+
 #. Default: "Kicker"
 #: components/schema
 msgid "head_title"
 msgstr "Kicker"
-
-#. Default: "More info"
-#: components/DefaultBody
-#: variants/Simple
-msgid "moreInfo"
-msgstr "Mehr Info"
