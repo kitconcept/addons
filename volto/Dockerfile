@@ -9,25 +9,27 @@ FROM plone/frontend-builder:${VOLTO_VERSION} AS builder
 # rewritten to match.
 COPY --chown=node packages /app/packages
 COPY --chown=node volto/volto.config.js /app/
-COPY --chown=node volto/package.json /app/package.json.temp
+COPY --chown=node volto/package.json volto/.pnpmfile.cjs /app/
 COPY --chown=node volto/mrs.developer.json /app/
 COPY --chown=node volto/pnpm-workspace.yaml /app/
 COPY --chown=node volto/pnpm-lock.yaml /app/pnpm-lock.yaml
 
 RUN --mount=type=cache,id=pnpm,target=/app/.pnpm-store,uid=1000 <<EOT
     set -e
+    # Keep pnpm from asking to recreate the image's node_modules: there's no
+    # TTY here.
+    export CI=true
     sed -i 's#\.\./packages/#packages/#' pnpm-workspace.yaml pnpm-lock.yaml
-    python3 -c "import json; orig_data = json.load(open('package.json.temp')); orig_deps = orig_data['dependencies']; data = json.load(open('package.json')); data['dependencies'].update(orig_deps); json.dump(data, open('package.json', 'w'), indent=2)"
-    rm package.json.temp
     pnpm dlx mrs-developer missdev --no-config --fetch-https
-    pnpm install && pnpm build:deps
+    # The paths were rewritten above, so the lockfile can't be frozen
+    pnpm install --no-frozen-lockfile
+    pnpm build:deps
     # The builder's `build:deps` does not build the shared core package, and
     # the add-on imports its `dist`, so build it here, as the Aurora image does.
     pnpm --filter "@kitconcept/*-core" build
     pnpm build
-    # This is necessary because the build is trying to recreate the node_modules folder
-    # by telling it to CI=1 it will just recreate them
-    CI=1 pnpm install --prod
+    # Remove the devDependencies from node_modules before copying to runtime
+    pnpm install --prod --no-frozen-lockfile
 EOT
 
 FROM plone/frontend-prod-config:${VOLTO_VERSION}
@@ -39,9 +41,6 @@ LABEL maintainer="kitconcept GmbH" \
 
 COPY --from=builder /app/ /app/
 
-RUN <<EOT
-    set -e
-    CI=1 npm i -g corepack@latest && corepack enable pnpm
-    CI=1 corepack use pnpm@10.20.0
-    CI=1 corepack prepare pnpm@10.20.0 --activate
-EOT
+# Store pnpm and its config dependencies in the image. Otherwise the container
+# downloads them on every start, and can't start without access to npm.
+RUN pnpm --filter @plone/volto exec true

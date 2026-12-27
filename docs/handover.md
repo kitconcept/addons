@@ -37,20 +37,22 @@ Do them in this order. After each one, report the results and wait for the maint
 
 Moving a published add-on later works the same way: import first, then change the files in a second commit. Look at the old paths of each repository first (`git log --name-only`): most had `src/` in the root before 2024. Keep the old repositories as they are; archiving them is the maintainer's decision.
 
-### 2. Same versions as the distributions
+### 2. Same versions as the distributions (done)
 
-The distributions and VLT use newer versions than this repository. Without this step, step 3 tests two different Voltos.
+| | Version |
+| --- | --- |
+| Volto | 19.9.0 |
+| pnpm in `volto/` | 12.30.1 |
+| Vitest | 4, as Aurora already used |
+| Plone | 6.2.4 |
 
-| | Here | Distributions |
-| --- | --- | --- |
-| Volto | 19.6.1 | 19.9.0 |
-| pnpm in `volto/` | 10.20.0 | 12.30.1 |
-| Vitest in `volto/` | 3 | 4 (VLT) |
-| Plone | 6.2.3 | 6.2.4 |
+The pattern was https://github.com/kitconcept/volto-light-theme/pull/997 and https://github.com/kitconcept/volto-light-theme/pull/998. Plone Aurora and its pnpm are unchanged.
 
-Follow https://github.com/kitconcept/volto-light-theme/pull/997 (Volto, pnpm 12 with `@plone/pnpm-plugin-volto`, Vitest 4) and https://github.com/kitconcept/volto-light-theme/pull/998 (Plone). Versions are in `volto/mrs.developer.json`, `volto/package.json`, `volto/pnpm-workspace.yaml`, `volto/Dockerfile`, `backend/pyproject.toml`, both backend Dockerfiles, and what `git grep` finds. Keep the two settings against the "Two Reacts" trap, and test both install orders again.
+What differs from before in `volto/`:
 
-Done when all checks in `AGENTS.md` pass, in both apps.
+- pnpm 12 reads no settings from `package.json` or `.npmrc`. They come from `@plone/pnpm-plugin-volto` and `pnpm-workspace.yaml`. Keep the plugin's version in step with Volto's.
+- The add-ons are outside `volto/`, so their `i18n` script needs `NODE_PATH`. `make i18n`, `make ci-i18n` and `pnpm i18n` set it.
+- The two settings against the "Two Reacts" trap stayed. Both apps passed their browser tests with each app installed last.
 
 ### 3. Work with a distribution
 

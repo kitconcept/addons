@@ -41,7 +41,7 @@
     "@types/react": "^18.3.1",
     "@types/react-dom": "^18.3.1",
     "typescript": "^5.7.3",
-    "vitest": "^3.1.2",
+    "vitest": "catalog:",
     "uuid": "^13.0.0"
   },
   "repository": {

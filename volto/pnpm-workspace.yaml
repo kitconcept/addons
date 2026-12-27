@@ -8,6 +8,30 @@ packages:
   - 'packages/*'
   - 'packages/**/packages/*'
 
+# Shared pnpm settings of Volto. Keep its version in sync with the Volto version.
+configDependencies:
+  '@plone/pnpm-plugin-volto': ^19.9.0
+
+minimumReleaseAgeExclude:
+  - '@plone/pnpm-plugin-volto'
+
+# Added to the settings that the plugin provides
+publicHoistPattern:
+  - '*playwright*'
+
+overrides:
+  webpack: 'catalog:'
+  '@types/node': ^24
+  # We use Playwright, so remove Cypress from the dependency tree
+  cypress: '-'
+  '@testing-library/cypress': '-'
+  cypress-axe: '-'
+  cypress-file-upload: '-'
+
+allowBuilds:
+  full-icu: true
+  sharp: true
+
 # The cores in `../packages/*/*-core` belong to both apps, and their
 # `node_modules` hold the React of the last app installed: with Aurora's React 19, Volto breaks when
 # a page shows a block. The add-ons that use a core set `injected` in their

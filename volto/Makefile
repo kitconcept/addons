@@ -92,13 +92,17 @@ $(CORE_DISTS): $(shell find ../packages/*/*-core/src -type f)
 .PHONY: build-deps
 build-deps: core/packages/registry/dist core/packages/components/dist $(CORE_DISTS) ## Build dependencies
 
+# The add-ons are outside this folder, so Node doesn't find the Babel plugin and
+# preset that pnpm hoists to `node_modules` here.
+ADDON_NODE_PATH = NODE_PATH=$(CURRENT_DIR)/node_modules
+
 .PHONY: i18n
 i18n: ## Sync i18n
-	pnpm $(foreach name,$(ADDON_NAMES),--filter $(name)) i18n
+	$(ADDON_NODE_PATH) pnpm $(foreach name,$(ADDON_NAMES),--filter $(name)) i18n
 
 .PHONY: ci-i18n
 ci-i18n: ## Check if i18n is not synced
-	pnpm $(foreach name,$(ADDON_NAMES),--filter $(name)) i18n && git diff -G'^[^\"POT]' --exit-code
+	$(ADDON_NODE_PATH) pnpm $(foreach name,$(ADDON_NAMES),--filter $(name)) i18n && git diff -G'^[^\"POT]' --exit-code
 
 .PHONY: format
 format: ## Format codebase
