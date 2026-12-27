@@ -1,6 +1,6 @@
 {
   "name": "@kitconcept/volto-heading-block",
-  "version": "2.6.1",
+  "version": "1.0.0-alpha.0",
   "description": "volto-heading-block: Volto add-on that provides a configurable heading block",
   "main": "src/index.js",
   "license": "MIT",
@@ -11,35 +11,41 @@
     "react"
   ],
   "author": "kitconcept, GmbH",
-  "homepage": "https://github.com/kitconcept/volto-heading-block#readme",
+  "homepage": "https://github.com/kitconcept/addons#readme",
   "repository": {
     "type": "git",
-    "url": "git@github.com:kitconcept/volto-heading-block.git"
+    "url": "git+https://github.com/kitconcept/addons.git",
+    "directory": "packages/heading/volto-heading-block"
   },
   "publishConfig": {
     "access": "public"
   },
   "scripts": {
-    "i18n": "rm -rf build/messages && NODE_ENV=production i18n --addon",
-    "test": "vitest",
-    "dry-release": "release-it --dry-run",
-    "release": "release-it",
-    "release-major-alpha": "release-it major --preRelease=alpha",
-    "release-alpha": "release-it --preRelease=alpha"
+    "i18n": "rm -rf build/messages && NODE_ENV=production i18n --addon"
   },
   "dependencies": {
     "github-slugger": "1.4.0",
     "react-contenteditable": "3.3.6"
   },
   "peerDependencies": {
-    "react": "18.2.0",
-    "react-dom": "18.2.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
     "react-intl": "^3.12.1"
   },
   "devDependencies": {
-    "@plone/scripts": "^3.10.3",
-    "react-intl": "^3.12.1",
-    "release-it": "^19.0.2",
-    "vitest": "^3.2.4"
-  }
+    "@plone/registry": "workspace:*",
+    "@plone/scripts": "workspace:*",
+    "@plone/types": "workspace:*",
+    "@testing-library/react": "^16.2.0",
+    "@types/react": "^18.3.1",
+    "@types/react-dom": "^18.3.1",
+    "typescript": "^5.7.3",
+    "vitest": "^3.1.2"
+  },
+  "files": [
+    "CHANGELOG.md",
+    "README.md",
+    "locales",
+    "src"
+  ]
 }

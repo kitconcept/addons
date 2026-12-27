@@ -1,0 +1,10 @@
+{
+  "extends": "../../../aurora/tsconfig.addon.json",
+  "include": [
+    "**/*.ts",
+    "**/*.tsx"
+  ],
+  "exclude": [
+    "node_modules"
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "name": "@kitconcept/kitconcept-addons-volto-dev",
+  "version": "1.0.0-alpha.0",
+  "private": true,
+  "description": "The Volto app of the blocks monorepo.",
+  "author": "kitconcept GmbH",
+  "homepage": "https://github.com/kitconcept/addons",
+  "license": "MIT",
+  "keywords": [
+    "volto-addon",
+    "volto",
+    "plone",
+    "react"
+  ],
+  "scripts": {
+    "preinstall": "npx only-allow pnpm",
+    "start": "VOLTOCONFIG=$(pwd)/volto.config.js pnpm --filter @plone/volto start",
+    "start:prod": "pnpm --filter @plone/volto start:prod",
+    "build": "VOLTOCONFIG=$(pwd)/volto.config.js pnpm --filter @plone/volto build",
+    "build:deps": "pnpm --filter @plone/registry --filter @plone/components --filter \"@kitconcept/*-core\" build",
+    "dev:core": "pnpm --filter \"@kitconcept/*-core\" dev",
+    "i18n": "pnpm --filter \"@kitconcept/volto-*\" i18n && VOLTOCONFIG=$(pwd)/volto.config.js pnpm --filter @plone/volto i18n",
+    "test": "pnpm --filter \"@kitconcept/*-core\" --filter \"@kitconcept/volto-*\" --no-bail exec vitest run",
+    "typecheck": "pnpm --filter \"@kitconcept/*-core\" typecheck",
+    "lint": "VOLTOCONFIG=$(pwd)/volto.config.js eslint --max-warnings=0 '../packages/*/{*-core,volto-*}/src/**/*.{js,jsx,ts,tsx}'",
+    "lint:fix": "VOLTOCONFIG=$(pwd)/volto.config.js eslint --fix '../packages/*/{*-core,volto-*}/src/**/*.{js,jsx,ts,tsx}'",
+    "prettier": "prettier --check '../packages/*/{*-core,volto-*}/src/**/*.{js,jsx,ts,tsx}'",
+    "prettier:fix": "prettier --write '../packages/*/{*-core,volto-*}/src/**/*.{js,jsx,ts,tsx}'",
+    "stylelint": "stylelint --config .stylelintrc '../packages/*/{*-core,volto-*}/src/**/*.{css,scss,less}' --allow-empty-input",
+    "stylelint:fix": "stylelint --config .stylelintrc '../packages/*/{*-core,volto-*}/src/**/*.{css,scss,less}' --fix --allow-empty-input",
+    "test:acceptance": "playwright test",
+    "test:acceptance:ui": "playwright test --ui"
+  },
+  "dependencies": {
+    "@plone/volto": "workspace:*",
+    "@plone/registry": "workspace:*",
+    "@kitconcept/volto-bm3-compat": "1.0.0-alpha.1",
+    "@kitconcept/volto-button-block": "workspace:*",
+    "@kitconcept/volto-contact-block": "workspace:*",
+    "@kitconcept/volto-heading-block": "workspace:*",
+    "@kitconcept/volto-separator-block": "workspace:*",
+    "@kitconcept/volto-slider-block": "workspace:*"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.64.1",
+    "mrs-developer": "^2.2.0"
+  },
+  "pnpm": {
+    "overrides": {
+      "@pmmmwh/react-refresh-webpack-plugin": "^0.5.15",
+      "react-refresh": "^0.14.2",
+      "webpack": "catalog:"
+    },
+    "ignoredBuiltDependencies": [
+      "@parcel/watcher",
+      "cypress"
+    ],
+    "onlyBuiltDependencies": [
+      "core-js",
+      "core-js-pure",
+      "es5-ext",
+      "esbuild",
+      "lightningcss-cli",
+      "unrs-resolver"
+    ]
+  },
+  "packageManager": "pnpm@10.20.0"
+}

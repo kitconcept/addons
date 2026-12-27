@@ -1,30 +1,32 @@
 {
   "compilerOptions": {
-    "esModuleInterop": true,
-    "skipLibCheck": true,
-    "target": "es2022",
+    "target": "ESNext",
+    "lib": ["DOM", "DOM.Iterable", "ESNext"],
+    "module": "commonjs",
     "allowJs": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "strict": true,
+    "forceConsistentCasingInFileNames": true,
+    "strictPropertyInitialization": false,
+    "moduleResolution": "Node",
     "resolveJsonModule": true,
-    "moduleDetection": "force",
     "isolatedModules": true,
-    "verbatimModuleSyntax": true,
-    "module": "preserve",
     "noEmit": true,
-    "lib": ["es2022", "dom", "dom.iterable"],
     "jsx": "react-jsx",
     "paths": {
-      "@plone/volto/*": ["../../core/packages/volto/src/*"],
-      "@kitconcept/volto-slider-block/*": ["./src/*"]
+      "@plone/volto/*": ["../../../volto/core/packages/volto/src/*"]
     }
   },
-  "include": ["**/*.ts", "**/*.tsx","**/*.js","**/*.jsx"],
+  "include": ["src", "src/**/*.js"],
   "exclude": [
     "node_modules",
     "build",
     "public",
     "coverage",
-    "**/*.test.{js,jsx,ts,tsx}",
-    "**/*.spec.{js,jsx,ts,tsx}",
-    "**/*.stories.{js,jsx,ts,tsx}"
+    "src/**/*.test.{js,jsx,ts,tsx}",
+    "src/**/*.spec.{js,jsx,ts,tsx}",
+    "src/**/*.stories.{js,jsx,ts,tsx}"
   ]
 }

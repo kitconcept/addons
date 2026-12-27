@@ -1,0 +1,175 @@
+spec_version = "2"
+
+[repository]
+name = "kitconcept-addons"
+changelog = "CHANGELOG.md"
+version = "version.txt"
+version_format = "semver"
+container_images_prefix = "ghcr.io/kitconcept/kitconcept-addons"
+compose = ["docker-compose.yml"]
+description = "The kitconcept add-ons for Volto and Plone Aurora in one repository."
+keywords = ["plone", "volto", "aurora", "aurora-addon"]
+
+[repository.towncrier]
+section = "Repository"
+settings = "towncrier.toml"
+
+[[app]]
+name = "backend"
+type = "python-plone"
+path = "backend"
+
+[[app]]
+name = "volto"
+type = "node-volto"
+path = "volto"
+
+[[app]]
+name = "aurora"
+type = "node-aurora"
+path = "aurora"
+
+[[package]]
+type = "node"
+name = "@kitconcept/button-block-core"
+path = "packages/button/button-block-core"
+code_path = "src"
+changelog = "packages/button/button-block-core/CHANGELOG.md"
+towncrier.settings = "packages/button/button-block-core/towncrier.toml"
+apps = ["volto", "aurora"]
+
+[package.publishing]
+mode = "trusted"
+
+[[package]]
+type = "node-volto"
+name = "@kitconcept/volto-button-block"
+path = "packages/button/volto-button-block"
+code_path = "src"
+changelog = "packages/button/volto-button-block/CHANGELOG.md"
+towncrier.settings = "packages/button/volto-button-block/towncrier.toml"
+apps = ["volto"]
+
+[package.publishing]
+mode = "trusted"
+
+[[package]]
+type = "node-aurora"
+name = "@kitconcept/aurora-button-block"
+path = "packages/button/aurora-button-block"
+code_path = "."
+changelog = "packages/button/aurora-button-block/CHANGELOG.md"
+towncrier.settings = "packages/button/aurora-button-block/towncrier.toml"
+apps = ["aurora"]
+
+[package.publishing]
+mode = "trusted"
+
+# The backend of the contact block. Python packages go to PyPI.
+[[package]]
+type = "python-plone"
+name = "kitconcept.contactblock"
+path = "packages/contact/kitconcept.contactblock"
+code_path = "src/kitconcept/contactblock"
+changelog = "packages/contact/kitconcept.contactblock/CHANGELOG.md"
+towncrier.settings = "packages/contact/kitconcept.contactblock/pyproject.toml"
+apps = ["backend"]
+
+[package.publishing]
+mode = "trusted"
+
+[[package]]
+type = "node-volto"
+name = "@kitconcept/volto-contact-block"
+path = "packages/contact/volto-contact-block"
+code_path = "src"
+changelog = "packages/contact/volto-contact-block/CHANGELOG.md"
+towncrier.settings = "packages/contact/volto-contact-block/towncrier.toml"
+apps = ["volto"]
+
+[package.publishing]
+mode = "trusted"
+
+[[package]]
+type = "node-volto"
+name = "@kitconcept/volto-heading-block"
+path = "packages/heading/volto-heading-block"
+code_path = "src"
+changelog = "packages/heading/volto-heading-block/CHANGELOG.md"
+towncrier.settings = "packages/heading/volto-heading-block/towncrier.toml"
+apps = ["volto"]
+
+[package.publishing]
+mode = "trusted"
+
+[[package]]
+type = "node-aurora"
+name = "@kitconcept/aurora-heading-block"
+path = "packages/heading/aurora-heading-block"
+code_path = "."
+changelog = "packages/heading/aurora-heading-block/CHANGELOG.md"
+towncrier.settings = "packages/heading/aurora-heading-block/towncrier.toml"
+apps = ["aurora"]
+
+[package.publishing]
+mode = "trusted"
+
+[[package]]
+type = "node-volto"
+name = "@kitconcept/volto-separator-block"
+path = "packages/separator/volto-separator-block"
+code_path = "src"
+changelog = "packages/separator/volto-separator-block/CHANGELOG.md"
+towncrier.settings = "packages/separator/volto-separator-block/towncrier.toml"
+apps = ["volto"]
+
+[package.publishing]
+mode = "trusted"
+
+[[package]]
+type = "node-aurora"
+name = "@kitconcept/aurora-separator-block"
+path = "packages/separator/aurora-separator-block"
+code_path = "."
+changelog = "packages/separator/aurora-separator-block/CHANGELOG.md"
+towncrier.settings = "packages/separator/aurora-separator-block/towncrier.toml"
+apps = ["aurora"]
+
+[package.publishing]
+mode = "trusted"
+
+[[package]]
+type = "node"
+name = "@kitconcept/slider-block-core"
+path = "packages/slider/slider-block-core"
+code_path = "src"
+changelog = "packages/slider/slider-block-core/CHANGELOG.md"
+towncrier.settings = "packages/slider/slider-block-core/towncrier.toml"
+apps = ["volto", "aurora"]
+
+[package.publishing]
+mode = "trusted"
+
+[[package]]
+type = "node-volto"
+name = "@kitconcept/volto-slider-block"
+path = "packages/slider/volto-slider-block"
+code_path = "src"
+changelog = "packages/slider/volto-slider-block/CHANGELOG.md"
+towncrier.settings = "packages/slider/volto-slider-block/towncrier.toml"
+apps = ["volto"]
+
+[package.publishing]
+mode = "trusted"
+
+[[package]]
+type = "node-aurora"
+name = "@kitconcept/aurora-slider-block"
+path = "packages/slider/aurora-slider-block"
+code_path = "."
+changelog = "packages/slider/aurora-slider-block/CHANGELOG.md"
+towncrier.settings = "packages/slider/aurora-slider-block/towncrier.toml"
+apps = ["aurora"]
+
+[package.publishing]
+mode = "trusted"

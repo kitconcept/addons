@@ -16,8 +16,9 @@ keywords = [
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Environment :: Web Environment",
-    "Framework :: Plone","Framework :: Plone :: 6.1",
-    "Framework :: Plone","Framework :: Plone :: 6.2",
+    "Framework :: Plone",
+    "Framework :: Plone :: 6.1",
+    "Framework :: Plone :: 6.2",
     "Framework :: Plone :: Addon",
     "Operating System :: OS Independent",
     "Programming Language :: Python",
@@ -45,10 +46,10 @@ test = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/kitconcept/volto-contact-block"
+Homepage = "https://github.com/kitconcept/addons"
 PyPI = "https://pypi.org/project/kitconcept.contactblock"
-Source = "https://github.com/kitconcept/volto-contact-block"
-Tracker = "https://github.com/kitconcept/volto-contact-block/issues"
+Source = "https://github.com/kitconcept/addons"
+Tracker = "https://github.com/kitconcept/addons/issues"
 
 
 [project.entry-points."plone.autoinclude.plugin"]
@@ -81,7 +82,7 @@ filename = "CHANGELOG.md"
 start_string = "<!-- towncrier release notes start -->\n"
 title_format = "## {version} ({project_date})"
 template = "news/.changelog_template.jinja"
-issue_format = "[#{issue}](https://github.com/kitconcept/volto-contact-block/issues/{issue})"
+issue_format = "[#{issue}](https://github.com/kitconcept/addons/issues/{issue})"
 underlines = ["", "", ""]
 
 [[tool.towncrier.type]]

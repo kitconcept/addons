@@ -1,0 +1,173 @@
+/* Selectors stay inside `:where()`, so a theme overrides them. */
+:where(.block-slider__frame) {
+  position: relative;
+  background: var(--slider-block-background, transparent);
+}
+
+:where(.block-slider__frame .slider-wrapper) {
+  position: relative;
+  overflow: hidden;
+}
+
+:where(.block-slider__frame .slider-container) {
+  display: flex;
+}
+
+:where(.block-slider__frame .slider-slide) {
+  min-width: 0;
+  flex: 0 0 100%;
+}
+
+:where(.block-slider__frame .teaser-item) {
+  position: relative;
+  container-type: inline-size;
+}
+
+:where(.block-slider__frame .link-container) {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+:where(.block-slider__frame .highlight-image-wrapper img) {
+  display: block;
+  width: 100%;
+  aspect-ratio: var(--slider-images-aspect-ratio, 16/9);
+  object-fit: cover;
+}
+
+:where(.block-slider__frame .teaser-item-title) {
+  padding: 2rem 4rem;
+  background: var(--flagColor);
+  color: var(--flagColor-foreground);
+}
+
+:where(.block-slider__frame .teaser-item-title :is(h2, p)) {
+  margin: 0 0 1rem;
+  color: inherit;
+}
+
+:where(.block-slider__frame .supertitle) {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+:where(.block-slider__frame .slider-link) {
+  display: inline-block;
+  padding: 8px 20px;
+  border: 1px solid currentcolor;
+}
+
+/* With room for it, the text goes over the image, or next to it. */
+@container (min-width: 48rem) {
+  :where(
+    .block-slider__frame--default .highlight-image-wrapper + .teaser-item-title
+  ) {
+    position: absolute;
+    top: 50%;
+    width: 50%;
+    box-sizing: border-box;
+    background: color-mix(in srgb, var(--flagColor) 75%, transparent);
+    transform: translateY(-50%);
+  }
+
+  :where(
+    .block-slider__frame--default
+      .teaser-item-title.has--slider--flagAlign--right
+  ) {
+    right: 0;
+  }
+}
+
+:where(.block-slider__frame--simple .teaser-item) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  background: var(--flagColor);
+}
+
+:where(.block-slider__frame--simple .teaser-item > *) {
+  min-width: 0;
+  box-sizing: border-box;
+  flex: 1 1 20rem;
+}
+
+:where(
+  .block-slider__frame--simple .teaser-item.has--slider--flagAlign--right
+) {
+  flex-direction: row-reverse;
+}
+
+:where(.block-slider__frame .slider-button) {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  display: flex;
+  width: 3rem;
+  height: 3rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: rgb(0 0 0 / 50%);
+  color: #fff;
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+:where(.block-slider__frame .slider-button svg) {
+  width: 2rem;
+  height: 2rem;
+}
+
+:where(.block-slider__frame .slider-button-prev) {
+  left: 0;
+}
+
+:where(.block-slider__frame .slider-button-next) {
+  right: 0;
+}
+
+:where(.block-slider__frame .slider-dots) {
+  display: flex;
+  justify-content: center;
+  padding: 1rem 0;
+  gap: 0.75rem;
+}
+
+:where(.block-slider__frame .slider-dot) {
+  width: 3rem;
+  height: 1.5rem;
+  padding: 0;
+  border: 0;
+  background: linear-gradient(
+      var(--slider-dots-bg, #767676),
+      var(--slider-dots-bg, #767676)
+    )
+    center / 100% 4px no-repeat;
+  cursor: pointer;
+}
+
+:where(.block-slider__frame .slider-dot--selected) {
+  background-image: linear-gradient(
+    var(--slider-dots-selected-bg, #000),
+    var(--slider-dots-selected-bg, #000)
+  );
+  background-size: 100% 8px;
+}
+
+:where(.block-slider__placeholder) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.5rem 4rem;
+  border: 2px dashed currentcolor;
+  gap: 0.5rem;
+}
+
+:where(.block-slider__placeholder svg) {
+  width: 3rem;
+  height: 3rem;
+}

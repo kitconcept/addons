@@ -35,27 +35,27 @@ class TestSerializers:
     @pytest.mark.parametrize(
         "href,expected",
         [
-            ["http://nohost/plone/test-document-01", "/test-document-01"],
-            ["http://nohost/plone/test-document-02", "/test-document-02"],
+            ["{portal_url}/test-document-01", "/test-document-01"],
+            ["{portal_url}/test-document-02", "/test-document-02"],
             ["/test-document-03", "/test-document-03"],
             ["test-document-04", "/test-document-04"],
         ],
     )
     def test_relative_path(self, href: str, expected: str):
-        result = serializers.relative_path(href)
+        result = serializers.relative_path(href.format(portal_url=self.portal_url))
         assert result == expected
 
     @pytest.mark.parametrize(
         "href,expected_id",
         [
-            ["http://nohost/plone/test-document-01", "test-document-01"],
-            ["http://nohost/plone/test-document-02", "test-document-02"],
+            ["{portal_url}/test-document-01", "test-document-01"],
+            ["{portal_url}/test-document-02", "test-document-02"],
             ["/test-document-03", "test-document-03"],
             ["test-document-04", "test-document-04"],
             ["/resolveuid/88b82b6fbfa143c3bd227a99c4bc6304", "test-document-04"],
         ],
     )
     def test_path_to_object(self, href: str, expected_id: str):
-        result = serializers.path_to_object(href)
+        result = serializers.path_to_object(href.format(portal_url=self.portal_url))
         assert result is not None
         assert result.id == expected_id

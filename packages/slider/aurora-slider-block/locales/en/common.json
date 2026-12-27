@@ -1,0 +1,9 @@
+{
+  "sliderBlock": {
+    "previous": "Previous slide",
+    "next": "Next slide",
+    "goTo": "Go to slide",
+    "buttonText": "Continue reading",
+    "placeholder": "Choose the content of this slide"
+  }
+}

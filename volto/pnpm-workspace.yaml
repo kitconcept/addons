@@ -1,0 +1,19 @@
+packages:
+  # Volto, checked out in core/ by mrs-developer
+  - 'core/packages/*'
+  # The packages of this repository that the Volto app uses
+  - '../packages/*/*-core'
+  - '../packages/*/volto-*'
+  # Add-ons checked out in packages/ by mrs-developer, if any
+  - 'packages/*'
+  - 'packages/**/packages/*'
+
+# The cores in `../packages/*/*-core` belong to both apps, and their
+# `node_modules` hold the React of the last app installed: with Aurora's React 19, Volto breaks when
+# a page shows a block. The add-ons that use a core set `injected` in their
+# `dependenciesMeta`, so Volto gets a copy with its own React, which pnpm
+# updates after each build of the core. Aurora needs no copy: Vite's
+# `resolve.dedupe` picks its React.
+dedupeInjectedDeps: false
+syncInjectedDepsAfterScripts:
+  - build

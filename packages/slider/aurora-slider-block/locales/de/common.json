@@ -1,0 +1,9 @@
+{
+  "sliderBlock": {
+    "previous": "Vorherige Folie",
+    "next": "Nächste Folie",
+    "goTo": "Gehe zu Folie",
+    "buttonText": "Weiterlesen",
+    "placeholder": "Wählen Sie den Inhalt dieser Folie"
+  }
+}

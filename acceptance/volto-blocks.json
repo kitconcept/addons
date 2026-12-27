@@ -1,0 +1,87 @@
+{
+  "blocks": {
+    "t": {
+      "@type": "title"
+    },
+    "h": {
+      "@type": "heading",
+      "heading": "Our services",
+      "tag": "h3",
+      "alignment": "center"
+    },
+    "s1": {
+      "@type": "separator"
+    },
+    "s2": {
+      "@type": "separator",
+      "styles": {
+        "blockWidth": "narrow",
+        "shortLine": true,
+        "align": "center"
+      }
+    },
+    "b1": {
+      "@type": "__button",
+      "title": "Read the report",
+      "href": [
+        {
+          "@id": "/report",
+          "title": "Report"
+        }
+      ],
+      "openLinkInNewTab": true,
+      "styles": {
+        "align": "center",
+        "blockWidth": "narrow"
+      }
+    },
+    "b2": {
+      "@type": "__button",
+      "title": "No link yet"
+    },
+    "sl": {
+      "@type": "slider",
+      "slides": [
+        {
+          "@id": "slide-1",
+          "title": "Annual report",
+          "description": "The figures of the year.",
+          "head_title": "News",
+          "href": [
+            {
+              "@id": "/report",
+              "Title": "Report"
+            }
+          ],
+          "buttonText": "See the figures"
+        },
+        {
+          "@id": "slide-2",
+          "title": "Events",
+          "href": [
+            {
+              "@id": "https://www.example.org/events"
+            }
+          ],
+          "openLinkInNewTab": true,
+          "hideButton": true,
+          "flagAlign": "right"
+        }
+      ],
+      "styles": {
+        "flagColor": "slider-custom-color-2"
+      }
+    }
+  },
+  "blocks_layout": {
+    "items": [
+      "t",
+      "h",
+      "s1",
+      "s2",
+      "b1",
+      "b2",
+      "sl"
+    ]
+  }
+}

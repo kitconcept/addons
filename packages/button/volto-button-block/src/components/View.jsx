@@ -1,10 +1,9 @@
-import React from 'react';
 import { defineMessages, useIntl } from 'react-intl';
 import { Button } from '@plone/components';
 import cx from 'classnames';
-import ConditionalLink from '@plone/volto/components/manage/ConditionalLink/ConditionalLink';
 import UniversalLink from '@plone/volto/components/manage/UniversalLink/UniversalLink';
 import { BlockWrapper } from '@kitconcept/volto-bm3-compat';
+import { ButtonContent } from '@kitconcept/button-block-core';
 
 const messages = defineMessages({
   ButtonText: {
@@ -19,61 +18,28 @@ const LegacyWrapper = (props) => (
   </div>
 );
 
+const Link = ({ target, openInNewTab, children }) => (
+  <UniversalLink
+    href={target['@id']}
+    className="button"
+    openLinkInNewTab={openInNewTab}
+  >
+    {children}
+  </UniversalLink>
+);
+
 const View = (props) => {
-  const { data, isEditMode } = props;
-  const [hasLink, setHasLink] = React.useState(false);
   const intl = useIntl();
-
-  React.useEffect(() => {
-    if (data.href) {
-      if (data.href && data.href.length > 0) {
-        setHasLink(true);
-      }
-      if (data.href.length === 0) {
-        setHasLink(false);
-      }
-    }
-
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [data.href]);
-
-  let link;
-  if (hasLink && data.href.length > 0) {
-    if (isEditMode) {
-      link = (
-        <ConditionalLink
-          to={data.href[0]?.['@id']}
-          condition={!isEditMode}
-          openLinkInNewTab={data.openLinkInNewTab}
-          item={data.href[0]}
-        >
-          <Button className={(cx('button'), data.align)}>
-            {data.title || intl.formatMessage(messages.ButtonText)}
-          </Button>
-        </ConditionalLink>
-      );
-    } else {
-      // Accessibility: Render as <a> tag in view mode when link exists
-      link = (
-        <UniversalLink
-          href={data.href[0]?.['@id']}
-          className={cx('button', data.align)}
-        >
-          {data.title || intl.formatMessage(messages.ButtonText)}
-        </UniversalLink>
-      );
-    }
-  } else {
-    link = (
-      <Button className="noLink">
-        {data.title || intl.formatMessage(messages.ButtonText)}
-      </Button>
-    );
-  }
 
   return (
     <BlockWrapper {...props} ExtraWrapper={LegacyWrapper}>
-      {link}
+      <ButtonContent
+        data={props.data}
+        isEditMode={props.isEditMode}
+        placeholder={intl.formatMessage(messages.ButtonText)}
+        Link={Link}
+        Button={Button}
+      />
     </BlockWrapper>
   );
 };

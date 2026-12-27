@@ -32,6 +32,8 @@
     var(--slider-container-width) /
       var(--slider-images-aspect-ratio, 1.7777777778)
   );
+  /* Slides without an image are not as tall. */
+  max-height: 100%;
   padding: 0;
   border: 0;
   margin: 0;

@@ -1,156 +1,66 @@
-import React, { useCallback, useEffect, useState } from 'react';
-import useEmblaCarousel from 'embla-carousel-react';
-import Autoplay from 'embla-carousel-autoplay';
 import cx from 'classnames';
-import Body from './Body';
+import { useIntl, defineMessages } from 'react-intl';
+import { SliderCarousel } from '@kitconcept/slider-block-core';
 import withBlockExtensions from '@plone/volto/helpers/Extensions/withBlockExtensions';
-import { DotButton, NextButton, PrevButton } from './DotsAndArrows';
+import Icon from '@plone/volto/components/theme/Icon/Icon';
+import rightArrowSVG from '@plone/volto/icons/right-key.svg';
+import leftArrowSVG from '@plone/volto/icons/left-key.svg';
+import Body from './Body';
+
+const messages = defineMessages({
+  previousButton: {
+    id: 'Previous slide',
+    defaultMessage: 'Previous slide',
+  },
+  nextButton: {
+    id: 'Next slide',
+    defaultMessage: 'Next slide',
+  },
+  goToSlide: {
+    id: 'Go to slide',
+    defaultMessage: 'Go to slide',
+  },
+});
 
 const SliderView = (props) => {
   const {
     className,
     data,
     isEditMode = false,
-    block,
-    openObjectBrowser,
-    onChangeBlock,
     slideIndex,
     setSlideIndex,
     style,
   } = props;
-
-  const [prevBtnDisabled, setPrevBtnDisabled] = useState(true);
-  const [nextBtnDisabled, setNextBtnDisabled] = useState(true);
-  const [selectedIndex, setSelectedIndex] = useState(0);
-  const [scrollSnaps, setScrollSnaps] = useState([]);
-  const autoplay =
-    data.autoplayEnabled !== undefined ? data.autoplayEnabled : false;
-  const autoplayOptions = {
-    delay: data.autoplayDelay,
-    jump: data.autoplayJump,
-  };
-  const plugins = isEditMode ? [] : autoplay ? [Autoplay(autoplayOptions)] : [];
-
-  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true }, plugins);
-
-  const scrollPrev = useCallback(() => {
-    if (emblaApi) {
-      emblaApi.scrollPrev();
-      setSlideIndex && setSlideIndex(selectedIndex - 1);
-    }
-  }, [emblaApi, selectedIndex, setSlideIndex]);
-
-  const scrollNext = useCallback(() => {
-    if (emblaApi) {
-      emblaApi.scrollNext();
-      setSlideIndex && setSlideIndex(selectedIndex + 1);
-    }
-  }, [emblaApi, selectedIndex, setSlideIndex]);
-
-  const scrollTo = useCallback(
-    (index) => {
-      if (emblaApi) {
-        emblaApi.scrollTo(index);
-        setSlideIndex && setSlideIndex(index);
-      }
-    },
-    [emblaApi, setSlideIndex],
-  );
-
-  const onInit = useCallback((emblaApi) => {
-    setScrollSnaps(emblaApi.scrollSnapList());
-  }, []);
-
-  const onSelect = useCallback((emblaApi) => {
-    setSelectedIndex(emblaApi.selectedScrollSnap());
-    setPrevBtnDisabled(!emblaApi.canScrollPrev());
-    setNextBtnDisabled(!emblaApi.canScrollNext());
-  }, []);
-
-  useEffect(() => {
-    if (!emblaApi) return;
-
-    onInit(emblaApi);
-    onSelect(emblaApi);
-    emblaApi.on('reInit', onInit);
-    emblaApi.on('reInit', onSelect);
-    emblaApi.on('select', onSelect);
-  }, [emblaApi, onInit, onSelect]);
-
-  useEffect(() => {
-    // This syncs the current slide with the objectwidget (or other sources
-    // able to access the slider context)
-    // that can modify the SliderContext (and come here via props slideIndex)
-    if (isEditMode) {
-      scrollTo(slideIndex);
-    }
-  }, [slideIndex, scrollTo, isEditMode]);
-
-  const sliderContainerWidth = emblaApi
-    ?.rootNode()
-    .getBoundingClientRect().width;
+  const intl = useIntl();
 
   return (
-    <>
-      <div
-        className={cx('block slider', data.variation || 'default', className)}
-        style={{
-          ...style,
-          '--slider-container-width': `${sliderContainerWidth}px`,
-        }}
-      >
-        {data.slides?.length > 0 && (
-          <>
-            <div className="slider-wrapper">
-              {!data.hideArrows && data.slides?.length > 1 && (
-                <>
-                  <PrevButton onClick={scrollPrev} disabled={prevBtnDisabled} />
-                  <NextButton onClick={scrollNext} disabled={nextBtnDisabled} />
-                </>
-              )}
-
-              <div className="slider-viewport" ref={emblaRef}>
-                <div className="slider-container">
-                  {data.slides &&
-                    data.slides.map((item, index) => {
-                      return (
-                        <div key={item['@id']} className="slider-slide">
-                          <Body
-                            {...props}
-                            key={item['@id']}
-                            data={item}
-                            isEditMode={isEditMode}
-                            dataBlock={data}
-                            index={index}
-                            block={block}
-                            openObjectBrowser={openObjectBrowser}
-                            onChangeBlock={onChangeBlock}
-                            isActive={selectedIndex === index}
-                          />
-                        </div>
-                      );
-                    })}
-                </div>
-              </div>
-            </div>
-            {data.slides?.length > 1 && (
-              <div className="slider-dots">
-                {scrollSnaps.map((_, index) => (
-                  <DotButton
-                    key={index}
-                    index={index}
-                    onClick={() => scrollTo(index)}
-                    className={'slider-dot'.concat(
-                      index === selectedIndex ? ' slider-dot--selected' : '',
-                    )}
-                  />
-                ))}
-              </div>
-            )}
-          </>
-        )}
-      </div>
-    </>
+    <SliderCarousel
+      data={data}
+      className={cx('block slider', data.variation || 'default', className)}
+      style={style}
+      isEditMode={isEditMode}
+      slideIndex={slideIndex}
+      onSlideChange={setSlideIndex}
+      labels={{
+        previous: intl.formatMessage(messages.previousButton),
+        next: intl.formatMessage(messages.nextButton),
+        goTo: intl.formatMessage(messages.goToSlide),
+      }}
+      icons={{
+        previous: <Icon name={leftArrowSVG} size="48px" />,
+        next: <Icon name={rightArrowSVG} size="48px" />,
+      }}
+      renderSlide={(slide, { index, isActive }) => (
+        <Body
+          {...props}
+          data={slide}
+          dataBlock={data}
+          isEditMode={isEditMode}
+          index={index}
+          isActive={isActive}
+        />
+      )}
+    />
   );
 };
 

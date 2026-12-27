@@ -1,0 +1,69 @@
+{
+  "name": "@kitconcept/aurora-button-block",
+  "version": "1.0.0-alpha.0",
+  "description": "The button block for Plone Aurora.",
+  "license": "MIT",
+  "type": "module",
+  "main": "index.ts",
+  "keywords": [
+    "aurora",
+    "plone",
+    "react",
+    "aurora-addon"
+  ],
+  "author": "kitconcept GmbH",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kitconcept/addons.git",
+    "directory": "packages/button/aurora-button-block"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "index.ts",
+    "components",
+    "config",
+    "locales",
+    "styles",
+    "!**/*.test.ts",
+    "!**/*.test.tsx",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "test": "vitest",
+    "check:ts": "tsc --project tsconfig.json"
+  },
+  "dependencies": {
+    "@kitconcept/button-block-core": "workspace:^"
+  },
+  "peerDependencies": {
+    "@plone/helpers": ">=2.0.0-alpha.13 <3",
+    "@plone/registry": ">=4.0.0-alpha.8 <5",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@plone/aurora": "catalog:",
+    "@plone/helpers": "catalog:",
+    "@plone/icons": "catalog:",
+    "@plone/layout": "catalog:",
+    "@plone/plate": "catalog:",
+    "@plone/registry": "catalog:",
+    "@plone/types": "catalog:",
+    "@testing-library/react": "catalog:",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "i18next": "catalog:",
+    "jsdom": "^28.1.0",
+    "platejs": "^53.3.14",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-i18next": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vitest": "catalog:"
+  }
+}

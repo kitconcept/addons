@@ -1,0 +1,10 @@
+!.vscode
+node_modules
+/core
+/public
+*.mo
+.*_cache
+# The Python virtual environment of the demo backend
+/.venv/
+# Local Claude context (not for sharing)
+.claude/

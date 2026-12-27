@@ -1,0 +1,1 @@
+Fix the height of the arrows on slides without an image, keyboard access to the links of the `Simple` variation, and autoplay in sliders saved without a delay, which now wait 4 seconds.

@@ -1,6 +1,6 @@
 {
   "name": "@kitconcept/volto-button-block",
-  "version": "5.1.0",
+  "version": "1.0.0-alpha.0",
   "description": "volto-button-block: Volto add-on that provides a configurable button as a block.",
   "main": "src/index.ts",
   "license": "MIT",
@@ -11,41 +11,51 @@
     "react"
   ],
   "author": "kitconcept GmbH",
-  "homepage": "https://github.com/kitconcept/volto-button-block#readme",
+  "homepage": "https://github.com/kitconcept/addons#readme",
   "publishConfig": {
     "access": "public"
   },
   "scripts": {
-    "i18n": "rm -rf build/messages && NODE_ENV=production i18n --addon",
-    "dry-release": "release-it --dry-run",
-    "release": "release-it",
-    "release-major-alpha": "release-it major --preRelease=alpha",
-    "release-alpha": "release-it --preRelease=alpha"
+    "i18n": "rm -rf build/messages && NODE_ENV=production i18n --addon"
   },
   "addons": [
     "@kitconcept/volto-bm3-compat"
   ],
   "dependencies": {
+    "@kitconcept/button-block-core": "workspace:^",
     "@kitconcept/volto-bm3-compat": "1.0.0-alpha.1",
     "@plone/components": "workspace:*"
   },
   "peerDependencies": {
     "classnames": "^2.5.1",
-    "react": "18.2.0",
-    "react-dom": "18.2.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
     "react-intl": "^3.12.1"
   },
   "devDependencies": {
-    "@plone/scripts": "^3.10.3",
+    "@plone/registry": "workspace:*",
+    "@plone/scripts": "workspace:*",
     "@plone/types": "workspace:*",
-    "@testing-library/cypress": "10.0.3",
-    "@testing-library/jest-dom": "^6.8.0",
     "@testing-library/react": "^16.2.0",
-    "@types/node": "^24",
-    "@types/react": "^18",
-    "@types/react-dom": "^18",
-    "release-it": "^19.0.3",
+    "@types/react": "^18.3.1",
+    "@types/react-dom": "^18.3.1",
     "typescript": "^5.7.3",
-    "vitest": "^3.2.4"
+    "vitest": "^3.1.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kitconcept/addons.git",
+    "directory": "packages/button/volto-button-block"
+  },
+  "files": [
+    "CHANGELOG.md",
+    "README.md",
+    "locales",
+    "src"
+  ],
+  "dependenciesMeta": {
+    "@kitconcept/button-block-core": {
+      "injected": true
+    }
   }
 }

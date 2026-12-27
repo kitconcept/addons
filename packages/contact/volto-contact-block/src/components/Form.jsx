@@ -95,12 +95,15 @@ const ContactForm = (props) => {
   const currentLang = useSelector((state) => state.intl.locale);
   const dispatch = useDispatch();
   const isMultilingual = config.settings.isMultilingual;
+  // Not `contact`: the page can render it again as a new object, for example
+  // after a failed request, which would then repeat without end.
+  const contactUrl = contact['@id'];
   useEffect(() => {
     // Get form ticket after component is mounted
-    dispatch(getContactFormTicket(contact['@id']));
+    dispatch(getContactFormTicket(contactUrl));
     // Reset state when component is unmounted
     return () => dispatch(resetContactForm());
-  }, [contact, dispatch]);
+  }, [contactUrl, dispatch]);
 
   const { ticket, loading, loaded, serverError } = useSelector((state) => ({
     ticket: state.contactform.ticket,
@@ -400,7 +403,9 @@ const ContactForm = (props) => {
                 <div className="error-header">
                   {intl.formatMessage(messages.Error)}
                 </div>
-                <p>{serverError.response.body.message}</p>
+                <p>
+                  {serverError.response?.body?.message || serverError.message}
+                </p>
               </div>
             )}
             <Button

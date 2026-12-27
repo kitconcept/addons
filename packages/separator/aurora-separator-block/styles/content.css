@@ -1,0 +1,4 @@
+:where(.block-hr__line) {
+  width: var(--separator-size, 100%);
+  margin: var(--separator-margin, 0);
+}
