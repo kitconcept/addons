@@ -20,6 +20,11 @@ Button, Slider, Heading, Separator (Volto and Aurora) and Contact (Volto and Pyt
 
 Changed in comparison with the published packages, each with a news fragment: the Button view, the Slider carousel and arrows, and the error handling of the contact form.
 
+Seen in the plain Volto app, not fixed, to check with VLT in step 3:
+
+- The Separator's group, `teasers`, is not in the block chooser, so editors find it only under "Most used".
+- From the second slide on, the Slider's "Previous slide" arrow covers part of the "Source" button of an empty slide. The published 7.2.0 has the same arrow styles.
+
 Not tested: the add-ons with VLT, the slider's settings in Volto's editor, the Docker Compose stack, a real release, and anything with a distribution.
 
 ## Steps
@@ -68,7 +73,7 @@ Done when the distribution shows a page with Button, Slider, Heading, Separator 
 
 ### 4. Move the other add-ons
 
-One at a time, each with its history, its checks and the distribution test. Convert its Cypress tests to Playwright. Move the Volto part of all of them first, since the distributions need it, and add Aurora parts by priority. Ask the maintainer for that priority.
+One at a time, each with its history, its checks and the distribution test. Port all its Cypress tests to Playwright in the same pull request: list every `it(...)` of the old repository, accessibility tests included, with the test that covers it, and drop none. Keep what each one asserts. They are outside the package folders, so the history import doesn't bring them. Move the Volto part of all of them first, since the distributions need it, and add Aurora parts by priority. Ask the maintainer for that priority.
 
 | Add-on | Python | Aurora part | Size |
 | --- | --- | --- | --- |
@@ -105,3 +110,7 @@ Also for the maintainer to decide:
 - **What happens to the old repositories and their open issues.**
 
 `kitconcept.contactblock` is at 1.0.0a6 on PyPI while `@kitconcept/volto-contact-block` is at 1.0.0 on npm. The distributions pin different alphas, 1.0.0a6 and 1.0.0a5. The shared version ends that.
+
+## Later: broader test coverage
+
+The maintainer will ask for browser tests of all variants and user stories once all this is set up. Don't start it before.

@@ -14,10 +14,12 @@ export async function addBlock(page: Page, group: string, blockId: string) {
   await editor.hover();
   await page.getByRole('button', { name: 'Add block', exact: true }).click();
   // Only the `mostUsed` group starts unfolded.
-  await page
-    .locator('.blocks-chooser .accordion .title')
-    .filter({ hasText: new RegExp(`^${group}$`, 'i') })
-    .click();
+  if (group !== 'mostUsed') {
+    await page
+      .locator('.blocks-chooser .accordion .title')
+      .filter({ hasText: new RegExp(`^${group}$`, 'i') })
+      .click();
+  }
   await page.locator(`.blocks-chooser .${group} .button.${blockId}`).click();
 }
 

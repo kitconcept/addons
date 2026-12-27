@@ -14,6 +14,7 @@ Its GitHub repository is https://github.com/kitconcept/addons, which is public. 
 - Never assume a name ends in `-block`. The tools find packages by `volto-*`, `aurora-*`, `*-core` and `pyproject.toml`, in `packages/<addon>/`.
 - `volto/core/` and `aurora/core/` are upstream checkouts, and `dist/`, `node_modules/` and `.venv/` are generated. Do not edit them.
 - Use `pnpm` in `volto/` and `aurora/`, each with its own version and lock file. There is no root `package.json`. Use `uv` and the Makefile in `backend/`.
+- Browser tests are Playwright only, in `volto/acceptance/` and `aurora/acceptance/`. An add-on that moves in brings all its old browser tests, ported, in the same pull request, which lists each one with the test that covers it.
 - Each change a user can notice needs a news fragment in the `news/` folder of its package: `+<slug>.<type>` or `<issue>.<type>`, with type `breaking`, `feature`, `bugfix`, `internal` or `documentation`.
 - Report a check as passed only after you ran it. If a check fails, show its output.
 

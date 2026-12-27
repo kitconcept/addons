@@ -17,7 +17,7 @@ They live in `tests/` and are configured through
   signed `auth_seven` cookie of Plone Aurora. The cookie is signed with
   `COOKIE_SECRET`, which must match the app's secret (`default` when unset).
 - `tests/content.ts` — `createContent(...)`, creates content through the REST
-  API (equivalent to `cy.createContent`).
+  API.
 - `tests/blocks.ts` — `withBlocks(...)` and `ploneBlock(...)`, to create a
   page with blocks, and `editDocument`, `insertBlock` and `save`, to edit it.
 - `tests/accessibility.ts` — `expectNoAccessibilityViolations(page, ...)`, an

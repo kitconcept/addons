@@ -42,6 +42,7 @@
     "@kitconcept/volto-slider-block": "workspace:*"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.64.1",
     "mrs-developer": "^2.2.0"
   },
