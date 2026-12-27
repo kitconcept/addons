@@ -21,6 +21,18 @@ make volto-start    # http://localhost:3000
 make aurora-start   # http://localhost:3100
 ```
 
+## Try the add-ons in a distribution
+
+```shell
+make distribution-test                 # the browser tests of kitconcept-website
+make distribution-start                # or only start it, on http://localhost:3000
+make distribution-sync                 # copy changes in packages/ to the running one
+```
+
+`scripts/distribution.py` clones the distribution into `.distributions/`, takes its add-ons and `kitconcept.contactblock` from `packages/` instead of their repositories and PyPI, and installs it. Nothing is pushed, and each run resets the files it changed. Choose with `DISTRIBUTION` and `REF`, and compare with `BASELINE=1`, which leaves the distribution as it is. `make distribution-test` needs the ports 3000 and 55001, `make distribution-start` 3000 and 8080. The workflow "Distribution test" runs the same, started by hand.
+
+Only `kitconcept-website` has been tried.
+
 ## Packages
 
 Each add-on has a folder in `packages/`, with its packages. A package's folder has the package's name, without the npm scope:

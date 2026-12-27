@@ -8,3 +8,5 @@ node_modules
 /.venv/
 # Local Claude context (not for sharing)
 .claude/
+# Clones of distributions, to test the add-ons in them
+/.distributions/

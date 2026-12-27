@@ -38,3 +38,6 @@ aurora/test-results
 
 # Logs
 **/*.log
+
+# Clones of distributions
+.distributions

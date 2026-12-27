@@ -189,6 +189,28 @@ i18n:  ## Update locales
 test:  backend-test volto-test aurora-test ## Test codebase
 
 ###########################################
+# Distributions
+###########################################
+# The add-ons of this repository in a distribution, see README.md
+DISTRIBUTION ?= kitconcept-website
+REF ?= main
+BASELINE ?=
+export DISTRIBUTION REF
+DISTRIBUTION_FLAGS = --ref "$${REF}" $(if $(BASELINE),--baseline)
+
+.PHONY: distribution-test
+distribution-test:  ## Run the browser tests of DISTRIBUTION with these add-ons
+	python3 scripts/distribution.py test "$${DISTRIBUTION}" $(DISTRIBUTION_FLAGS)
+
+.PHONY: distribution-start
+distribution-start:  ## Start DISTRIBUTION with these add-ons, to look at it
+	python3 scripts/distribution.py start "$${DISTRIBUTION}" $(DISTRIBUTION_FLAGS)
+
+.PHONY: distribution-sync
+distribution-sync:  ## Copy changes in packages/ to the running distribution
+	python3 scripts/distribution.py sync "$${DISTRIBUTION}" $(DISTRIBUTION_FLAGS)
+
+###########################################
 # Container images
 ###########################################
 .PHONY: build-images
