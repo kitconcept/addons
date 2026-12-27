@@ -1,0 +1,160 @@
+#. Víctor Fernández de Alba <victor a plone.org>, 2023
+msgid ""
+msgstr ""
+"Project-Id-Version: Plone\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: YEAR-MO-DA HO:MI +ZONE\n"
+"PO-Revision-Date: 2019-07-02 00:11+0200\n"
+"Last-Translator: Víctor Fernández de Alba <victor@plone.org>\n"
+"Language: \n"
+"Language-Team: Català <plone-cat@lists.plone.org>\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Language-Code: ca\n"
+"Language-Name: Catalan\n"
+"Preferred-Encodings: utf-8\n"
+"Domain: plone\n"
+"X-Is-Fallback-For: ca-ad ca-es ca-fr ca-it\n"
+
+#. Default: "Add item"
+#: components/schema
+msgid "Add item"
+msgstr "Afegir element"
+
+#. Default: "Autoplay"
+#: components/schema
+msgid "Autoplay"
+msgstr ""
+
+#. Default: "Button text"
+#: components/schema
+msgid "Button text"
+msgstr ""
+
+#. Default: "Continue reading"
+#: components/DefaultBody
+#: variants/Simple
+msgid "Continue reading"
+msgstr ""
+
+#. Default: "Delay between transitions (milliseconds)"
+#: components/schema
+msgid "Delay between transitions (milliseconds)"
+msgstr ""
+
+#. Default: "Description"
+#: components/schema
+msgid "Description"
+msgstr "Descripció"
+
+#. Default: "Do instant slide transitions?"
+#: components/schema
+msgid "Do instant slide transitions?"
+msgstr ""
+
+#. Default: "Enable Autoplay?"
+#: components/schema
+msgid "Enable Autoplay?"
+msgstr ""
+
+#. Default: "Align"
+#: components/schema
+msgid "Flag align"
+msgstr ""
+
+#. Default: "Go to slide"
+#: components/DotsAndArrows
+msgid "Go to slide"
+msgstr "Vés a slide"
+
+#. Default: "Hide Button"
+#: components/schema
+msgid "Hide Button"
+msgstr ""
+
+#. Default: "Image override"
+#: components/schema
+msgid "Image override"
+msgstr "Imatge"
+
+#. Default: "Invalid Slider source"
+#: components/Data
+msgid "Invalid Slider source"
+msgstr ""
+
+#. Default: "Item"
+#: components/schema
+msgid "Item"
+msgstr "Element"
+
+#. Default: "Items"
+#: components/schema
+msgid "Items"
+msgstr "Elements"
+
+#. Default: "Next slide"
+#: components/DotsAndArrows
+msgid "Next slide"
+msgstr "Següent slide"
+
+#. Default: "Please choose an existing content as source for this element"
+#: components/DefaultBody
+#: components/Edit
+#: variants/Simple
+msgid "Please choose an existing content as source for this element"
+msgstr "Si us plau, escolleixi un contingut existent per aquest element"
+
+#. Default: "Previous slide"
+#: components/DotsAndArrows
+msgid "Previous slide"
+msgstr "Anterior slide"
+
+#. Default: "Refresh source content"
+#: components/Data
+msgid "Refresh source content"
+msgstr ""
+
+#. Default: "Reset the block"
+#: components/Data
+msgid "Reset the block"
+msgstr ""
+
+#. Default: "Slider"
+#: components/schema
+msgid "Slider"
+msgstr "Slider"
+
+#. Default: "Source"
+#: components/DefaultBody
+#: components/Edit
+#: variants/Simple
+msgid "Source"
+msgstr ""
+
+#. Default: "Target"
+#: components/schema
+msgid "Target"
+msgstr ""
+
+#. Default: "The kicker is a line of text shown above the title."
+#: components/schema
+msgid "The kicker is a line of text shown above the title."
+msgstr ""
+
+#. Default: "Title"
+#: components/schema
+msgid "Title"
+msgstr "Títol"
+
+#. Default: "Kicker"
+#: components/schema
+msgid "head_title"
+msgstr ""
+
+#. Default: "More info"
+#: components/DefaultBody
+#: variants/Simple
+msgid "moreInfo"
+msgstr "Més informació"

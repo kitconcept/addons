@@ -1,0 +1,158 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Plone\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2017-04-27T19:30:59.079Z\n"
+"PO-Revision-Date: 2016-10-22 16:41-0500\n"
+"Last-Translator: German <plone-i18n@lists.sf.net>\n"
+"Language: de\n"
+"Language-Team: German <plone-i18n@lists.sf.net>\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Language-Code: de\n"
+"Language-Name: Deutsch\n"
+"Preferred-Encodings: utf-8 latin1\n"
+"X-Is-Fallback-For: de-at de-li de-lu de-ch de-de\n"
+
+#. Default: "Add item"
+#: components/schema
+msgid "Add item"
+msgstr "Element hinzufügen"
+
+#. Default: "Autoplay"
+#: components/schema
+msgid "Autoplay"
+msgstr "Autoplay"
+
+#. Default: "Button text"
+#: components/schema
+msgid "Button text"
+msgstr "Button Text"
+
+#. Default: "Continue reading"
+#: components/DefaultBody
+#: variants/Simple
+msgid "Continue reading"
+msgstr "Weiterlesen"
+
+#. Default: "Delay between transitions (milliseconds)"
+#: components/schema
+msgid "Delay between transitions (milliseconds)"
+msgstr "Verzögerung zwischen den Übergängen (in Millisekunden)"
+
+#. Default: "Description"
+#: components/schema
+msgid "Description"
+msgstr "Beschreibung"
+
+#. Default: "Do instant slide transitions?"
+#: components/schema
+msgid "Do instant slide transitions?"
+msgstr "Slide ohne Übergang wechseln?"
+
+#. Default: "Enable Autoplay?"
+#: components/schema
+msgid "Enable Autoplay?"
+msgstr "Automatisches abspielen aktivieren?"
+
+#. Default: "Align"
+#: components/schema
+msgid "Flag align"
+msgstr "Flaggen Ausrichtung"
+
+#. Default: "Go to slide"
+#: components/DotsAndArrows
+msgid "Go to slide"
+msgstr "Gehe zu Slide"
+
+#. Default: "Hide Button"
+#: components/schema
+msgid "Hide Button"
+msgstr "Button verstecken"
+
+#. Default: "Image override"
+#: components/schema
+msgid "Image override"
+msgstr "Bild überschreiben"
+
+#. Default: "Invalid Slider source"
+#: components/Data
+msgid "Invalid Slider source"
+msgstr "Ungültige Slider-Quelle"
+
+#. Default: "Item"
+#: components/schema
+msgid "Item"
+msgstr "Element"
+
+#. Default: "Items"
+#: components/schema
+msgid "Items"
+msgstr "Elemente"
+
+#. Default: "Next slide"
+#: components/DotsAndArrows
+msgid "Next slide"
+msgstr "Nächster Slide"
+
+#. Default: "Please choose an existing content as source for this element"
+#: components/DefaultBody
+#: components/Edit
+#: variants/Simple
+msgid "Please choose an existing content as source for this element"
+msgstr "Bitte wählen sie einen existierenden Inhalt als Quelle für dieses Element aus"
+
+#. Default: "Previous slide"
+#: components/DotsAndArrows
+msgid "Previous slide"
+msgstr "Vorheriger Slide"
+
+#. Default: "Refresh source content"
+#: components/Data
+msgid "Refresh source content"
+msgstr "Inhaltsquelle aktualisieren"
+
+#. Default: "Reset the block"
+#: components/Data
+msgid "Reset the block"
+msgstr "Block zurücksetzen"
+
+#. Default: "Slider"
+#: components/schema
+msgid "Slider"
+msgstr "Slider"
+
+#. Default: "Source"
+#: components/DefaultBody
+#: components/Edit
+#: variants/Simple
+msgid "Source"
+msgstr "Quelle"
+
+#. Default: "Target"
+#: components/schema
+msgid "Target"
+msgstr "Ziel"
+
+#. Default: "The kicker is a line of text shown above the title."
+#: components/schema
+msgid "The kicker is a line of text shown above the title."
+msgstr "Der Kicker ist eine Textzeile, die oberhalb des Titels angezeigt wird."
+
+#. Default: "Title"
+#: components/schema
+msgid "Title"
+msgstr "Titel"
+
+#. Default: "Kicker"
+#: components/schema
+msgid "head_title"
+msgstr "Kicker"
+
+#. Default: "More info"
+#: components/DefaultBody
+#: variants/Simple
+msgid "moreInfo"
+msgstr "Mehr Info"
