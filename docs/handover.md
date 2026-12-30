@@ -25,7 +25,7 @@ Seen in the plain Volto app, not fixed:
 - The Separator's group, `teasers`, is not in the block chooser, so editors find it only under "Most used". The published 5.1.0 has the same group, and neither Volto nor VLT defines it.
 - From the second slide on, the Slider's "Previous slide" arrow covers part of the "Source" button of an empty slide. The published 7.2.0 has the same arrow styles. Not checked with VLT.
 
-Not tested: the slider's settings in Volto's editor, the Docker Compose stack, a real release, and `kitconcept.intranet`.
+Not tested: the slider's settings in Volto's editor, the Docker Compose stack, a real release, and, with `kitconcept.intranet`, more than [its browser tests and two test pages](distributions/kitconcept.intranet.md).
 
 ## Steps
 
@@ -54,11 +54,11 @@ What differs from before in `volto/`:
 - The add-ons are outside `volto/`, so their `i18n` script needs `NODE_PATH`. `make i18n`, `make ci-i18n` and `pnpm i18n` set it.
 - The two settings against the "Two Reacts" trap stayed. Both apps passed their browser tests with each app installed last.
 
-### 3. Work with a distribution (done for `kitconcept-website`)
+### 3. Work with a distribution (done)
 
 `make distribution-test` and `make distribution-start` put the add-ons of this repository into a clone of a distribution, see the README. The workflow "Distribution test" does the same, started by hand; it has not run yet, because GitHub offers it only once it is on `main`.
 
-Results, and the changes the website would need: [distributions/kitconcept-website.md](distributions/kitconcept-website.md). The website has not been changed.
+Results, and the changes a distribution would need: [distributions/kitconcept-website.md](distributions/kitconcept-website.md) and [distributions/kitconcept.intranet.md](distributions/kitconcept.intranet.md). Neither distribution has been changed.
 
 What a distribution needs to take the add-ons from here:
 
@@ -67,8 +67,6 @@ What a distribution needs to take the add-ons from here:
 - Overrides for the cores, and the cores in its `build:deps`, or their `dist/` is missing.
 - For the Python package, a source with a subdirectory in `[tool.uv.sources]`, and no version pin.
 - New lockfiles, so it can't install with a frozen lockfile until they are committed.
-
-Left: the same for `kitconcept.intranet`, after the maintainer says so.
 
 ### 4. Move the other add-ons
 

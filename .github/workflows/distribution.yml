@@ -11,6 +11,7 @@ on:
         type: choice
         options:
           - kitconcept-website
+          - kitconcept.intranet
         default: kitconcept-website
       ref:
         description: "Branch, tag or commit of the distribution"

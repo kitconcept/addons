@@ -14,6 +14,7 @@ compare with.
 """
 
 import argparse
+import contextlib
 import json
 import os
 import re
@@ -34,6 +35,9 @@ REPOSITORY_URL = "https://github.com/kitconcept/{}.git"
 CHECKOUT = "packages/kitconcept-addons"
 BACKEND_URL = "http://127.0.0.1:55001/plone"
 FRONTEND_URL = "http://localhost:3000"
+# Some distributions search with Solr, and extract file contents with Tika.
+SOLR_URL = "http://127.0.0.1:8983/solr/plone/admin/ping"
+SOLR_PORTS = (8983, 9998)
 
 
 def run(*command, cwd, check=True, **env):
@@ -226,10 +230,10 @@ def busy(port):
     return False
 
 
-def wait_for(url, process, timeout=900):
+def wait_for(url, process=None, timeout=900):
     deadline = time.time() + timeout
     while time.time() < deadline:
-        if process.poll() is not None:
+        if process and process.poll() is not None:
             sys.exit(f"The server behind {url} stopped, see its output above.")
         try:
             request = urllib.request.Request(
@@ -279,6 +283,31 @@ def require_free(*ports):
         sys.exit(f"Port {', '.join(taken)} is in use. Stop what listens there first.")
 
 
+def has_target(folder, target):
+    makefile = (folder / "Makefile").read_text()
+    return re.search(rf"^{target}:", makefile, flags=re.MULTILINE) is not None
+
+
+@contextlib.contextmanager
+def solr(folder, target):
+    """Run the block with Solr, if the distribution has `target` to start it."""
+    if not has_target(folder, target):
+        yield
+        return
+    require_free(*SOLR_PORTS)
+    try:
+        run("make", target, cwd=folder)
+        wait_for(SOLR_URL)
+        yield
+    finally:
+        # The containers are in a Compose project of the tool's own, so this
+        # leaves those of a development setup of the distribution alone.
+        compose = ["docker", "compose", "-f", "docker-compose-dev.yml"]
+        for profile in ("solr", "dev"):
+            compose += ["--profile", profile]
+        run(*compose, "down", "--volumes", cwd=folder, check=False)
+
+
 def test(folder):
     """Run the distribution's own browser tests, unchanged."""
     require_free(3000, 55001)
@@ -286,7 +315,7 @@ def test(folder):
     with_deps = ["--with-deps"] if os.environ.get("CI") else []
     run("pnpm", "exec", "playwright", "install", *with_deps, "chromium", cwd=frontend)
     failed = []
-    with Servers() as servers:
+    with solr(folder, "acceptance-solr-start"), Servers() as servers:
         backend = servers.start(
             "make", "-C", "backend", "acceptance-backend-start", cwd=folder
         )
@@ -310,15 +339,22 @@ def test(folder):
 def start(folder):
     """Start the distribution to look at it, until Ctrl-C."""
     require_free(3000, 8080)
-    run("make", "backend-create-site", cwd=folder)
-    with Servers() as servers:
-        servers.start("make", "backend-start", cwd=folder)
-        site = servers.start("make", "frontend-start", cwd=folder)
-        print(f"\n==> {FRONTEND_URL} (admin / admin), stop with Ctrl-C\n", flush=True)
-        try:
-            site.wait()
-        except KeyboardInterrupt:
-            pass
+    with solr(folder, "solr-start"):
+        run("make", "backend-create-site", cwd=folder)
+        # Turn on the search in the new site.
+        if has_target(folder, "solr-activate-and-reindex"):
+            run("make", "solr-activate-and-reindex", cwd=folder)
+        with Servers() as servers:
+            servers.start("make", "backend-start", cwd=folder)
+            site = servers.start("make", "frontend-start", cwd=folder)
+            print(
+                f"\n==> {FRONTEND_URL} (admin / admin), stop with Ctrl-C\n",
+                flush=True,
+            )
+            try:
+                site.wait()
+            except KeyboardInterrupt:
+                pass
 
 
 def main():
@@ -332,6 +368,9 @@ def main():
         parser.error("the distribution is the name of a kitconcept repository")
     suffix = "-baseline" if args.baseline else ""
     folder = CLONES / f"{args.distribution}{suffix}"
+    # A Compose project for this clone only, whatever the distribution names it.
+    name = re.sub(r"[^a-z0-9]+", "-", folder.name.lower())
+    os.environ["COMPOSE_PROJECT_NAME"] = f"kitconcept-addons-{name}"
 
     if args.command == "sync":
         if args.baseline or not folder.exists():
