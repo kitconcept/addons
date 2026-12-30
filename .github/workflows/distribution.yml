@@ -1,0 +1,63 @@
+name: Distribution test
+
+# The browser tests of a distribution, with the add-ons of this repository in
+# place of the ones it installs otherwise. Started by hand, for example before
+# a release. The same as `make distribution-test`.
+on:
+  workflow_dispatch:
+    inputs:
+      distribution:
+        description: "Distribution"
+        type: choice
+        options:
+          - kitconcept-website
+        default: kitconcept-website
+      ref:
+        description: "Branch, tag or commit of the distribution"
+        type: string
+        default: main
+      baseline:
+        description: "Leave the distribution unchanged, to compare with"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: "${{ inputs.distribution }}@${{ inputs.ref }}"
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v10.4.2
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24.x"
+
+      - name: Enable corepack
+        run: npm i -g corepack@latest && corepack enable
+
+      - name: Test
+        env:
+          DISTRIBUTION: ${{ inputs.distribution }}
+          REF: ${{ inputs.ref }}
+          BASELINE: ${{ inputs.baseline && '1' || '' }}
+        run: make distribution-test
+
+      - name: Upload Playwright results
+        uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: playwright-results
+          path: .distributions/*/frontend/playwright/results
+          include-hidden-files: true
+          if-no-files-found: ignore

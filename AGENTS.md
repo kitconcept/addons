@@ -29,6 +29,7 @@ Its GitHub repository is https://github.com/kitconcept/addons, which is public. 
 | `acceptance/volto-blocks.json` | A page saved by Volto that both apps must show |
 | `repository.toml` | repoplone 2: apps, packages, and the one version they share |
 | `scripts/import-history.sh` | Imports the git history of an add-on repository |
+| `scripts/distribution.py` | Puts the add-ons into a clone of a distribution, in `.distributions/` |
 
 The shared version is written per format: `1.0.0-alpha.0` for npm is `1.0.0a0` for Python.
 
@@ -41,6 +42,7 @@ make install                  # everything
 make backend-start            # and in other terminals:
 make volto-start              # http://localhost:3000
 make aurora-start             # http://localhost:3100
+make distribution-test        # the add-ons in kitconcept-website, see README.md
 ```
 
 ## Checks
