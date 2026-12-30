@@ -25,13 +25,12 @@ make aurora-start   # http://localhost:3100
 
 ```shell
 make distribution-test                 # the browser tests of kitconcept-website
+make distribution-test DISTRIBUTION=kitconcept.intranet
 make distribution-start                # or only start it, on http://localhost:3000
 make distribution-sync                 # copy changes in packages/ to the running one
 ```
 
-`scripts/distribution.py` clones the distribution into `.distributions/`, takes its add-ons and `kitconcept.contactblock` from `packages/` instead of their repositories and PyPI, and installs it. Nothing is pushed, and each run resets the files it changed. Choose with `DISTRIBUTION` and `REF`, and compare with `BASELINE=1`, which leaves the distribution as it is. `make distribution-test` needs the ports 3000 and 55001, `make distribution-start` 3000 and 8080. The workflow "Distribution test" runs the same, started by hand.
-
-Only `kitconcept-website` has been tried.
+`scripts/distribution.py` clones the distribution into `.distributions/`, takes its add-ons and `kitconcept.contactblock` from `packages/` instead of their repositories and PyPI, and installs it. Nothing is pushed, and each run resets the files it changed. Choose with `DISTRIBUTION` and `REF`, and compare with `BASELINE=1`, which leaves the distribution as it is. `make distribution-test` needs the ports 3000 and 55001, `make distribution-start` 3000 and 8080. The intranet also needs Docker, for Solr and Tika, on the ports 8983 and 9998. The workflow "Distribution test" runs the same, started by hand.
 
 ## Packages
 

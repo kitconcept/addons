@@ -1,0 +1,1 @@
+`make distribution-test` and `make distribution-start` also work with kitconcept.intranet, with its Solr and Tika containers. @sneridagh
