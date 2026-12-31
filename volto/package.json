@@ -34,7 +34,7 @@
   "dependencies": {
     "@plone/volto": "workspace:*",
     "@plone/registry": "workspace:*",
-    "@kitconcept/volto-bm3-compat": "1.0.0-alpha.1",
+    "@kitconcept/volto-bm3-compat": "workspace:*",
     "@kitconcept/volto-button-block": "workspace:*",
     "@kitconcept/volto-contact-block": "workspace:*",
     "@kitconcept/volto-heading-block": "workspace:*",

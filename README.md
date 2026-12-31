@@ -1,6 +1,6 @@
 # kitconcept-addons
 
-The kitconcept add-ons for Volto and Plone Aurora in one repository, with the repoplone 2 layout. It holds five add-ons so far, and nothing is released from it yet.
+The kitconcept add-ons for Volto and Plone Aurora in one repository, with the repoplone 2 layout. It holds six add-ons so far, and nothing is released from it yet.
 
 | Block | Volto | Aurora | Shared core |
 | --- | --- | --- | --- |
@@ -52,7 +52,7 @@ These steps are for a block. For another kind of add-on, leave out `-block`, and
 1. Add `packages/<name>/volto-<name>-block` and `packages/<name>/aurora-<name>-block`. Their Vitest, ESLint and TypeScript configurations extend the ones of the apps.
 2. Add its host-neutral parts, if any, to a core of its own, `packages/<name>/<name>-block-core`, so that a site installs only the blocks it uses. The add-ons that use a core set `injected` for it in `dependenciesMeta`, in Volto only.
 3. If the block needs a backend, add `packages/<name>/kitconcept.<name>block`, a Python package of its own. It needs a section in `backend/mx.ini`, a `COPY` in both Dockerfiles in `backend/`, its profile in the acceptance settings (`backend/Dockerfile.acceptance` and `backend/Makefile`), and a dependency in `backend/pyproject.toml`. It goes to PyPI, with the version of the others.
-4. Add each package to the dependencies of its app, and to `repository.toml`.
+4. Add each package to the dependencies of its app, and to `repository.toml`. Add Volto packages and cores also to the `overrides` in `volto/pnpm-workspace.yaml`, as the distributions do, so that pnpm never installs a published copy of them.
 5. Add an example to `acceptance/volto-blocks.json`, which both apps test.
 
 Scripts, workspaces, container images and workflows find the packages by these names.

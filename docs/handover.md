@@ -16,7 +16,7 @@ One repository for all kitconcept add-ons, for Volto and Plone Aurora, as their 
 
 ## What works
 
-Button, Slider, Heading, Separator (Volto and Aurora) and Contact (Volto and Python). Both apps build. Lint, unit, backend and browser tests pass, and all images build.
+Button, Slider, Heading, Separator (Volto and Aurora) and Contact (Volto and Python), and bm3-compat (Volto). Both apps build. Lint, unit, backend and browser tests pass, and all images build.
 
 Changed in comparison with the published packages, each with a news fragment: the Button view, the Slider carousel and arrows, and the error handling of the contact form.
 
@@ -33,7 +33,7 @@ Do them in this order. After each one, report the results and wait for the maint
 
 ### 1. First commit, with the history (done)
 
-`scripts/import-history.sh` imported 269 commits, back to 2022, and 96 tags of the five add-ons. They are on GitHub, with `main`.
+`scripts/import-history.sh` imported 269 commits, back to 2022, and 96 tags of the first five add-ons. They are on GitHub, with `main`.
 
 Moving a published add-on later works the same way: import first, then change the files in a second commit. Look at the old paths of each repository first (`git log --name-only`): most had `src/` in the root before 2024. Keep the old repositories as they are; archiving them is the maintainer's decision.
 
@@ -76,7 +76,7 @@ The order of the Volto parts, agreed with the maintainer:
 
 | | Add-on | Python | Old browser tests | Aurora part | Size |
 | --- | --- | --- | --- | --- | --- |
-| 1 | bm3-compat | no | 1 | None, see below | S |
+| 1 | bm3-compat (done) | no | 1 | None, see below | S |
 | 2 | Introduction | no | 2 | Text converts already, but needs an intro style | S |
 | 3 | Banner | no | 1 | Simple shared view, image and text fields | S |
 | 4 | Infobox | no | 3, in Playwright | Rich text plus fields: its own editor node and a migration | M |
@@ -92,7 +92,8 @@ The order of the Volto parts, agreed with the maintainer:
 
 What to know before moving them:
 
-- **bm3-compat is for Volto only.** It bridges Volto's block models, and Aurora doesn't need it. Only `volto-*` packages may depend on it, as Button does, and Banner, Carousel and Infobox will. Its `BlockWrapper` stays in their Volto view: the cores render only what goes inside it, and never import it.
+- **Vitest.** The shared configuration resolves `react-intl` from the add-on, so an add-on that doesn't use it needs it in its `devDependencies`, as bm3-compat has.
+- **bm3-compat is for Volto only.** It bridges Volto's block models, and Aurora doesn't need it. Only `volto-*` packages may depend on it, with `workspace:^`, as Button does, and Banner, Carousel and Infobox will. Its `BlockWrapper` stays in their Volto view: the cores render only what goes inside it, and never import it.
 - **READMEs.** The old release script copied the README of the repository into the package, and the package's `.gitignore` hides it. For each add-on, remove that line and bring the user documentation, the upgrade guide and the credits of the sponsors into the package.
 - **Logos and Calendar import from VLT**, which the Volto app here doesn't have.
 - **Timeline** has a video of 22.5 MB in `packages/volto-timeline-block/assets/`. Don't import that folder.
