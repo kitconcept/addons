@@ -1,6 +1,6 @@
 # Handover
 
-State on 2026-12-27. Update this file when a step is done, and remove it when all are.
+State on 2026-12-31. Update this file when a step is done, and remove it when all are.
 
 ## Goal
 
@@ -56,7 +56,7 @@ What differs from before in `volto/`:
 
 ### 3. Work with a distribution (done)
 
-`make distribution-test` and `make distribution-start` put the add-ons of this repository into a clone of a distribution, see the README. The workflow "Distribution test" does the same, started by hand; it has not run yet, because GitHub offers it only once it is on `main`.
+`make distribution-test` and `make distribution-start` put the add-ons of this repository into a clone of a distribution, see the README. The workflow "Distribution test" does the same, started by hand; it is on `main`, but has not run yet.
 
 Results, and the changes a distribution would need: [distributions/kitconcept-website.md](distributions/kitconcept-website.md) and [distributions/kitconcept.intranet.md](distributions/kitconcept.intranet.md). Neither distribution has been changed.
 
@@ -72,21 +72,31 @@ What a distribution needs to take the add-ons from here:
 
 One at a time, each with its history, its checks and the distribution test. Port all its Cypress tests to Playwright in the same pull request: list every `it(...)` of the old repository, accessibility tests included, with the test that covers it, and drop none. Keep what each one asserts. They are outside the package folders, so the history import doesn't bring them. Move the Volto part of all of them first, since the distributions need it, and add Aurora parts by priority. Ask the maintainer for that priority.
 
-| Add-on | Python | Aurora part | Size |
-| --- | --- | --- | --- |
-| Introduction | no | Text converts already, but needs an intro style | S |
-| Banner | no | Simple shared view, image and text fields | S |
-| bm3-compat | no | None: it only bridges Volto block models | Volto only |
-| Logos | no | The view comes from VLT (`LogosContainer`); move it into the core | M |
-| Carousel | no | Share the Embla logic; replace Volto's Teaser body | M |
-| Infobox | no | Rich text plus fields: its own editor node and a migration | M |
-| Highlight | no | As Infobox, plus image upload and a colour picker that Aurora lacks | M–L |
-| DSGVO Banner | no | A rewrite without Redux and Semantic UI; consent also covers Aurora's Maps and Video | L |
-| Calendar | no | Needs a search block in Aurora (https://github.com/plone/aurora/issues/41) | XL |
-| Iframe | no | Not assessed | ? |
-| Timeline | no | Not assessed | ? |
-| Maintenance Banner | yes | Not assessed | ? |
-| Keyword Manager (`kitconcept/kitconcept-keywordmanager`) | yes | Not assessed | ? |
+The order of the Volto parts, agreed with the maintainer:
+
+| | Add-on | Python | Old browser tests | Aurora part | Size |
+| --- | --- | --- | --- | --- | --- |
+| 1 | bm3-compat | no | 1 | None, see below | S |
+| 2 | Introduction | no | 2 | Text converts already, but needs an intro style | S |
+| 3 | Banner | no | 1 | Simple shared view, image and text fields | S |
+| 4 | Infobox | no | 3, in Playwright | Rich text plus fields: its own editor node and a migration | M |
+| 5 | Carousel | no | 1 | Share the Embla logic; replace Volto's Teaser body | M |
+| 6 | Highlight | no | 1 | As Infobox, plus image upload and a colour picker that Aurora lacks | M–L |
+| 7 | Iframe | no | 1 | In https://github.com/kitconcept/volto-iframe-block/pull/21, which is open: agree with its author first | S |
+| 8 | Timeline | no | 1 | Not assessed. It also has a template for the listing block | S |
+| 9 | Maintenance Banner | yes | 6 | Not assessed. Not a block: a slot above the header, and a control panel | S |
+| 10 | Keyword Manager (`kitconcept/kitconcept-keywordmanager`) | yes | 1 | Not assessed. Not a block: a control panel | M |
+| 11 | DSGVO Banner | no | 1 | A rewrite without Redux and Semantic UI; consent also covers Aurora's Maps and Video | L |
+| 12 | Logos | no | 2 | The view comes from VLT (`LogosContainer`); move it into the core | M |
+| 13 | Calendar | no | 10 | Needs a search block in Aurora (https://github.com/plone/aurora/issues/41) | XL |
+
+What to know before moving them:
+
+- **bm3-compat is for Volto only.** It bridges Volto's block models, and Aurora doesn't need it. Only `volto-*` packages may depend on it, as Button does, and Banner, Carousel and Infobox will. Its `BlockWrapper` stays in their Volto view: the cores render only what goes inside it, and never import it.
+- **READMEs.** The old release script copied the README of the repository into the package, and the package's `.gitignore` hides it. For each add-on, remove that line and bring the user documentation, the upgrade guide and the credits of the sponsors into the package.
+- **Logos and Calendar import from VLT**, which the Volto app here doesn't have.
+- **Timeline** has a video of 22.5 MB in `packages/volto-timeline-block/assets/`. Don't import that folder.
+- **Iframe:** `kitconcept.intranet` shadows `helpers/isValidUrl.js`, so that file has to keep its path.
 
 The sizes come from reading the code, not from trying. Out of scope unless the maintainer says otherwise: VLT, `kitconcept-core`, `kitconcept.solr`, `plone/form-block` and add-ons of other organisations.
 
