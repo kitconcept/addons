@@ -56,7 +56,7 @@ What differs from before in `volto/`:
 
 ### 3. Work with a distribution (done)
 
-`make distribution-test` and `make distribution-start` put the add-ons of this repository into a clone of a distribution, see the README. The workflow "Distribution test" does the same, started by hand; it is on `main`, but has not run yet.
+`make distribution-test` and `make distribution-start` put the add-ons of this repository into a clone of a distribution, see the README. The workflow "Distribution test" does the same on GitHub: for both distributions on pull requests that change what they install, and by hand. It isn't required for merging.
 
 Results, and the changes a distribution would need: [distributions/kitconcept-website.md](distributions/kitconcept-website.md) and [distributions/kitconcept.intranet.md](distributions/kitconcept.intranet.md). Neither distribution has been changed.
 

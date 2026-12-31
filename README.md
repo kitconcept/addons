@@ -30,7 +30,7 @@ make distribution-start                # or only start it, on http://localhost:3
 make distribution-sync                 # copy changes in packages/ to the running one
 ```
 
-`scripts/distribution.py` clones the distribution into `.distributions/`, takes its add-ons and `kitconcept.contactblock` from `packages/` instead of their repositories and PyPI, and installs it. Nothing is pushed, and each run resets the files it changed. Choose with `DISTRIBUTION` and `REF`, and compare with `BASELINE=1`, which leaves the distribution as it is. `make distribution-test` needs the ports 3000 and 55001, `make distribution-start` 3000 and 8080. The intranet also needs Docker, for Solr and Tika, on the ports 8983 and 9998. The workflow "Distribution test" runs the same, started by hand.
+`scripts/distribution.py` clones the distribution into `.distributions/`, takes its add-ons and `kitconcept.contactblock` from `packages/` instead of their repositories and PyPI, and installs it. Nothing is pushed, and each run resets the files it changed. Choose with `DISTRIBUTION` and `REF`, and compare with `BASELINE=1`, which leaves the distribution as it is. `make distribution-test` needs the ports 3000 and 55001, `make distribution-start` 3000 and 8080. The intranet also needs Docker, for Solr and Tika, on the ports 8983 and 9998. The workflow "Distribution test" runs the same on pull requests that change what the distributions install, and by hand. It isn't required for merging.
 
 ## Packages
 

@@ -1,0 +1,1 @@
+Run the distribution tests on pull requests, and fix them on GitHub, where the build failed on warnings.

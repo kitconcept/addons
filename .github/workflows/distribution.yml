@@ -1,9 +1,22 @@
 name: Distribution test
 
 # The browser tests of a distribution, with the add-ons of this repository in
-# place of the ones it installs otherwise. Started by hand, for example before
-# a release. The same as `make distribution-test`.
+# place of the ones it installs otherwise. The same as `make distribution-test`.
+# It runs for both distributions on pull requests that change what they install.
+# It isn't required for merging: it follows their `main`, and some of their
+# tests are flaky. Started by hand, it can also test another version of a
+# distribution, or the distribution unchanged.
 on:
+  pull_request:
+    paths:
+      - "packages/*/volto-*/**"
+      - "packages/*/*-core/**"
+      - "packages/*/kitconcept.*/**"
+      - "!packages/**/news/**"
+      - "!packages/**/README.md"
+      - "!packages/**/CHANGELOG.md"
+      - "scripts/distribution.py"
+      - ".github/workflows/distribution.yml"
   workflow_dispatch:
     inputs:
       distribution:
@@ -25,11 +38,19 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: distribution-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
 jobs:
   test:
-    name: "${{ inputs.distribution }}@${{ inputs.ref }}"
+    name: "${{ matrix.distribution }}@${{ inputs.ref || 'main' }}"
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        distribution: ${{ fromJSON(inputs.distribution && format('["{0}"]', inputs.distribution) || '["kitconcept-website", "kitconcept.intranet"]') }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -49,8 +70,8 @@ jobs:
 
       - name: Test
         env:
-          DISTRIBUTION: ${{ inputs.distribution }}
-          REF: ${{ inputs.ref }}
+          DISTRIBUTION: ${{ matrix.distribution }}
+          REF: ${{ inputs.ref || 'main' }}
           BASELINE: ${{ inputs.baseline && '1' || '' }}
         run: make distribution-test
 
@@ -58,7 +79,7 @@ jobs:
         uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
-          name: playwright-results
+          name: playwright-results-${{ matrix.distribution }}
           path: .distributions/*/frontend/playwright/results
           include-hidden-files: true
           if-no-files-found: ignore

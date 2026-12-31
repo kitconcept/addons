@@ -252,8 +252,10 @@ class Servers:
     def __init__(self):
         self.processes = []
 
-    def start(self, *command, cwd):
-        process = subprocess.Popen(command, cwd=cwd, start_new_session=True)
+    def start(self, *command, cwd, **env):
+        process = subprocess.Popen(
+            command, cwd=cwd, start_new_session=True, env={**os.environ, **env}
+        )
         self.processes.append(process)
         return process
 
@@ -320,7 +322,11 @@ def test(folder):
             "make", "-C", "backend", "acceptance-backend-start", cwd=folder
         )
         wait_for(BACKEND_URL, backend)
-        site = servers.start("make", "acceptance-frontend-prod-start", cwd=frontend)
+        # With `CI` set, as on GitHub, Volto's build fails on every warning, also
+        # on those of the distribution.
+        site = servers.start(
+            "make", "acceptance-frontend-prod-start", cwd=frontend, CI="false"
+        )
         wait_for(FRONTEND_URL, site)
         if run("make", "ci-acceptance-test", cwd=frontend, check=False):
             failed.append("ci-acceptance-test")
