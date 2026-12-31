@@ -1,3 +1,289 @@
-# `@kitconcept/volto-slider-block`
+# Plone Slider Block (@kitconcept/volto-slider-block)
 
-The slider block for Volto.
+A slider block for Plone 6 (Volto)
+
+[![npm](https://img.shields.io/npm/v/@kitconcept/volto-slider-block)](https://www.npmjs.com/package/@kitconcept/volto-slider-block)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://kitconcept.com/kitconcept-white.svg">
+  <img width="300" alt="kitconcept, GmbH" src="https://kitconcept.com/kitconcept-black.svg">
+</picture>
+
+The Volto Slider Block allows editors to add sliders to a Volto page. You can see it in action under [www.dlr.de](https://www.dlr.de/de) and [www.fz-juelich.de](https://www.fz-juelich.de/de).
+
+## Screenshot
+
+<img width="2560" height="1354" alt="slider_preview" src="https://github.com/user-attachments/assets/d8293beb-4a18-4a4d-bdf1-2e3b4a768e5b" />
+
+## Screencast
+
+https://github.com/user-attachments/assets/b4e75f93-5cfa-4037-894c-362c21b9ab5b
+
+## Volto Compatibility
+
+These are the recommended versions:
+
+| Version | Volto version | VLT version |
+| ------- | ------------- | ------------|
+| >=7.0.0 | >=19.0.0-alpha.0 | 7.x.x and 8.x.x |
+| >=6.0.0 | >=17.0.0-alpha.27 | 6.x.x |
+| >=5.0.0 | >=17.0.0-alpha.27 | N/A |
+| >=3.0.0 | >=16.0.0-rc.2 | N/A |
+| <=2.1.0 | <=16.0.0-a50  | N/A |
+
+`@blocks-schema` support, which publishes the block schema and documentation through the Volto server, is only available with Volto 19.6 or later. The add-on keeps working on older Volto 19 releases without it.
+
+> [!IMPORTANT]
+> #### `@kitconcept/volto-light-theme` required first
+> 
+> From version ```7.0.0``` onwards, this add-on assumes that you are using the `@kitconcept/volto-light-theme` theme.
+> This add-on can be used without it, but some styles and functionalities may not work as expected, or may require additional configuration or customization.
+
+## Features
+
+- **Slider block** — Registers a `slider` block that allows editors to add a full-width image slider to a Volto page.
+- **Embla Carousel** — Powered by [Embla Carousel](https://www.embla-carousel.com), a modern and extensible carousel library.
+- **Multiple slides** — Each slide supports a title, description, head title, and a linked image target from Plone content.
+- **Autoplay** — Optional autoplay support configurable via `enableAutoPlay` in the block settings.
+- **Navigation** — Previous/next arrow buttons and dot indicators for slide navigation.
+- **Block variations** — Supports Volto block variations to swap in custom slide view components.
+- **Schema enhancer** — Fully extensible via `schemaEnhancer` to add or remove fields per slide or for the block itself.
+- **Data adapter** — Includes a `dataAdapter` hook to react to data changes and sync field values automatically.
+- **volto-light-theme first** — Designed to work with `@kitconcept/volto-light-theme`; styles use plain CSS with `@plone/components`.
+
+## Installation
+
+Add `@kitconcept/volto-slider-block` to your `package.json`:
+
+```json
+"dependencies": {
+    "@kitconcept/volto-slider-block": "*"
+}
+```
+
+Add `@kitconcept/volto-slider-block` to your `volto.config.js`:
+
+```javascript
+const addons = ['@kitconcept/volto-slider-block'];
+```
+
+## Configuration options
+
+### `enableAutoPlay`
+
+This enables the autoplay controls in the block's settings.
+
+```js
+config.blocks.blocksConfig.slider.enableAutoPlay = true;
+```
+
+## Upgrade Guide
+
+### From 7.2.0
+
+The carousel moved to `@kitconcept/slider-block-core`, a compiled package that the block shares with Plone Aurora. The markup and the class names are the same, but shadows of these files need a change:
+
+- `components/DotsAndArrows.jsx` is gone. A shadow of it has no effect, and an import of it fails.
+- `components/View.jsx`, `components/DefaultBody.jsx` and `variants/Simple.jsx` still exist, but only connect the core to Volto. A shadow of the old version of `View.jsx` breaks, because it imports `DotsAndArrows`.
+
+Files in the core can't be shadowed. To change what a slide shows, use a [block variation](#customization).
+
+### `volto-slider-block` 7.0.0
+
+The block has been updated to support Volto 19 and VLT 7 and 8.
+It integrates all the improvements done in VLT during the last years.
+
+#### Complete removal of Semantic UI
+
+The block no longer depends on Semantic UI CSS.
+All the styles have been rewritten using plain CSS `@plone/components`.
+VLT adds `@plone/components` basic styles, so no additional configuration is needed.
+In case you are not using VLT, you may need to add `@plone/components` styles to your project.
+
+### `volto-slider-block` 6.0.0
+
+The underlying library used by this block has been changed.
+Now it uses [Embla Caroussel](https://www.embla-carousel.com).
+Embla Caroussel has a similar API and has all the features that `react-slick` had.
+Embla is more modern and supported, uses hooks to configure itself and it's extensible using plugins.
+It solves all the problems that `react-slick` had, specially in the simplification of the containers and wrappers, and the way it handles the CSS transformations and the width of the elements.
+
+If you've made any CSS customization, the classNames changed, so you'll need to update the CSS following this table.
+
+| Old className   | New className    |
+| --------------- | ---------------- |
+| slick-slider    | slider-wrapper   |
+| slick-list      | slider-viewport  |
+| slick-track     | slider-container |
+| slick-slide     | slider-slide     |
+| slick-arrow     | slider-button    |
+| slick-prev      | slider-button-prev |
+| slick-next      | slider-slide-next  |
+| slick-next      | slider-slide-next  |
+| slick-dots      | slider-dots      |
+| slick-dot       | slider-dot       |
+
+## Customization
+
+You can use a Volto `schemaEnhancer` to modify the existing block schema. The block also can be extended using Volto's block variations.
+
+```
+import { defineMessages } from 'react-intl';
+import { pull } from 'lodash';
+
+import SliderDefaultBody from './components/Blocks/Slider/DefaultBody'; // My custom view component for slides
+
+const messages = defineMessages({
+  color: {
+    id: 'Color',
+    defaultMessage: 'Color',
+  },
+  slideBackgroundColor: {
+    id: 'Slide Background Color',
+    defaultMessage: 'Slide Background Color',
+  },
+  flagColor: {
+    id: 'Flag color',
+    defaultMessage: 'Flag color',
+  },
+});
+
+const BG_COLORS = [
+  { name: 'transparent', label: 'Transparent' },
+  { name: 'grey', label: 'Grey' },
+];
+
+// The schemaEnhancer
+const sliderBlockSchemaEnhancer = ({ formData, schema, intl }) => {
+  schema.properties.slides.schema.fieldsets[0].fields.push(
+    'slideBackgroundColor',
+  );
+  schema.properties.slides.schema.properties.slideBackgroundColor = {
+    widget: 'color_picker',
+    title: intl.formatMessage(messages.slideBackgroundColor),
+    colors: BG_COLORS,
+    default: 'transparent',
+  };
+  pull(schema.properties.slides.schema.fieldsets[0].fields, 'description'); // You can remove fields as well
+  return schema; // You should return the schema back
+};
+const applyConfig = (config) => {
+
+  config.blocks.blocksConfig.slider = {
+    schemaEnhancer: sliderBlockSchemaEnhancer,
+    variations: [
+      {
+        id: 'default',
+        isDefault: true,
+        title: 'Default',
+        view: SliderDefaultBody,
+      },
+    ],
+  }
+}
+```
+
+## Extra Customization
+
+More fields can be added to either the block itself or to each slide. You can use the configuration settings to do so:
+
+```
+config.blocks.blocksConfig.slider.extensions = {
+  blockSchema: {
+    fieldsets: [
+      {
+        id: 'default',
+        title: 'Default',
+        fields: ['new_field'],
+      },
+    ],
+    properties: {
+      new_field: {
+        title: 'New Slider Field',
+      },
+    },
+  },
+  slideSchema: {
+    fieldsets: [
+      {
+        id: 'default',
+        title: 'Default',
+        fields: ['new_field'],
+      },
+    ],
+    properties: {
+      new_field: {
+        title: 'New Slide Field',
+      },
+    },
+      },
+};
+```
+The block and slide schemas will be merged with the existing ones.
+
+## Data adapter
+
+The Teaser has a data adapter function that allows you to both tap into the changes in the settings and issue changes in other settings fields.
+This is valuable in the Teaser block because it saves an internal cache of the target element.
+If you select the target, these values are updated.
+When you update the target, by default these values remain, but you can issue another behavior.
+
+The data adapter function is defined in the block's setting `dataAdapter`.
+You can override it and add your own function, if required.
+The following is the default adapter.
+You should stick to this signature in your custom adapters.
+
+```js
+import { difference } from '@plone/volto/helpers';
+import { replaceItemOfArray } from '@plone/volto/helpers';
+
+export const SliderBlockDataAdapter = ({
+  block,
+  data,
+  id,
+  onChangeBlock,
+  value,
+}) => {
+  let dataSaved = {
+    ...data,
+    [id]: value,
+  };
+
+  if (id === 'slides') {
+    const diff = difference(value, data[id]);
+    const index = diff.findIndex((val) => val);
+    if (diff[index]?.href?.[0]) {
+      dataSaved = {
+        ...dataSaved,
+        slides: replaceItemOfArray(value, index, {
+          ...value[index],
+          title: diff[index].href[0].Title,
+          description: diff[index].href[0].Description,
+          head_title: diff[index].href[0].head_title,
+        }),
+      };
+    }
+  }
+
+  onChangeBlock(block, dataSaved);
+};
+```
+
+## Development
+
+This package is developed in https://github.com/kitconcept/addons, together with the other kitconcept add-ons. See its README.
+
+## License
+
+The project is licensed under the MIT license.
+
+## Credits
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/kitconcept/volto-slider-block/raw/main/dlr_white.svg">
+  <img width="230" alt="Deutsches Zentrum für Luft- und Raumfahrt" src="https://github.com/kitconcept/volto-slider-block/raw/main/dlr.svg">
+</picture>
+
+<img alt="Forschungszentrum Jülich" src="https://github.com/kitconcept/volto-slider-block/raw/main/fz-juelich.svg" width="200px" />
+
+The development of this plugin has been kindly sponsored by [Forschungszentrum Jülich](https://fz-juelich.de) and the [German Aerospace Center (DLR)](https://dlr.de).
