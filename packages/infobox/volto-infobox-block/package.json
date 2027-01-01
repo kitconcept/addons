@@ -1,0 +1,54 @@
+{
+  "name": "@kitconcept/volto-infobox-block",
+  "version": "1.0.0-alpha.0",
+  "description": "An infobox block for Volto: an optional icon, a title, rich text and a call-to-action button.",
+  "main": "src/index.ts",
+  "license": "MIT",
+  "keywords": [
+    "volto-addon",
+    "volto",
+    "plone",
+    "react"
+  ],
+  "author": "kitconcept GmbH",
+  "homepage": "https://github.com/kitconcept/addons#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kitconcept/addons.git",
+    "directory": "packages/infobox/volto-infobox-block"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "i18n": "rm -rf build/messages && NODE_ENV=production i18n --addon"
+  },
+  "addons": [
+    "@kitconcept/volto-bm3-compat"
+  ],
+  "dependencies": {
+    "@kitconcept/volto-bm3-compat": "workspace:^",
+    "classnames": "^2.5.1"
+  },
+  "peerDependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-intl": "^3.12.1"
+  },
+  "devDependencies": {
+    "@plone/registry": "workspace:*",
+    "@plone/scripts": "workspace:*",
+    "@plone/types": "workspace:*",
+    "@testing-library/react": "^16.2.0",
+    "@types/react": "^18.3.1",
+    "@types/react-dom": "^18.3.1",
+    "typescript": "^5.7.3",
+    "vitest": "catalog:"
+  },
+  "files": [
+    "CHANGELOG.md",
+    "README.md",
+    "locales",
+    "src"
+  ]
+}

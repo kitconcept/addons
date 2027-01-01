@@ -23,6 +23,21 @@ export async function addBlock(page: Page, group: string, blockId: string) {
   await page.locator(`.blocks-chooser .${group} .button.${blockId}`).click();
 }
 
+/** Adds a block by typing `/` and its name in the text block. */
+export async function addBlockFromSlashMenu(
+  page: Page,
+  blockType: string,
+  searchTerm = blockType,
+) {
+  const editor = page.locator('.block .slate-editor [contenteditable=true]');
+  await editor.click();
+  await editor.pressSequentially(`/${searchTerm}`);
+  await expect(
+    page.locator(`.power-user-menu .item.active.${blockType}`),
+  ).toBeVisible();
+  await editor.press('Enter');
+}
+
 /** Saves the form and waits for the view of the content. */
 export async function save(page: Page) {
   const contentURL = new URL(page.url());
