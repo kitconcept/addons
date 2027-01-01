@@ -1,0 +1,59 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"POT-Creation-Date: 2026-09-29 11:19+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI +ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0\n"
+"Language-Code: en\n"
+"Language-Name: English\n"
+"Preferred-Encodings: utf-8 latin1\n"
+"Domain: DOMAIN\n"
+
+#: kitconcept/keywordmanager/controlpanel.py:33
+msgid "Always reindex"
+msgstr ""
+
+#: kitconcept/keywordmanager/profiles.zcml:13
+msgid "Change, merge and delete keywords (subjects) in Plone."
+msgstr ""
+
+#: kitconcept/keywordmanager/profiles.zcml:22
+msgid "Create example content to showcase this addon."
+msgstr ""
+
+#: kitconcept/keywordmanager/controlpanel.py:13
+msgid "Ignore indexes"
+msgstr ""
+
+#: kitconcept/keywordmanager/controlpanel.py:14
+msgid "Indexes of type 'KeywordIndex' that the Keyword Manager shouldn't be able to manage. These are disallowed intentionally, since managing them could cause problems. Provide the values as a comma-separated string, e.g. \"block_types, object_provides\"."
+msgstr ""
+
+#: kitconcept/keywordmanager/controlpanel.py:34
+msgid "Indexes that should always be reindexed when merging or deleting keywords on objects. Most users won't need to configure this. Provide the values as a comma-separated string, e.g. \"block_types, object_provides\"."
+msgstr ""
+
+#: kitconcept/keywordmanager/controlpanel.py:49
+msgid "Keyword Manager Settings"
+msgstr ""
+
+#: kitconcept/keywordmanager/profiles.zcml:22
+msgid "Keyword Manager: Example content"
+msgstr ""
+
+#: kitconcept/keywordmanager/profiles.zcml:13
+msgid "Keyword Manager: Install"
+msgstr ""
+
+#: kitconcept/keywordmanager/profiles.zcml:30
+msgid "Keyword Manager: Uninstall"
+msgstr ""
+
+#: kitconcept/keywordmanager/profiles.zcml:30
+msgid "Uninstall Keyword Manager setup."
+msgstr ""

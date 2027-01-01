@@ -11,6 +11,7 @@ WORKDIR /app
 COPY backend/scripts/ scripts/
 COPY backend src
 COPY packages/contact/kitconcept.contactblock packages/contact/kitconcept.contactblock
+COPY packages/keywordmanager/kitconcept.keywordmanager packages/keywordmanager/kitconcept.keywordmanager
 
 # Install local requirements and pre-compile mo files
 RUN <<EOT
@@ -34,8 +35,8 @@ LABEL maintainer="kitconcept GmbH" \
       org.label-schema.vendor="kitconcept GmbH"
 
 # Those of the base image, plus the backend add-ons
-ENV CONFIGURE_PACKAGES="plone.app.contenttypes,plone.restapi,plone.volto,plone.volto.cors,kitconcept.contactblock"
-ENV APPLY_PROFILES="plone.app.contenttypes:plone-content,plone.restapi:default,plone.volto:default,kitconcept.contactblock:default"
+ENV CONFIGURE_PACKAGES="plone.app.contenttypes,plone.restapi,plone.volto,plone.volto.cors,kitconcept.contactblock,kitconcept.keywordmanager"
+ENV APPLY_PROFILES="plone.app.contenttypes:plone-content,plone.restapi:default,plone.volto:default,kitconcept.contactblock:default,kitconcept.keywordmanager:default"
 
 # Copy /app from builder
 COPY --from=builder /app /app

@@ -16,6 +16,7 @@ The kitconcept add-ons for Volto and Plone Aurora in one repository, with the re
 | Carousel | `volto-carousel-block` | none yet | none |
 | Highlight | `volto-highlight-block` | none yet | none |
 | Timeline | `volto-timeline-block` | none yet | none |
+| Keyword Manager | `volto-keywordmanager`, with the backend `kitconcept.keywordmanager` | none yet | none |
 
 `volto-bm3-compat`, which some of the Volto blocks use, is for Volto only.
 

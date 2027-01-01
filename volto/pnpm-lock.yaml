@@ -298,6 +298,7 @@ overrides:
   '@kitconcept/volto-iframe-block': workspace:*
   '@kitconcept/volto-infobox-block': workspace:*
   '@kitconcept/volto-introduction-block': workspace:*
+  '@kitconcept/volto-keywordmanager': workspace:*
   '@kitconcept/volto-separator-block': workspace:*
   '@kitconcept/volto-slider-block': workspace:*
   '@kitconcept/volto-timeline-block': workspace:*
@@ -346,6 +347,9 @@ importers:
       '@kitconcept/volto-introduction-block':
         specifier: workspace:*
         version: link:../packages/introduction/volto-introduction-block
+      '@kitconcept/volto-keywordmanager':
+        specifier: workspace:*
+        version: link:../packages/keywordmanager/volto-keywordmanager
       '@kitconcept/volto-separator-block':
         specifier: workspace:*
         version: link:../packages/separator/volto-separator-block
@@ -855,6 +859,61 @@ importers:
       '@types/react-dom':
         specifier: ^18.3.1
         version: 18.3.7(@types/react@18.3.33)
+      typescript:
+        specifier: ^5.7.3
+        version: 5.9.3
+      vitest:
+        specifier: 'catalog:'
+        version: 4.1.12(@types/node@24.19.5)(@vitest/coverage-v8@4.1.12)(@vitest/ui@4.1.12)(jsdom@28.1.0(@noble/hashes@1.8.2)(supports-color@8.1.1))(vite@6.4.6(@types/node@24.19.5)(jiti@2.7.0)(less@3.13.1)(lightningcss@1.33.0)(sass@1.58.0)(terser@5.51.3)(yaml@2.9.1))
+
+  ../packages/keywordmanager/volto-keywordmanager:
+    dependencies:
+      '@plone/components':
+        specifier: workspace:*
+        version: link:../../../volto/core/packages/components
+      react:
+        specifier: ^18.2.0
+        version: 18.2.0
+      react-aria-components:
+        specifier: 'catalog:'
+        version: 1.23.0(@types/react@18.3.33)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
+      react-dom:
+        specifier: ^18.2.0
+        version: 18.2.0(react@18.2.0)
+      react-intl:
+        specifier: ^3.12.1
+        version: 3.12.1(@types/react@18.3.33)(react@18.2.0)
+      react-redux:
+        specifier: 8.1.2
+        version: 8.1.2(@types/react-dom@18.3.7(@types/react@18.3.33))(@types/react@18.3.33)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(redux@4.2.1)
+      react-router-dom:
+        specifier: 5.2.0
+        version: 5.2.0(react@18.2.0)
+      react-toastify:
+        specifier: 5.5.0
+        version: 5.5.0(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
+    devDependencies:
+      '@plone/registry':
+        specifier: workspace:*
+        version: link:../../../volto/core/packages/registry
+      '@plone/scripts':
+        specifier: workspace:*
+        version: link:../../../volto/core/packages/scripts
+      '@plone/types':
+        specifier: workspace:*
+        version: link:../../../volto/core/packages/types
+      '@testing-library/react':
+        specifier: ^16.2.0
+        version: 16.3.3(@testing-library/dom@10.4.0)(@types/react-dom@18.3.7(@types/react@18.3.33))(@types/react@18.3.33)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
+      '@types/react':
+        specifier: ^18.3.1
+        version: 18.3.33
+      '@types/react-dom':
+        specifier: ^18.3.1
+        version: 18.3.7(@types/react@18.3.33)
+      '@types/react-router-dom':
+        specifier: ^5.3.3
+        version: 5.3.3
       typescript:
         specifier: ^5.7.3
         version: 5.9.3
@@ -20096,7 +20155,7 @@ snapshots:
       '@babel/runtime': 7.29.20
       history: 4.10.1
       loose-envify: 1.4.0
-      prop-types: 15.7.2
+      prop-types: 15.8.1
       react: 18.2.0
       react-router: 5.2.0(react@18.2.0)
       tiny-invariant: 1.3.3
