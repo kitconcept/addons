@@ -222,6 +222,31 @@ apps = ["volto"]
 [package.publishing]
 mode = "trusted"
 
+# The backend of the Keyword Manager.
+[[package]]
+type = "python-plone"
+name = "kitconcept.keywordmanager"
+path = "packages/keywordmanager/kitconcept.keywordmanager"
+code_path = "src/kitconcept/keywordmanager"
+changelog = "packages/keywordmanager/kitconcept.keywordmanager/CHANGELOG.md"
+towncrier.settings = "packages/keywordmanager/kitconcept.keywordmanager/pyproject.toml"
+apps = ["backend"]
+
+[package.publishing]
+mode = "trusted"
+
+[[package]]
+type = "node-volto"
+name = "@kitconcept/volto-keywordmanager"
+path = "packages/keywordmanager/volto-keywordmanager"
+code_path = "src"
+changelog = "packages/keywordmanager/volto-keywordmanager/CHANGELOG.md"
+towncrier.settings = "packages/keywordmanager/volto-keywordmanager/towncrier.toml"
+apps = ["volto"]
+
+[package.publishing]
+mode = "trusted"
+
 [[package]]
 type = "node-volto"
 name = "@kitconcept/volto-separator-block"

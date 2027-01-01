@@ -1,14 +1,3 @@
-import { defineConfig } from 'vitest/config';
-import voltoVitestConfig from '@plone/volto/vitest.config.mjs';
-import path from 'path';
+import addonConfig from '../../../volto/vitest.addon.mjs';
 
-export default defineConfig({
-  ...voltoVitestConfig,
-  resolve: {
-    alias: {
-      '@plone/volto': path.resolve(__dirname, '../../core/packages/volto/src'), // Add paths accordingly
-      '@kitconcept/volto-keywordmanager': path.resolve(__dirname, './src'),
-      // 'promise-file-reader': require.resolve('promise-file-reader') // Add to identify dependency from package
-    },
-  },
-});
+export default addonConfig();

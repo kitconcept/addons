@@ -11,6 +11,7 @@ WORKDIR /app
 COPY backend/scripts/ scripts/
 COPY backend src
 COPY packages/contact/kitconcept.contactblock packages/contact/kitconcept.contactblock
+COPY packages/keywordmanager/kitconcept.keywordmanager packages/keywordmanager/kitconcept.keywordmanager
 
 # Install local requirements and pre-compile mo files
 RUN <<EOT

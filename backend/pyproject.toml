@@ -30,6 +30,7 @@ dependencies = [
     "Products.CMFPlone",
     "plone.volto>=6.2.1",
     "kitconcept.contactblock",
+    "kitconcept.keywordmanager",
 ]
 
 [project.optional-dependencies]

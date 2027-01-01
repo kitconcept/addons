@@ -4,5 +4,6 @@
   <dependencies>
     <dependency>profile-plone.volto:default</dependency>
     <dependency>profile-kitconcept.contactblock:default</dependency>
+    <dependency>profile-kitconcept.keywordmanager:default</dependency>
   </dependencies>
 </metadata>
