@@ -17,7 +17,7 @@ One repository for all kitconcept add-ons, for Volto and Plone Aurora, as their 
 
 ## What works
 
-Button, Slider, Heading, Separator, Iframe (Volto and Aurora), Contact (Volto and Python), bm3-compat, Introduction, Banner, Infobox, Carousel and Highlight (Volto). Both apps build. Lint, unit, backend and browser tests pass, and all images build.
+Button, Slider, Heading, Separator, Iframe (Volto and Aurora), Contact (Volto and Python), bm3-compat, Introduction, Banner, Infobox, Carousel, Highlight and Timeline (Volto). Both apps build. Lint, unit, backend and browser tests pass, and all images build.
 
 Changed in comparison with the published packages, each with a news fragment: the Button view, the Slider carousel and arrows, the Banner settings without VLT, and the error handling of the contact form.
 
@@ -84,7 +84,7 @@ The order of the Volto parts, agreed with the maintainer:
 | 5 | Carousel (done) | no | 1 | Share the Embla logic; replace Volto's Teaser body | M |
 | 6 | Highlight (done) | no | 1 | Rich text plus fields: its own editor node and a migration, plus image upload and a colour picker that Aurora lacks | M–L |
 | 7 | Iframe (done) | no | 1 | Done too, with a core | S |
-| 8 | Timeline | no | 1 | Not assessed. It also has a template for the listing block | S |
+| 8 | Timeline (done) | no | 1 | Not assessed. It also has a template for the listing block | S |
 | 9 | Maintenance Banner | yes | 6 | Not assessed. Not a block: a slot above the header, and a control panel | S |
 | 10 | Keyword Manager (`kitconcept/kitconcept-keywordmanager`) | yes | 1 | Not assessed. Not a block: a control panel | M |
 | 11 | DSGVO Banner | no | 1 | A rewrite without Redux and Semantic UI; consent also covers Aurora's Maps and Video | L |
@@ -98,7 +98,7 @@ What to know before moving them:
 - **READMEs.** The old release script copied the README of the repository into the package, and the package's `.gitignore` hides it. For each add-on, remove that line and bring the user documentation, the upgrade guide and the credits of the sponsors into the package.
 - **The old test apps often load VLT**, and the Volto app here doesn't. An add-on may rely on settings that only VLT makes, as Banner did with `config.blocks.widths`: add and edit its block in the app here.
 - **Logos and Calendar import from VLT**, which the Volto app here doesn't have.
-- **Timeline** has a video of 22.5 MB in `packages/volto-timeline-block/assets/`. Don't import that folder.
+- **Timeline:** its `assets/` folder, with a video of 22.5 MB, was left out of the import. The README shows the screenshot from the old repository.
 - **Iframe:** `kitconcept.intranet` shadows `helpers/isValidUrl.js`, so that file has to keep its path. Its packages brought their Storybook stories and guides (`*.stories.*` and `.storybook/`), but this repository has no Storybook that shows them. The old repository has one for each app, in `volto/.storybook` and `aurora/.storybook`. Whether to bring them, for all add-ons, is the maintainer's decision.
 
 The sizes come from reading the code, not from trying. Out of scope unless the maintainer says otherwise: VLT, `kitconcept-core`, `kitconcept.solr`, `plone/form-block` and add-ons of other organisations.

@@ -119,6 +119,9 @@ export const defaultStylingSchema = ({ schema, formData, intl }) => {
 
   addStyling({ schema, intl });
 
+  // Without a theme, a site has no `themes`, and Volto's widget can't do without.
+  if (!themes?.length) return schema;
+
   const stylingIndex = schema.fieldsets.findIndex(
     (item) => item.id === 'styling',
   );

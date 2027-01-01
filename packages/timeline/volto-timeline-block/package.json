@@ -1,6 +1,6 @@
 {
   "name": "@kitconcept/volto-timeline-block",
-  "version": "1.0.0-alpha.1",
+  "version": "1.0.0-alpha.0",
   "description": "A new timeline block for Volto",
   "main": "src/index.ts",
   "license": "MIT",
@@ -10,36 +10,42 @@
     "plone",
     "react"
   ],
-  "author": "Kitconcept, Gmbh",
-  "homepage": "https://github.com/kitconcept/volto-timeline-block#readme",
+  "author": "kitconcept, GmbH",
+  "homepage": "https://github.com/kitconcept/addons#readme",
   "repository": {
     "type": "git",
-    "url": "git@github.com:kitconcept/volto-timeline-block"
+    "url": "git+https://github.com/kitconcept/addons.git",
+    "directory": "packages/timeline/volto-timeline-block"
   },
   "publishConfig": {
     "access": "public"
   },
   "scripts": {
-    "i18n": "rm -rf build/messages && NODE_ENV=production i18n --addon",
-    "dry-release": "release-it --dry-run",
-    "release": "release-it",
-    "release-major-alpha": "release-it major --preRelease=alpha",
-    "release-alpha": "release-it --preRelease=alpha"
+    "i18n": "rm -rf build/messages && NODE_ENV=production i18n --addon"
   },
   "addons": [],
   "peerDependencies": {
     "react": "^18.2.0",
-    "react-dom": "^18.2.0"
+    "react-dom": "^18.2.0",
+    "react-intl": "^3.12.1"
   },
   "devDependencies": {
     "@plone/registry": "workspace:*",
     "@plone/scripts": "workspace:*",
     "@plone/types": "workspace:*",
+    "@testing-library/react": "^16.2.0",
     "@types/react": "^18.3.1",
     "@types/react-dom": "^18.3.1",
     "typescript": "^5.7.3",
-    "@testing-library/react": "^16.2.0",
-    "release-it": "^19.0.5",
-    "vitest": "^3.2.4"
+    "vitest": "catalog:"
+  },
+  "files": [
+    "CHANGELOG.md",
+    "README.md",
+    "locales",
+    "src"
+  ],
+  "dependencies": {
+    "classnames": "^2.5.1"
   }
 }
