@@ -286,6 +286,7 @@ overrides:
   '@pmmmwh/react-refresh-webpack-plugin': ^0.5.15
   react-refresh: ^0.14.2
   '@kitconcept/button-block-core': workspace:*
+  '@kitconcept/iframe-block-core': workspace:*
   '@kitconcept/slider-block-core': workspace:*
   '@kitconcept/volto-banner-block': workspace:*
   '@kitconcept/volto-bm3-compat': workspace:*
@@ -294,6 +295,7 @@ overrides:
   '@kitconcept/volto-contact-block': workspace:*
   '@kitconcept/volto-heading-block': workspace:*
   '@kitconcept/volto-highlight-block': workspace:*
+  '@kitconcept/volto-iframe-block': workspace:*
   '@kitconcept/volto-infobox-block': workspace:*
   '@kitconcept/volto-introduction-block': workspace:*
   '@kitconcept/volto-separator-block': workspace:*
@@ -334,6 +336,9 @@ importers:
       '@kitconcept/volto-highlight-block':
         specifier: workspace:*
         version: link:../packages/highlight/volto-highlight-block
+      '@kitconcept/volto-iframe-block':
+        specifier: workspace:*
+        version: link:../packages/iframe/volto-iframe-block
       '@kitconcept/volto-infobox-block':
         specifier: workspace:*
         version: link:../packages/infobox/volto-infobox-block
@@ -668,6 +673,85 @@ importers:
       react-intl:
         specifier: ^3.12.1
         version: 3.12.1(@types/react@18.3.33)(react@18.2.0)
+    devDependencies:
+      '@plone/registry':
+        specifier: workspace:*
+        version: link:../../../volto/core/packages/registry
+      '@plone/scripts':
+        specifier: workspace:*
+        version: link:../../../volto/core/packages/scripts
+      '@plone/types':
+        specifier: workspace:*
+        version: link:../../../volto/core/packages/types
+      '@testing-library/react':
+        specifier: ^16.2.0
+        version: 16.3.3(@testing-library/dom@10.4.0)(@types/react-dom@18.3.7(@types/react@18.3.33))(@types/react@18.3.33)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
+      '@types/react':
+        specifier: ^18.3.1
+        version: 18.3.33
+      '@types/react-dom':
+        specifier: ^18.3.1
+        version: 18.3.7(@types/react@18.3.33)
+      typescript:
+        specifier: ^5.7.3
+        version: 5.9.3
+      vitest:
+        specifier: 'catalog:'
+        version: 4.1.12(@types/node@24.19.5)(@vitest/coverage-v8@4.1.12)(@vitest/ui@4.1.12)(jsdom@28.1.0(@noble/hashes@1.8.2)(supports-color@8.1.1))(vite@6.4.6(@types/node@24.19.5)(jiti@2.7.0)(less@3.13.1)(lightningcss@1.33.0)(sass@1.58.0)(terser@5.51.3)(yaml@2.9.1))
+
+  ../packages/iframe/iframe-block-core:
+    devDependencies:
+      '@testing-library/react':
+        specifier: ^16.2.0
+        version: 16.3.3(@testing-library/dom@10.4.0)(@types/react-dom@18.3.7(@types/react@18.3.33))(@types/react@18.3.33)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
+      '@types/react':
+        specifier: ^18.3.1
+        version: 18.3.33
+      '@types/react-dom':
+        specifier: ^18.3.1
+        version: 18.3.7(@types/react@18.3.33)
+      jsdom:
+        specifier: ^22.1.0
+        version: 22.1.0(supports-color@8.1.1)
+      react:
+        specifier: 18.2.0
+        version: 18.2.0
+      react-dom:
+        specifier: 18.2.0
+        version: 18.2.0(react@18.2.0)
+      tsdown:
+        specifier: ^0.23.0
+        version: 0.23.13(typescript@5.9.3)
+      typescript:
+        specifier: ^5.7.3
+        version: 5.9.3
+      vitest:
+        specifier: ^4.1.12
+        version: 4.1.12(@types/node@24.19.5)(@vitest/coverage-v8@4.1.12)(@vitest/ui@4.1.12)(jsdom@22.1.0(supports-color@8.1.1))(vite@6.4.6(@types/node@24.19.5)(jiti@2.7.0)(less@3.13.1)(lightningcss@1.33.0)(sass@1.58.0)(terser@5.51.3)(yaml@2.9.1))
+
+  ../packages/iframe/volto-iframe-block:
+    dependencies:
+      '@kitconcept/iframe-block-core':
+        specifier: workspace:*
+        version: file:../packages/iframe/iframe-block-core(react@18.2.0)
+      classnames:
+        specifier: ^2.5.1
+        version: 2.5.1
+      react:
+        specifier: ^18.2.0
+        version: 18.2.0
+      react-dom:
+        specifier: ^18.2.0
+        version: 18.2.0(react@18.2.0)
+      react-intl:
+        specifier: ^3.12.1
+        version: 3.12.1(@types/react@18.3.33)(react@18.2.0)
+      react-toastify:
+        specifier: 5.5.0
+        version: 5.5.0(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
+    dependenciesMeta:
+      '@kitconcept/iframe-block-core':
+        injected: true
     devDependencies:
       '@plone/registry':
         specifier: workspace:*
@@ -3773,6 +3857,11 @@ packages:
 
   '@kitconcept/button-block-core@file:../packages/button/button-block-core':
     resolution: {directory: ../packages/button/button-block-core, type: directory}
+    peerDependencies:
+      react: ^18.2.0 || ^19.0.0
+
+  '@kitconcept/iframe-block-core@file:../packages/iframe/iframe-block-core':
+    resolution: {directory: ../packages/iframe/iframe-block-core, type: directory}
     peerDependencies:
       react: ^18.2.0 || ^19.0.0
 
@@ -13274,6 +13363,10 @@ snapshots:
     dependencies:
       react: 18.2.0
 
+  '@kitconcept/iframe-block-core@file:../packages/iframe/iframe-block-core(react@18.2.0)':
+    dependencies:
+      react: 18.2.0
+
   '@kitconcept/slider-block-core@file:../packages/slider/slider-block-core(embla-carousel@8.6.0)(react@18.2.0)':
     dependencies:
       embla-carousel-autoplay: 8.6.0(embla-carousel@8.6.0)
@@ -20049,7 +20142,7 @@ snapshots:
     dependencies:
       '@babel/runtime': 7.29.20
       classnames: 2.5.1
-      prop-types: 15.7.2
+      prop-types: 15.8.1
       react: 18.2.0
       react-dom: 18.2.0(react@18.2.0)
       react-transition-group: 4.4.5(react-dom@18.2.0(react@18.2.0))(react@18.2.0)

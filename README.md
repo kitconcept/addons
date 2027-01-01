@@ -1,6 +1,6 @@
 # kitconcept-addons
 
-The kitconcept add-ons for Volto and Plone Aurora in one repository, with the repoplone 2 layout. It holds six add-ons so far, and nothing is released from it yet.
+The kitconcept add-ons for Volto and Plone Aurora in one repository, with the repoplone 2 layout. Nothing is released from it yet.
 
 | Block | Volto | Aurora | Shared core |
 | --- | --- | --- | --- |
@@ -9,6 +9,14 @@ The kitconcept add-ons for Volto and Plone Aurora in one repository, with the re
 | Contact | `volto-contact-block`, with the backend `kitconcept.contactblock` | none yet | none |
 | Separator | `volto-separator-block` | `aurora-separator-block`: settings for the native separator, and a migration | none |
 | Heading | `volto-heading-block` | `aurora-heading-block`: a migration to native headings | none |
+| Iframe | `volto-iframe-block` | `aurora-iframe-block`: a block | `iframe-block-core` |
+| Introduction | `volto-introduction-block` | none: to become a native Plate block | none |
+| Infobox | `volto-infobox-block` | none: to become a native Plate block | none |
+| Banner | `volto-banner-block` | none yet | none |
+| Carousel | `volto-carousel-block` | none yet | none |
+| Highlight | `volto-highlight-block` | none yet | none |
+
+`volto-bm3-compat`, which some of the Volto blocks use, is for Volto only.
 
 See [docs/handover.md](docs/handover.md) for the state and the next steps, and [AGENTS.md](AGENTS.md) for the checks and the traps.
 

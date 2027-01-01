@@ -37,6 +37,7 @@
     "react-router": "catalog:",
     "@kitconcept/aurora-button-block": "workspace:*",
     "@kitconcept/aurora-heading-block": "workspace:*",
+    "@kitconcept/aurora-iframe-block": "workspace:*",
     "@kitconcept/aurora-separator-block": "workspace:*",
     "@kitconcept/aurora-slider-block": "workspace:*"
   },

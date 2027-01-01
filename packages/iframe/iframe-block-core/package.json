@@ -1,6 +1,6 @@
 {
   "name": "@kitconcept/iframe-block-core",
-  "version": "2.5.0",
+  "version": "1.0.0-alpha.0",
   "description": "Host-neutral URL check, frame layout and published content of the iFrame block, shared by the Volto and Plone Aurora iFrame block add-ons.",
   "license": "MIT",
   "type": "module",
@@ -12,11 +12,11 @@
     "react"
   ],
   "author": "kitconcept GmbH",
-  "homepage": "https://github.com/kitconcept/plone-iframe-block#readme",
+  "homepage": "https://github.com/kitconcept/addons#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/kitconcept/plone-iframe-block.git",
-    "directory": "packages/iframe-block-core"
+    "url": "git+https://github.com/kitconcept/addons.git",
+    "directory": "packages/iframe/iframe-block-core"
   },
   "publishConfig": {
     "access": "public"
@@ -39,6 +39,16 @@
       }
     },
     "./styles.css": "./dist/styles.css",
+    "./*": {
+      "import": {
+        "types": "./dist/*.d.ts",
+        "default": "./dist/*.js"
+      },
+      "require": {
+        "types": "./dist/*.d.cts",
+        "default": "./dist/*.cjs"
+      }
+    },
     "./package.json": "./package.json"
   },
   "files": [
@@ -47,15 +57,13 @@
     "CHANGELOG.md"
   ],
   "scripts": {
-    "build": "tsup",
-    "dev": "tsup --watch",
+    "build": "tsdown",
+    "dev": "tsdown --watch",
     "test": "vitest",
-    "typecheck": "tsc --noEmit",
-    "prepublishOnly": "pnpm build"
+    "typecheck": "tsc --noEmit"
   },
   "peerDependencies": {
-    "react": "^18.2.0 || ^19.0.0",
-    "react-dom": "^18.2.0 || ^19.0.0"
+    "react": "^18.2.0 || ^19.0.0"
   },
   "devDependencies": {
     "@testing-library/react": "^16.2.0",
@@ -64,8 +72,8 @@
     "jsdom": "^22.1.0",
     "react": "18.2.0",
     "react-dom": "18.2.0",
-    "tsup": "^8.5.0",
+    "tsdown": "^0.23.0",
     "typescript": "^5.7.3",
-    "vitest": "^3.1.2"
+    "vitest": "^4.1.12"
   }
 }

@@ -24,6 +24,7 @@ overrides:
   # distributions, whatever version another package asks for. Otherwise pnpm
   # could install a published copy next to them.
   '@kitconcept/button-block-core': 'workspace:*'
+  '@kitconcept/iframe-block-core': 'workspace:*'
   '@kitconcept/slider-block-core': 'workspace:*'
   '@kitconcept/volto-banner-block': 'workspace:*'
   '@kitconcept/volto-bm3-compat': 'workspace:*'
@@ -32,6 +33,7 @@ overrides:
   '@kitconcept/volto-contact-block': 'workspace:*'
   '@kitconcept/volto-heading-block': 'workspace:*'
   '@kitconcept/volto-highlight-block': 'workspace:*'
+  '@kitconcept/volto-iframe-block': 'workspace:*'
   '@kitconcept/volto-infobox-block': 'workspace:*'
   '@kitconcept/volto-introduction-block': 'workspace:*'
   '@kitconcept/volto-separator-block': 'workspace:*'

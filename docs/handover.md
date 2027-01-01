@@ -1,6 +1,6 @@
 # Handover
 
-State on 2026-12-31. Update this file when a step is done, and remove it when all are.
+State on 2027-01-01. Update this file when a step is done, and remove it when all are.
 
 ## Goal
 
@@ -17,7 +17,7 @@ One repository for all kitconcept add-ons, for Volto and Plone Aurora, as their 
 
 ## What works
 
-Button, Slider, Heading, Separator (Volto and Aurora), Contact (Volto and Python), bm3-compat, Introduction, Banner, Infobox, Carousel and Highlight (Volto). Both apps build. Lint, unit, backend and browser tests pass, and all images build.
+Button, Slider, Heading, Separator, Iframe (Volto and Aurora), Contact (Volto and Python), bm3-compat, Introduction, Banner, Infobox, Carousel and Highlight (Volto). Both apps build. Lint, unit, backend and browser tests pass, and all images build.
 
 Changed in comparison with the published packages, each with a news fragment: the Button view, the Slider carousel and arrows, the Banner settings without VLT, and the error handling of the contact form.
 
@@ -83,7 +83,7 @@ The order of the Volto parts, agreed with the maintainer:
 | 4 | Infobox (done) | no | 3, in Playwright | No add-on: a native Plate block | S |
 | 5 | Carousel (done) | no | 1 | Share the Embla logic; replace Volto's Teaser body | M |
 | 6 | Highlight (done) | no | 1 | Rich text plus fields: its own editor node and a migration, plus image upload and a colour picker that Aurora lacks | M–L |
-| 7 | Iframe | no | 1 | In https://github.com/kitconcept/volto-iframe-block/pull/21, which is open: agree with its author first | S |
+| 7 | Iframe (done) | no | 1 | Done too, with a core | S |
 | 8 | Timeline | no | 1 | Not assessed. It also has a template for the listing block | S |
 | 9 | Maintenance Banner | yes | 6 | Not assessed. Not a block: a slot above the header, and a control panel | S |
 | 10 | Keyword Manager (`kitconcept/kitconcept-keywordmanager`) | yes | 1 | Not assessed. Not a block: a control panel | M |
@@ -99,7 +99,7 @@ What to know before moving them:
 - **The old test apps often load VLT**, and the Volto app here doesn't. An add-on may rely on settings that only VLT makes, as Banner did with `config.blocks.widths`: add and edit its block in the app here.
 - **Logos and Calendar import from VLT**, which the Volto app here doesn't have.
 - **Timeline** has a video of 22.5 MB in `packages/volto-timeline-block/assets/`. Don't import that folder.
-- **Iframe:** `kitconcept.intranet` shadows `helpers/isValidUrl.js`, so that file has to keep its path.
+- **Iframe:** `kitconcept.intranet` shadows `helpers/isValidUrl.js`, so that file has to keep its path. Its packages brought their Storybook stories and guides (`*.stories.*` and `.storybook/`), but this repository has no Storybook that shows them. The old repository has one for each app, in `volto/.storybook` and `aurora/.storybook`. Whether to bring them, for all add-ons, is the maintainer's decision.
 
 The sizes come from reading the code, not from trying. Out of scope unless the maintainer says otherwise: VLT, `kitconcept-core`, `kitconcept.solr`, `plone/form-block` and add-ons of other organisations.
 

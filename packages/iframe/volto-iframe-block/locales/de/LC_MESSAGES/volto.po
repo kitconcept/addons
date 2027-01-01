@@ -83,7 +83,7 @@ msgstr "Geben Sie eine URL ein"
 #. Default: "Values are in Pixels (e.g. 100 or 100px) or Percent (e.g. 100%)"
 #: components/schema
 msgid "Values are in Pixels (e.g. 100 or 100px) or Percent (e.g. 100%)"
-msgstr "Werte können in Pixeln (z.B. "100" oder "100px") oder in Prozent (z.B. "100%") angegeben werden."
+msgstr "Werte können in Pixeln (z.B. \"100\" oder \"100px\") oder in Prozent (z.B. \"100%\") angegeben werden."
 
 #. Default: "Width"
 #: components/schema

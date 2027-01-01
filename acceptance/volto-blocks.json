@@ -110,9 +110,23 @@
         }
       ],
       "plaintext": "Welcome to our services, see the overview."
+    },
+    "f": {
+      "@type": "iframe",
+      "src": "https://www.example.org/embed",
+      "title": "Map of Bonn",
+      "description": "The center of the city.",
+      "credit": {
+        "content-type": "text/html",
+        "data": "<p>Example.org</p>",
+        "encoding": "utf8"
+      },
+      "width": "center",
+      "height": "300",
+      "preserveAspectRatio": false
     }
   },
   "blocks_layout": {
-    "items": ["t", "i", "h", "s1", "s2", "b1", "b2", "sl"]
+    "items": ["t", "i", "h", "s1", "s2", "b1", "b2", "sl", "f"]
   }
 }

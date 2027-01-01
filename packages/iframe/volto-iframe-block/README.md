@@ -3,7 +3,6 @@
 A [Volto](https://github.com/plone/volto) add-on that provides an iFrame block for embedding external pages in a [Plone](https://plone.org) page.
 
 [![npm](https://img.shields.io/npm/v/@kitconcept/volto-iframe-block)](https://www.npmjs.com/package/@kitconcept/volto-iframe-block)
-[![CI](https://github.com/kitconcept/plone-iframe-block/actions/workflows/main.yml/badge.svg)](https://github.com/kitconcept/plone-iframe-block/actions/workflows/main.yml)
 
 For Plone Aurora, use [`@kitconcept/aurora-iframe-block`](https://www.npmjs.com/package/@kitconcept/aurora-iframe-block), which reads the same data.
 
@@ -49,7 +48,7 @@ config.blocks.blocksConfig.iframe.validUrls = [
 
 ## Development
 
-This add-on is developed in the [plone-iframe-block](https://github.com/kitconcept/plone-iframe-block) repository, with a Volto app in `volto/` and a demo backend. See its README to set up the development environment.
+This package is developed in https://github.com/kitconcept/addons, together with the other kitconcept add-ons. See its README.
 
 ## License
 
