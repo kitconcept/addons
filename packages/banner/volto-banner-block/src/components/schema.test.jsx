@@ -35,4 +35,16 @@ describe('BannerBlockSchema', () => {
       'additionalText',
     ]);
   });
+
+  it('offers its widths when no theme has set any', () => {
+    const { widths } = config.blocks;
+    config.blocks.widths = undefined;
+
+    const schema = BannerBlockSchema({ data: { '@type': 'banner' }, intl });
+    config.blocks.widths = widths;
+
+    expect(
+      schema.properties.styles.schema.properties['blockWidth:noprefix'].actions,
+    ).toEqual(['layout', 'full']);
+  });
 });

@@ -2,29 +2,12 @@ import AxeBuilder from '@axe-core/playwright';
 import type { Locator, Page } from '@playwright/test';
 
 import { addBlock, editDocument, save } from './blocks';
-import { createContent } from './content';
+import { createContent, createImage } from './content';
 import { login } from './login';
 import { expect, test } from './test';
 
-// A 2×2 PNG
-const IMAGE =
-  'iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAFklEQVR4nGNkYPjPwMDAxMDAwMDAAAANHQEDK+mjRgAAAABJRU5ErkJggg==';
-
 async function createPages(page: Page) {
-  await createContent(page, {
-    contentType: 'Image',
-    contentId: 'my-image',
-    contentTitle: 'My Image',
-    bodyModifier: (body) => ({
-      ...body,
-      image: {
-        data: IMAGE,
-        encoding: 'base64',
-        filename: 'image.png',
-        'content-type': 'image/png',
-      },
-    }),
-  });
+  await createImage(page, 'my-image', 'My Image');
   await createContent(page, {
     contentType: 'Document',
     contentId: 'my-page',

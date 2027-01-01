@@ -36,6 +36,9 @@ const messages = defineMessages({
   },
 });
 
+// The widths that the block offers.
+const WIDTHS = ['layout', 'full'];
+
 // Called by the editor with the block data, and by the @blocks-schema endpoint
 // with `intl` and `data` only, so it must not depend on any other prop.
 export const BannerBlockSchema = ({ data, intl }) => {
@@ -85,8 +88,9 @@ export const BannerBlockSchema = ({ data, intl }) => {
     widget: 'blockWidth',
     title: intl.formatMessage(messages.BlockWidth),
     default: 'layout',
-    filterActions: ['layout', 'full'],
-    actions: config.blocks.widths.map((width) => width.name),
+    filterActions: WIDTHS,
+    // The theme sets the widths of the site. Volto alone has none.
+    actions: config.blocks.widths?.map((width) => width.name) ?? WIDTHS,
   };
 
   return schema;
