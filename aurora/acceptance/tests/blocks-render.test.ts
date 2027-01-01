@@ -7,6 +7,13 @@ import { expect, test } from './test';
 test('Aurora shows the blocks of a Volto page, before and after a save', async ({
   page,
 }) => {
+  // Serves the embedded page, so the test does not depend on the network.
+  await page.context().route('https://www.example.org/embed', (route) =>
+    route.fulfill({
+      contentType: 'text/html',
+      body: '<p>Embedded page</p>',
+    }),
+  );
   await createContent(page, {
     contentType: 'Document',
     contentId: 'blocks-page',
@@ -66,6 +73,15 @@ test('Aurora shows the blocks of a Volto page, before and after a save', async (
     await expect(events).toBeInViewport();
     await expect(events).not.toHaveAttribute('tabindex', '-1');
     await expect(slide).not.toBeInViewport();
+
+    const frame = page.getByTitle('Map of Bonn');
+    await expect(frame).toHaveAttribute('src', 'https://www.example.org/embed');
+    await expect(frame).toHaveAttribute('height', '300');
+    await expect(frame.contentFrame().getByText('Embedded page')).toBeVisible();
+    const figure = page.locator('figure.iframe-block');
+    await expect(figure).toHaveCSS('max-width', '620px');
+    await expect(figure).toContainText('The center of the city.');
+    await expect(figure).toContainText('Example.org');
   };
 
   await page.goto('/blocks-page');

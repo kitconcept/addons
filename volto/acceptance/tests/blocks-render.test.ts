@@ -3,6 +3,13 @@ import { createContent } from './content';
 import { expect, test } from './test';
 
 test('Volto shows the blocks', async ({ page }) => {
+  // Serves the embedded page, so the test does not depend on the network.
+  await page.context().route('https://www.example.org/embed', (route) =>
+    route.fulfill({
+      contentType: 'text/html',
+      body: '<p>Embedded page</p>',
+    }),
+  );
   await createContent(page, {
     contentType: 'Document',
     contentId: 'blocks-page',
@@ -41,4 +48,13 @@ test('Volto shows the blocks', async ({ page }) => {
   await expect(slide).toHaveAttribute('tabindex', '-1');
   await page.getByRole('button', { name: 'Go to slide 1' }).click();
   await expect(slides.nth(0)).toBeInViewport();
+
+  const frame = page.getByTitle('Map of Bonn');
+  await expect(frame).toHaveAttribute('src', 'https://www.example.org/embed');
+  await expect(frame).toHaveAttribute('height', '300');
+  await expect(frame.contentFrame().getByText('Embedded page')).toBeVisible();
+  const figure = page.locator('figure.iframe-block');
+  await expect(figure).toHaveCSS('max-width', '620px');
+  await expect(figure).toContainText('The center of the city.');
+  await expect(figure).toContainText('Example.org');
 });

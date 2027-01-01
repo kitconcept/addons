@@ -1,0 +1,75 @@
+{
+  "name": "@kitconcept/aurora-iframe-block",
+  "version": "1.0.0-alpha.0",
+  "description": "iFrame block for Plone Aurora.",
+  "license": "MIT",
+  "type": "module",
+  "main": "index.ts",
+  "keywords": [
+    "aurora",
+    "plone",
+    "iframe",
+    "react"
+  ],
+  "author": "kitconcept GmbH",
+  "homepage": "https://github.com/kitconcept/addons#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kitconcept/addons.git",
+    "directory": "packages/iframe/aurora-iframe-block"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "index.ts",
+    "components",
+    "config",
+    "locales",
+    "styles",
+    "!**/*.test.ts",
+    "!**/*.test.tsx",
+    "!**/*.stories.tsx",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "test": "vitest",
+    "check:ts": "tsc --project tsconfig.json"
+  },
+  "dependencies": {
+    "@kitconcept/iframe-block-core": "workspace:^"
+  },
+  "peerDependencies": {
+    "@plone/icons": ">=1.0.0-alpha.6 <2",
+    "@plone/registry": ">=4.0.0-alpha.8 <5",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-i18next": ">=15.4.1"
+  },
+  "devDependencies": {
+    "@plone/aurora": "catalog:",
+    "@plone/helpers": "catalog:",
+    "@plone/icons": "catalog:",
+    "@plone/layout": "catalog:",
+    "@plone/plate": "catalog:",
+    "@plone/registry": "catalog:",
+    "@plone/types": "catalog:",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "catalog:",
+    "@types/jest-axe": "^3.5.9",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "i18next": "catalog:",
+    "jest-axe": "^8.0.0",
+    "jsdom": "^28.1.0",
+    "platejs": "^53.3.14",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-i18next": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vitest": "catalog:"
+  }
+}

@@ -163,6 +163,42 @@ apps = ["volto"]
 mode = "trusted"
 
 [[package]]
+type = "node"
+name = "@kitconcept/iframe-block-core"
+path = "packages/iframe/iframe-block-core"
+code_path = "src"
+changelog = "packages/iframe/iframe-block-core/CHANGELOG.md"
+towncrier.settings = "packages/iframe/iframe-block-core/towncrier.toml"
+apps = ["volto", "aurora"]
+
+[package.publishing]
+mode = "trusted"
+
+[[package]]
+type = "node-volto"
+name = "@kitconcept/volto-iframe-block"
+path = "packages/iframe/volto-iframe-block"
+code_path = "src"
+changelog = "packages/iframe/volto-iframe-block/CHANGELOG.md"
+towncrier.settings = "packages/iframe/volto-iframe-block/towncrier.toml"
+apps = ["volto"]
+
+[package.publishing]
+mode = "trusted"
+
+[[package]]
+type = "node-aurora"
+name = "@kitconcept/aurora-iframe-block"
+path = "packages/iframe/aurora-iframe-block"
+code_path = "."
+changelog = "packages/iframe/aurora-iframe-block/CHANGELOG.md"
+towncrier.settings = "packages/iframe/aurora-iframe-block/towncrier.toml"
+apps = ["aurora"]
+
+[package.publishing]
+mode = "trusted"
+
+[[package]]
 type = "node-volto"
 name = "@kitconcept/volto-infobox-block"
 path = "packages/infobox/volto-infobox-block"
