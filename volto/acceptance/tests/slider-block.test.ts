@@ -1,7 +1,13 @@
 import AxeBuilder from '@axe-core/playwright';
 import type { Locator, Page } from '@playwright/test';
 
-import { addBlock, editDocument, save } from './blocks';
+import {
+  addBlock,
+  chooseTarget,
+  editDocument,
+  expectLoaded,
+  save,
+} from './blocks';
 import { createContent, createImage } from './content';
 import { login } from './login';
 import { expect, test } from './test';
@@ -31,19 +37,6 @@ async function createPages(page: Page) {
   await addBlock(page, 'common', 'slider');
 }
 
-/** Picks the target of the slide that is open in the sidebar. */
-async function chooseTarget(page: Page, title: string) {
-  // Only the fields of the open item are visible
-  await page
-    .locator(
-      '.objectbrowser-field[aria-labelledby^="fieldset-default-field-label-href-0-"]:visible',
-    )
-    .getByRole('button', { name: 'Open object browser' })
-    .click();
-  await page.locator('aside .breadcrumbs svg.home-icon').click();
-  await page.getByLabel(`Select ${title}`, { exact: true }).dblclick();
-}
-
 /** Two slides of My Page, their targets chosen in the sidebar. */
 async function addTwoSlidesInSidebar(page: Page) {
   const slides = page.locator('.block.slider .slider-slide');
@@ -64,13 +57,6 @@ async function chooseSource(page: Page, slide: Locator, title: string) {
     .click({ position: { x: 70, y: 20 } });
   await page.locator('aside .breadcrumbs svg.home-icon').click();
   await page.getByLabel(`Select ${title}`, { exact: true }).dblclick();
-}
-
-async function expectLoaded(image: Locator) {
-  await expect(image).toHaveJSProperty('complete', true);
-  await expect
-    .poll(() => image.evaluate((img: HTMLImageElement) => img.naturalWidth))
-    .toBeGreaterThan(0);
 }
 
 test('An editor saves an empty slider', async ({ page }) => {
