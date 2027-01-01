@@ -195,12 +195,13 @@ test:  backend-test volto-test aurora-test ## Test codebase
 DISTRIBUTION ?= kitconcept-website
 REF ?= main
 BASELINE ?=
-export DISTRIBUTION REF
+SHARD ?=
+export DISTRIBUTION REF SHARD
 DISTRIBUTION_FLAGS = --ref "$${REF}" $(if $(BASELINE),--baseline)
 
 .PHONY: distribution-test
 distribution-test:  ## Run the browser tests of DISTRIBUTION with these add-ons
-	python3 scripts/distribution.py test "$${DISTRIBUTION}" $(DISTRIBUTION_FLAGS)
+	python3 scripts/distribution.py test "$${DISTRIBUTION}" $(DISTRIBUTION_FLAGS) $(if $(SHARD),--shard "$${SHARD}")
 
 .PHONY: distribution-start
 distribution-start:  ## Start DISTRIBUTION with these add-ons, to look at it
