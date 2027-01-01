@@ -71,17 +71,48 @@
       "styles": {
         "flagColor": "slider-custom-color-2"
       }
+    },
+    "i": {
+      "@type": "introduction",
+      "value": [
+        {
+          "type": "p",
+          "children": [
+            {
+              "text": "Welcome to our "
+            },
+            {
+              "type": "strong",
+              "children": [
+                {
+                  "text": "services"
+                }
+              ]
+            },
+            {
+              "text": ", see the "
+            },
+            {
+              "type": "link",
+              "data": {
+                "url": "/overview"
+              },
+              "children": [
+                {
+                  "text": "overview"
+                }
+              ]
+            },
+            {
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "plaintext": "Welcome to our services, see the overview."
     }
   },
   "blocks_layout": {
-    "items": [
-      "t",
-      "h",
-      "s1",
-      "s2",
-      "b1",
-      "b2",
-      "sl"
-    ]
+    "items": ["t", "i", "h", "s1", "s2", "b1", "b2", "sl"]
   }
 }

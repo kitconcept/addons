@@ -16,6 +16,15 @@ test('Aurora shows the blocks of a Volto page, before and after a save', async (
   });
 
   const check = async () => {
+    // Aurora has no introduction block: it keeps the text, as a paragraph.
+    await expect(
+      page.getByText('Welcome to our services, see the overview.'),
+    ).toHaveCount(1);
+    await expect(page.getByRole('link', { name: 'overview' })).toHaveAttribute(
+      'href',
+      '/overview',
+    );
+
     const heading = page.getByRole('heading', {
       level: 3,
       name: 'Our services',
