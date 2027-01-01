@@ -1,0 +1,96 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: \n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language: de\n"
+"Language-Team: \n"
+"Content-Type: \n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. Default: "Credit"
+#: components/schema
+#: components/View
+msgid "Credit"
+msgstr "Credit"
+
+#. Default: "Description"
+#: components/schema
+msgid "Description"
+msgstr "Beschreibung"
+
+#. Default: "Error"
+#: components/Edit
+#: helpers/isValidUrl
+msgid "Error"
+msgstr "Fehler"
+
+#. Default: "Height"
+#: components/schema
+msgid "Height"
+msgstr "Höhe"
+
+#. Default: "Iframe"
+#: components/Data
+#: components/schema
+msgid "Iframe"
+msgstr "Iframe"
+
+#. Default: "This URL is not allowed."
+#: components/View
+#: helpers/isValidUrl
+msgid "Invalid url"
+msgstr "Ungültige Url"
+
+#. Default: "No Iframe source selected"
+#: components/Data
+msgid "No Iframe source selected"
+msgstr "Keine Iframe-Quelle angegeben"
+
+#. Default: "Preserve aspect ratio"
+#: components/schema
+msgid "Preserve aspect ratio"
+msgstr "Seitenverhältnis beibehalten"
+
+#. Default: "Preserve aspect ratio based on initial width and height"
+#: components/schema
+msgid "Preserve aspect ratio based on initial width and height"
+msgstr "Seitenverhältnis basierend auf der ursprünglichen Breite und Höhe beibehalten"
+
+#. Default: "Provide an iFrame title for better accessibility,"
+#: components/schema
+msgid "Provide an iFrame title for better accessibility,"
+msgstr "Geben Sie einen iFrame-Titel an, um die Barrierefreiheit zu verbessern,"
+
+#. Default: "Source"
+#: components/schema
+msgid "Source"
+msgstr "Quelle"
+
+#. Default: "Title"
+#: components/schema
+msgid "Title"
+msgstr "Titel"
+
+#. Default: "Type a Iframe URL"
+#: components/Edit
+msgid "Type a Iframe URL"
+msgstr "Geben Sie eine URL ein"
+
+#. Default: "Values are in Pixels (e.g. 100 or 100px) or Percent (e.g. 100%)"
+#: components/schema
+msgid "Values are in Pixels (e.g. 100 or 100px) or Percent (e.g. 100%)"
+msgstr "Werte können in Pixeln (z.B. "100" oder "100px") oder in Prozent (z.B. "100%") angegeben werden."
+
+#. Default: "Width"
+#: components/schema
+msgid "Width"
+msgstr "Breite"
+
+#. Default: "see WCAG 2.1"
+#: components/schema
+msgid "see WCAG 2.1"
+msgstr "siehe WCAG 2.1"
