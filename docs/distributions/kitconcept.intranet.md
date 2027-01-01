@@ -17,6 +17,10 @@ The intranet searches with Solr and Tika. `make distribution-test` and `make dis
 
 Not tried: sending the contact form, the slider's and the other blocks' settings in the editor, and `make distribution-sync`.
 
+### With bm3-compat
+
+Tried on 2026-12-31, with the same commit of the intranet and `volto-bm3-compat` also taken from here: 556 of 557 browser tests and all 11 accessibility tests passed. The failure is `blocks-indexing.test.ts:11`, the one that also failed with the intranet unchanged. It passed ten times when run again, with these add-ons.
+
 ## Changes to the intranet
 
-Not tried. They are of the same kind as [the website's](kitconcept-website.md#proposed-changes-to-the-website): one `mrs.developer.json` entry instead of volto-button-block, volto-heading-block, volto-separator-block, volto-slider-block and volto-contact-block, the two workspace globs, the overrides and `build:deps` for the two cores, and a `[tool.uv.sources]` entry instead of the pin of `kitconcept.contactblock` (1.0.0a6 in the intranet, whose code is the same as here).
+Not tried. They are of the same kind as [the website's](kitconcept-website.md#proposed-changes-to-the-website): one `mrs.developer.json` entry instead of volto-bm3-compat, volto-button-block, volto-heading-block, volto-separator-block, volto-slider-block and volto-contact-block, the two workspace globs, the overrides and `build:deps` for the two cores, and a `[tool.uv.sources]` entry instead of the pin of `kitconcept.contactblock` (1.0.0a6 in the intranet, whose code is the same as here).

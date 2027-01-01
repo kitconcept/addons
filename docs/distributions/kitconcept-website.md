@@ -17,6 +17,10 @@ The cores get the website's React 18. A temporary change in `volto-heading-block
 
 Not tried: sending the contact form, the slider's and the other blocks' settings in the editor, Aurora (the website has none), and `kitconcept.intranet`.
 
+### With bm3-compat
+
+Tried on 2026-12-31, with the same commit of the website and `volto-bm3-compat` also taken from here: 293 of 294 browser tests and all 8 accessibility tests passed. The failure is `blocks-table.test.ts:27` again. It is just as unreliable without these add-ons: of 40 runs each, 24 failed with the website unchanged and 29 with these add-ons, always with an empty first cell after deleting columns.
+
 ## Proposed changes to the website
 
 For the website to take the add-ons from here. They were tried on a local clone: the frontend and backend installed, `pnpm build`, the frontend image and the acceptance backend image built. The browser tests ran with the copy that `make distribution-test` makes, not with this setup. Nothing was pushed to the website.
@@ -24,7 +28,7 @@ For the website to take the add-ons from here. They were tried on a local clone:
 ```diff
 --- a/frontend/mrs.developer.json
 +++ b/frontend/mrs.developer.json
- Remove the entries volto-button-block, volto-heading-block,
+ Remove the entries volto-bm3-compat, volto-button-block, volto-heading-block,
  volto-separator-block, volto-slider-block and volto-contact-block, and add:
 +  "kitconcept-addons": {
 +    "develop": true,
