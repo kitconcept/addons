@@ -12,11 +12,12 @@ One repository for all kitconcept add-ons, for Volto and Plone Aurora, as their 
 - A core per add-on, never a shared one.
 - One Python package per add-on that needs a backend. `backend/` is only a demo.
 - The contact block has no Aurora part for now.
+- Introduction and Infobox have no Aurora add-on. By their nature they are text, so in Aurora they become native Plate blocks.
 - Keep the git history of each add-on.
 
 ## What works
 
-Button, Slider, Heading, Separator (Volto and Aurora), Contact (Volto and Python), bm3-compat, Introduction and Banner (Volto). Both apps build. Lint, unit, backend and browser tests pass, and all images build.
+Button, Slider, Heading, Separator (Volto and Aurora), Contact (Volto and Python), bm3-compat, Introduction, Banner and Infobox (Volto). Both apps build. Lint, unit, backend and browser tests pass, and all images build.
 
 Changed in comparison with the published packages, each with a news fragment: the Button view, the Slider carousel and arrows, the Banner settings without VLT, and the error handling of the contact form.
 
@@ -77,11 +78,11 @@ The order of the Volto parts, agreed with the maintainer:
 | | Add-on | Python | Old browser tests | Aurora part | Size |
 | --- | --- | --- | --- | --- | --- |
 | 1 | bm3-compat (done) | no | 1 | None, see below | S |
-| 2 | Introduction (done) | no | 2 | Text converts already, but needs an intro style | S |
+| 2 | Introduction (done) | no | 2 | No add-on: a native Plate block. The text converts already, as a paragraph | S |
 | 3 | Banner (done) | no | 1 | Simple shared view, image and text fields | S |
-| 4 | Infobox | no | 3, in Playwright | Rich text plus fields: its own editor node and a migration | M |
+| 4 | Infobox (done) | no | 3, in Playwright | No add-on: a native Plate block | S |
 | 5 | Carousel | no | 1 | Share the Embla logic; replace Volto's Teaser body | M |
-| 6 | Highlight | no | 1 | As Infobox, plus image upload and a colour picker that Aurora lacks | M–L |
+| 6 | Highlight | no | 1 | Rich text plus fields: its own editor node and a migration, plus image upload and a colour picker that Aurora lacks | M–L |
 | 7 | Iframe | no | 1 | In https://github.com/kitconcept/volto-iframe-block/pull/21, which is open: agree with its author first | S |
 | 8 | Timeline | no | 1 | Not assessed. It also has a template for the listing block | S |
 | 9 | Maintenance Banner | yes | 6 | Not assessed. Not a block: a slot above the header, and a control panel | S |
@@ -102,7 +103,7 @@ What to know before moving them:
 
 The sizes come from reading the code, not from trying. Out of scope unless the maintainer says otherwise: VLT, `kitconcept-core`, `kitconcept.solr`, `plone/form-block` and add-ons of other organisations.
 
-Infobox, Highlight and unknown blocks lose content in Aurora's own conversion, which an add-on can only partly fix. That needs a change in Plone Aurora.
+Infobox, Highlight and unknown blocks lose content in Aurora's own conversion, which an add-on can only partly fix. That needs a change in Plone Aurora. The native Plate blocks for Introduction and Infobox must also convert what Volto saved: `introduction` blocks with `value`, and `infoboxBlock` blocks with `value`, `icon`, `title`, `buttonText`, `buttonLink` and `align`.
 
 ### 5. Before the first release
 

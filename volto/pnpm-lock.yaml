@@ -292,6 +292,7 @@ overrides:
   '@kitconcept/volto-button-block': workspace:*
   '@kitconcept/volto-contact-block': workspace:*
   '@kitconcept/volto-heading-block': workspace:*
+  '@kitconcept/volto-infobox-block': workspace:*
   '@kitconcept/volto-introduction-block': workspace:*
   '@kitconcept/volto-separator-block': workspace:*
   '@kitconcept/volto-slider-block': workspace:*
@@ -325,6 +326,9 @@ importers:
       '@kitconcept/volto-heading-block':
         specifier: workspace:*
         version: link:../packages/heading/volto-heading-block
+      '@kitconcept/volto-infobox-block':
+        specifier: workspace:*
+        version: link:../packages/infobox/volto-infobox-block
       '@kitconcept/volto-introduction-block':
         specifier: workspace:*
         version: link:../packages/introduction/volto-introduction-block
@@ -564,6 +568,49 @@ importers:
       react-contenteditable:
         specifier: 3.3.6
         version: 3.3.6(react@18.2.0)
+      react-dom:
+        specifier: ^18.2.0
+        version: 18.2.0(react@18.2.0)
+      react-intl:
+        specifier: ^3.12.1
+        version: 3.12.1(@types/react@18.3.33)(react@18.2.0)
+    devDependencies:
+      '@plone/registry':
+        specifier: workspace:*
+        version: link:../../../volto/core/packages/registry
+      '@plone/scripts':
+        specifier: workspace:*
+        version: link:../../../volto/core/packages/scripts
+      '@plone/types':
+        specifier: workspace:*
+        version: link:../../../volto/core/packages/types
+      '@testing-library/react':
+        specifier: ^16.2.0
+        version: 16.3.3(@testing-library/dom@10.4.0)(@types/react-dom@18.3.7(@types/react@18.3.33))(@types/react@18.3.33)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
+      '@types/react':
+        specifier: ^18.3.1
+        version: 18.3.33
+      '@types/react-dom':
+        specifier: ^18.3.1
+        version: 18.3.7(@types/react@18.3.33)
+      typescript:
+        specifier: ^5.7.3
+        version: 5.9.3
+      vitest:
+        specifier: 'catalog:'
+        version: 4.1.12(@types/node@24.19.5)(@vitest/coverage-v8@4.1.12)(@vitest/ui@4.1.12)(jsdom@28.1.0(@noble/hashes@1.8.2)(supports-color@8.1.1))(vite@6.4.6(@types/node@24.19.5)(jiti@2.7.0)(less@3.13.1)(lightningcss@1.33.0)(sass@1.58.0)(terser@5.51.3)(yaml@2.9.1))
+
+  ../packages/infobox/volto-infobox-block:
+    dependencies:
+      '@kitconcept/volto-bm3-compat':
+        specifier: workspace:*
+        version: link:../../bm3-compat/volto-bm3-compat
+      classnames:
+        specifier: ^2.5.1
+        version: 2.5.1
+      react:
+        specifier: ^18.2.0
+        version: 18.2.0
       react-dom:
         specifier: ^18.2.0
         version: 18.2.0(react@18.2.0)

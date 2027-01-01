@@ -140,6 +140,18 @@ mode = "trusted"
 
 [[package]]
 type = "node-volto"
+name = "@kitconcept/volto-infobox-block"
+path = "packages/infobox/volto-infobox-block"
+code_path = "src"
+changelog = "packages/infobox/volto-infobox-block/CHANGELOG.md"
+towncrier.settings = "packages/infobox/volto-infobox-block/towncrier.toml"
+apps = ["volto"]
+
+[package.publishing]
+mode = "trusted"
+
+[[package]]
+type = "node-volto"
 name = "@kitconcept/volto-introduction-block"
 path = "packages/introduction/volto-introduction-block"
 code_path = "src"
