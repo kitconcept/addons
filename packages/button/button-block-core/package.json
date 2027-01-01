@@ -28,6 +28,16 @@
         "default": "./dist/index.cjs"
       }
     },
+    "./*": {
+      "import": {
+        "types": "./dist/*.d.ts",
+        "default": "./dist/*.js"
+      },
+      "require": {
+        "types": "./dist/*.d.cts",
+        "default": "./dist/*.cjs"
+      }
+    },
     "./package.json": "./package.json"
   },
   "files": [
@@ -36,8 +46,8 @@
     "CHANGELOG.md"
   ],
   "scripts": {
-    "build": "tsup",
-    "dev": "tsup --watch",
+    "build": "tsdown",
+    "dev": "tsdown --watch",
     "test": "vitest",
     "typecheck": "tsc --noEmit"
   },
@@ -51,7 +61,7 @@
     "jsdom": "^22.1.0",
     "react": "18.2.0",
     "react-dom": "18.2.0",
-    "tsup": "^8.5.0",
+    "tsdown": "^0.23.0",
     "typescript": "^5.7.3",
     "vitest": "^4.1.12"
   }
