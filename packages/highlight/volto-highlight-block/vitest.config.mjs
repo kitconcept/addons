@@ -1,6 +1,3 @@
-import { defineConfig } from 'vitest/config';
-import voltoVitestConfig from '@plone/volto/vitest.config.mjs';
+import addonConfig from '../../../volto/vitest.addon.mjs';
 
-export default defineConfig({
-  ...voltoVitestConfig,
-});
+export default addonConfig();

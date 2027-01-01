@@ -21,6 +21,11 @@ msgstr ""
 msgid "Button"
 msgstr "Botão"
 
+#. Default: "Button Text"
+#: components/Blocks/Highlight/View
+msgid "Button Text"
+msgstr ""
+
 #. Default: "Description"
 #: components/Blocks/Highlight/schema
 msgid "Description"
@@ -60,6 +65,11 @@ msgstr "Texto do botão"
 #: components/Blocks/Highlight/schema
 msgid "descriptionColor"
 msgstr "Cor da descrição"
+
+#. Default: "Kicker"
+#: components/Blocks/Highlight/schema
+msgid "head_title"
+msgstr ""
 
 #. Default: "Highlight"
 #: components/Blocks/Highlight/schema
