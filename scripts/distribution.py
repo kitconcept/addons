@@ -9,6 +9,9 @@ is disposable: every run resets the files it changes. Nothing is pushed.
     scripts/distribution.py start kitconcept-website --ref 2.5.0
     scripts/distribution.py sync kitconcept-website
 
+`test --shard 1/3` runs the first of three parts of the browser tests, to spread
+them over several machines.
+
 With `--baseline` the distribution stays as it is, in a clone of its own, to
 compare with.
 """
@@ -18,6 +21,7 @@ import contextlib
 import json
 import os
 import re
+import shlex
 import shutil
 import signal
 import socket
@@ -310,7 +314,21 @@ def solr(folder, target):
         run(*compose, "down", "--volumes", cwd=folder, check=False)
 
 
-def test(folder):
+def run_shard(frontend, target, shard):
+    """Run the Playwright command of a `make` target with `--shard`."""
+    recipe = subprocess.run(
+        ["make", "--no-print-directory", "-n", target],
+        cwd=frontend,
+        check=True,
+        capture_output=True,
+        text=True,
+    ).stdout.strip()
+    if not re.fullmatch(r"pnpm exec playwright test [^\n;&|]*", recipe):
+        sys.exit(f"Could not split {target}, it runs something else now:\n{recipe}")
+    return run(*shlex.split(recipe), f"--shard={shard}", cwd=frontend, check=False)
+
+
+def test(folder, shard=None):
     """Run the distribution's own browser tests, unchanged."""
     require_free(3000, 55001)
     frontend = folder / "frontend"
@@ -328,16 +346,22 @@ def test(folder):
             "make", "acceptance-frontend-prod-start", cwd=frontend, CI="false"
         )
         wait_for(FRONTEND_URL, site)
-        if run("make", "ci-acceptance-test", cwd=frontend, check=False):
+        if shard:
+            code = run_shard(frontend, "ci-acceptance-test", shard)
+        else:
+            code = run("make", "ci-acceptance-test", cwd=frontend, check=False)
+        if code:
             failed.append("ci-acceptance-test")
-        # The accessibility tests need the backend with the example content.
-        servers.stop(backend)
-        backend = servers.start(
-            "make", "-C", "backend", "acceptance-a11y-backend-start", cwd=folder
-        )
-        wait_for(BACKEND_URL, backend)
-        if run("make", "ci-acceptance-a11y-test", cwd=frontend, check=False):
-            failed.append("ci-acceptance-a11y-test")
+        # The accessibility tests are few: only the first part runs them.
+        if not shard or shard.startswith("1/"):
+            # They need the backend with the example content.
+            servers.stop(backend)
+            backend = servers.start(
+                "make", "-C", "backend", "acceptance-a11y-backend-start", cwd=folder
+            )
+            wait_for(BACKEND_URL, backend)
+            if run("make", "ci-acceptance-a11y-test", cwd=frontend, check=False):
+                failed.append("ci-acceptance-a11y-test")
     if failed:
         sys.exit(f"Failed: {', '.join(failed)}")
 
@@ -369,7 +393,12 @@ def main():
     parser.add_argument("distribution", help="for example kitconcept-website")
     parser.add_argument("--ref", default="main", help="branch, tag or commit")
     parser.add_argument("--baseline", action="store_true", help="leave it unchanged")
+    parser.add_argument("--shard", help="run one part of the tests, for example 1/3")
     args = parser.parse_args()
+    if args.shard:
+        part = re.fullmatch(r"([1-9]\d*)/([1-9]\d*)", args.shard)
+        if args.command != "test" or not part or int(part[1]) > int(part[2]):
+            parser.error("--shard is for `test`, as <part>/<parts>")
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", args.distribution):
         parser.error("the distribution is the name of a kitconcept repository")
     suffix = "-baseline" if args.baseline else ""
@@ -392,7 +421,7 @@ def main():
     if not args.baseline:
         check_sources(folder)
     if args.command == "test":
-        test(folder)
+        test(folder, args.shard)
     elif args.command == "start":
         start(folder)
 
