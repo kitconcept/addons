@@ -1,0 +1,1 @@
+Fix the error when a timeline or a listing is edited in a site without `@kitconcept/volto-light-theme`.
