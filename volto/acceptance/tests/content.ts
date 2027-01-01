@@ -160,3 +160,25 @@ export async function setMailSender(
     throw new Error(`Setting the mail sender failed: ${response.status()}`);
   }
 }
+
+// A 2×2 PNG
+export const IMAGE =
+  'iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAFklEQVR4nGNkYPjPwMDAxMDAwMDAAAANHQEDK+mjRgAAAABJRU5ErkJggg==';
+
+/** Creates an image at the root of the site. */
+export async function createImage(page: Page, id: string, title: string) {
+  await createContent(page, {
+    contentType: 'Image',
+    contentId: id,
+    contentTitle: title,
+    bodyModifier: (body) => ({
+      ...body,
+      image: {
+        data: IMAGE,
+        encoding: 'base64',
+        filename: 'image.png',
+        'content-type': 'image/png',
+      },
+    }),
+  });
+}
