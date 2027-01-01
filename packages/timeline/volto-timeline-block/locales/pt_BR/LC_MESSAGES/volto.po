@@ -1,0 +1,67 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Plone\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2023-04-06T16:01:32.969Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: Plone i18n <plone-i18n@lists.sourceforge.net>\n"
+"Language: \n"
+"Language-Team: Plone i18n <plone-i18n@lists.sourceforge.net>\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Language-Code: pt_BR\n"
+"Language-Name: Português do Brasil\n"
+"Preferred-Encodings: utf-8\n"
+"Domain: volto\n"
+
+#. Default: "Background color"
+#: components/Timeline/schema
+msgid "Background color"
+msgstr ""
+
+#. Default: "Please add Timeline contents here"
+#: components/Timeline/View
+msgid "Please add Timeline contents here"
+msgstr ""
+
+#. Default: "Please Add Timeline"
+#: components/Listing/TimelineTemplate
+msgid "PleaseAddTimeline"
+msgstr ""
+
+#. Default: "Timeline"
+#: components/Timeline/schema
+msgid "Timeline"
+msgstr ""
+
+#. Default: "Add Timeline"
+#: components/Timeline/schema
+msgid "addTimeline"
+msgstr ""
+
+#. Default: "Description"
+#: components/Timeline/schema
+msgid "content"
+msgstr ""
+
+#. Default: "Default"
+#: components/Timeline/schema
+msgid "default"
+msgstr ""
+
+#. Default: "Title"
+#: components/Timeline/schema
+msgid "time"
+msgstr ""
+
+#. Default: "Timeline"
+#: components/Timeline/schema
+msgid "timeline"
+msgstr ""
+
+#. Default: "Title"
+#: components/Timeline/schema
+msgid "title"
+msgstr ""
