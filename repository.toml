@@ -30,6 +30,18 @@ type = "node-aurora"
 path = "aurora"
 
 [[package]]
+type = "node-volto"
+name = "@kitconcept/volto-bm3-compat"
+path = "packages/bm3-compat/volto-bm3-compat"
+code_path = "src"
+changelog = "packages/bm3-compat/volto-bm3-compat/CHANGELOG.md"
+towncrier.settings = "packages/bm3-compat/volto-bm3-compat/towncrier.toml"
+apps = ["volto"]
+
+[package.publishing]
+mode = "trusted"
+
+[[package]]
 type = "node"
 name = "@kitconcept/button-block-core"
 path = "packages/button/button-block-core"

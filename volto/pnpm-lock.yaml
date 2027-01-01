@@ -285,6 +285,16 @@ catalogs:
 overrides:
   '@pmmmwh/react-refresh-webpack-plugin': ^0.5.15
   react-refresh: ^0.14.2
+  '@kitconcept/button-block-core': workspace:*
+  '@kitconcept/slider-block-core': workspace:*
+  '@kitconcept/volto-bm3-compat': workspace:*
+  '@kitconcept/volto-button-block': workspace:*
+  '@kitconcept/volto-contact-block': workspace:*
+  '@kitconcept/volto-heading-block': workspace:*
+  '@kitconcept/volto-separator-block': workspace:*
+  '@kitconcept/volto-slider-block': workspace:*
+  '@plone/components': workspace:*
+  '@plone/registry': workspace:*
   webpack: 5.105.4
   '@types/node': ^24
   cypress: '-'
@@ -299,8 +309,8 @@ importers:
   .:
     dependencies:
       '@kitconcept/volto-bm3-compat':
-        specifier: 1.0.0-alpha.1
-        version: 1.0.0-alpha.1(classnames@2.5.1)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
+        specifier: workspace:*
+        version: link:../packages/bm3-compat/volto-bm3-compat
       '@kitconcept/volto-button-block':
         specifier: workspace:*
         version: link:../packages/button/volto-button-block
@@ -332,6 +342,46 @@ importers:
       mrs-developer:
         specifier: ^2.2.0
         version: 2.3.3(supports-color@8.1.1)
+
+  ../packages/bm3-compat/volto-bm3-compat:
+    dependencies:
+      classnames:
+        specifier: ^2.5.1
+        version: 2.5.1
+      react:
+        specifier: ^18.2.0
+        version: 18.2.0
+      react-dom:
+        specifier: ^18.2.0
+        version: 18.2.0(react@18.2.0)
+    devDependencies:
+      '@plone/registry':
+        specifier: workspace:*
+        version: link:../../../volto/core/packages/registry
+      '@plone/scripts':
+        specifier: workspace:*
+        version: link:../../../volto/core/packages/scripts
+      '@plone/types':
+        specifier: workspace:*
+        version: link:../../../volto/core/packages/types
+      '@testing-library/react':
+        specifier: ^16.2.0
+        version: 16.3.3(@testing-library/dom@10.4.0)(@types/react-dom@18.3.7(@types/react@18.3.33))(@types/react@18.3.33)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
+      '@types/react':
+        specifier: ^18.3.1
+        version: 18.3.33
+      '@types/react-dom':
+        specifier: ^18.3.1
+        version: 18.3.7(@types/react@18.3.33)
+      react-intl:
+        specifier: ^3.12.1
+        version: 3.12.1(@types/react@18.3.33)(react@18.2.0)
+      typescript:
+        specifier: ^5.7.3
+        version: 5.9.3
+      vitest:
+        specifier: 'catalog:'
+        version: 4.1.12(@types/node@24.19.5)(@vitest/coverage-v8@4.1.12)(@vitest/ui@4.1.12)(jsdom@28.1.0(@noble/hashes@1.8.2)(supports-color@8.1.1))(vite@6.4.6(@types/node@24.19.5)(jiti@2.7.0)(less@3.13.1)(lightningcss@1.33.0)(sass@1.58.0)(terser@5.51.3)(yaml@2.9.1))
 
   ../packages/button/button-block-core:
     devDependencies:
@@ -366,11 +416,11 @@ importers:
   ../packages/button/volto-button-block:
     dependencies:
       '@kitconcept/button-block-core':
-        specifier: workspace:^
+        specifier: workspace:*
         version: file:../packages/button/button-block-core(react@18.2.0)
       '@kitconcept/volto-bm3-compat':
-        specifier: 1.0.0-alpha.1
-        version: 1.0.0-alpha.1(classnames@2.5.1)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
+        specifier: workspace:*
+        version: link:../../bm3-compat/volto-bm3-compat
       '@plone/components':
         specifier: workspace:*
         version: link:../../../volto/core/packages/components
@@ -578,7 +628,7 @@ importers:
   ../packages/slider/volto-slider-block:
     dependencies:
       '@kitconcept/slider-block-core':
-        specifier: workspace:^
+        specifier: workspace:*
         version: file:../packages/slider/slider-block-core(embla-carousel@8.6.0)(react@18.2.0)
       '@plone/components':
         specifier: workspace:*
@@ -3504,13 +3554,6 @@ packages:
     resolution: {directory: ../packages/slider/slider-block-core, type: directory}
     peerDependencies:
       react: ^18.2.0 || ^19.0.0
-
-  '@kitconcept/volto-bm3-compat@1.0.0-alpha.1':
-    resolution: {integrity: sha512-eKEtR1WBvLh9gf9JzCB7THgcYxyJPiw7QVXZ2Bdo6NOYSh05PPMvpN+lUBYj3ottk7oAt9Mvln4FCyfza4abUw==}
-    peerDependencies:
-      classnames: ^2.2.6
-      react: 18.2.0
-      react-dom: 18.2.0
 
   '@kwsites/file-exists@1.1.1':
     resolution: {integrity: sha512-m9/5YGR18lIwxSFDwfE3oA7bWuq9kdau6ugN4H2rJeyhFQZcG9AgSHkQtSD15a8WvTgfz9aikZMrKPHvbpqFiw==}
@@ -12752,12 +12795,6 @@ snapshots:
       react: 18.2.0
     transitivePeerDependencies:
       - embla-carousel
-
-  '@kitconcept/volto-bm3-compat@1.0.0-alpha.1(classnames@2.5.1)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)':
-    dependencies:
-      classnames: 2.5.1
-      react: 18.2.0
-      react-dom: 18.2.0(react@18.2.0)
 
   '@kwsites/file-exists@1.1.1(supports-color@8.1.1)':
     dependencies:

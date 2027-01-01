@@ -23,7 +23,7 @@
   ],
   "dependencies": {
     "@kitconcept/button-block-core": "workspace:^",
-    "@kitconcept/volto-bm3-compat": "1.0.0-alpha.1",
+    "@kitconcept/volto-bm3-compat": "workspace:^",
     "@plone/components": "workspace:*"
   },
   "peerDependencies": {
