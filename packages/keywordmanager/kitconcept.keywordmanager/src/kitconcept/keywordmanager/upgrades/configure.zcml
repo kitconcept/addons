@@ -1,0 +1,20 @@
+<configure
+    xmlns="http://namespaces.zope.org/zope"
+    xmlns:genericsetup="http://namespaces.zope.org/genericsetup"
+    >
+
+  <genericsetup:upgradeSteps
+      profile="kitconcept.keywordmanager:default"
+      source="1000"
+      destination="1001"
+      >
+    <genericsetup:upgradeDepends
+        title="Add control panel for keyword manager settings"
+        import_steps="controlpanel plone.app.registry"
+        />
+  </genericsetup:upgradeSteps>
+
+
+  <!-- -*- extra stuff goes here -*- -->
+
+</configure>

@@ -1,0 +1,8 @@
+<configure xmlns="http://namespaces.zope.org/zope">
+
+  <permission
+      id="kitconcept.keywordmanager.ManageKeywords"
+      title="kitconcept.keywordmanager: Manage Keywords"
+      />
+
+</configure>
