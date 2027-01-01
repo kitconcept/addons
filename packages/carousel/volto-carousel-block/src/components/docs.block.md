@@ -38,7 +38,9 @@ Each item in `columns` has these fields.
     {
       "@id": "3f9c1a7e-2b4d-4e8a-9c1f-6d2b8a5e7f10",
       "@type": "teaser",
-      "href": [{ "@id": "/news/annual-report-2025", "title": "Annual Report 2025" }]
+      "href": [
+        { "@id": "/news/annual-report-2025", "title": "Annual Report 2025" }
+      ]
     },
     {
       "@id": "9a2e4c6b-1d3f-4a5b-8c7d-0e9f1a2b3c4d",

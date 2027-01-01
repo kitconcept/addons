@@ -17,7 +17,7 @@ One repository for all kitconcept add-ons, for Volto and Plone Aurora, as their 
 
 ## What works
 
-Button, Slider, Heading, Separator (Volto and Aurora), Contact (Volto and Python), bm3-compat, Introduction, Banner and Infobox (Volto). Both apps build. Lint, unit, backend and browser tests pass, and all images build.
+Button, Slider, Heading, Separator (Volto and Aurora), Contact (Volto and Python), bm3-compat, Introduction, Banner, Infobox and Carousel (Volto). Both apps build. Lint, unit, backend and browser tests pass, and all images build.
 
 Changed in comparison with the published packages, each with a news fragment: the Button view, the Slider carousel and arrows, the Banner settings without VLT, and the error handling of the contact form.
 
@@ -81,7 +81,7 @@ The order of the Volto parts, agreed with the maintainer:
 | 2 | Introduction (done) | no | 2 | No add-on: a native Plate block. The text converts already, as a paragraph | S |
 | 3 | Banner (done) | no | 1 | Simple shared view, image and text fields | S |
 | 4 | Infobox (done) | no | 3, in Playwright | No add-on: a native Plate block | S |
-| 5 | Carousel | no | 1 | Share the Embla logic; replace Volto's Teaser body | M |
+| 5 | Carousel (done) | no | 1 | Share the Embla logic; replace Volto's Teaser body | M |
 | 6 | Highlight | no | 1 | Rich text plus fields: its own editor node and a migration, plus image upload and a colour picker that Aurora lacks | M–L |
 | 7 | Iframe | no | 1 | In https://github.com/kitconcept/volto-iframe-block/pull/21, which is open: agree with its author first | S |
 | 8 | Timeline | no | 1 | Not assessed. It also has a template for the listing block | S |

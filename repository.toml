@@ -116,6 +116,18 @@ mode = "trusted"
 
 [[package]]
 type = "node-volto"
+name = "@kitconcept/volto-carousel-block"
+path = "packages/carousel/volto-carousel-block"
+code_path = "src"
+changelog = "packages/carousel/volto-carousel-block/CHANGELOG.md"
+towncrier.settings = "packages/carousel/volto-carousel-block/towncrier.toml"
+apps = ["volto"]
+
+[package.publishing]
+mode = "trusted"
+
+[[package]]
+type = "node-volto"
 name = "@kitconcept/volto-heading-block"
 path = "packages/heading/volto-heading-block"
 code_path = "src"
