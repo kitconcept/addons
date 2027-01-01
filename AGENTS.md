@@ -77,7 +77,7 @@ Always check a page in the running app after a change in a core, a dependency or
   - `volto/pnpm-workspace.yaml` sets `dedupeInjectedDeps: false` and `syncInjectedDepsAfterScripts`. pnpm ignores a change there until the lock file is regenerated.
   - `aurora/cores.ts` makes Vite process the cores and what they depend on.
   - After you add or change a core, test each app with the *other* one installed last.
-- **Cores** import neither Volto, Aurora, `react-intl`, Redux nor Semantic UI. They get data, translated strings, and link and image components as props, and support React 18 and 19.
+- **Cores** import neither Volto, Aurora, `react-intl`, Redux nor Semantic UI. They get data, translated strings, and link and image components as props, and support React 18 and 19. Their build writes one file per source file (`unbundle` in `tsdown.config.ts`), and `exports` has `./*`. Keep both: without them, no project can shadow a part of the core, or wrap the original.
 - **Aurora loses Volto content.** A Volto block type that Aurora doesn't know disappears when the page is converted, for good once someone saves it. Blocks with a `value` array keep only their text. Register the block or a migration (`somersaultBlockMigration`), and test it with data that Volto saved. Examples: `packages/heading/aurora-heading-block/config/`, `packages/button/aurora-button-block/config/`.
 - **Native first.** If Aurora has the feature, such as headings and separators, write a migration and settings, not a block.
 - **Styles.** Much of the CSS of the Volto add-ons lives in `@kitconcept/volto-light-theme` (VLT). In the plain Volto app here, some blocks look unstyled. That is not a bug of the block. Aurora packages bring their own CSS.
