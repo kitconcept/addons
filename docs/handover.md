@@ -16,7 +16,7 @@ One repository for all kitconcept add-ons, for Volto and Plone Aurora, as their 
 
 ## What works
 
-Button, Slider, Heading, Separator (Volto and Aurora) and Contact (Volto and Python), and bm3-compat (Volto). Both apps build. Lint, unit, backend and browser tests pass, and all images build.
+Button, Slider, Heading, Separator (Volto and Aurora), Contact (Volto and Python), bm3-compat and Introduction (Volto). Both apps build. Lint, unit, backend and browser tests pass, and all images build.
 
 Changed in comparison with the published packages, each with a news fragment: the Button view, the Slider carousel and arrows, and the error handling of the contact form.
 
@@ -77,7 +77,7 @@ The order of the Volto parts, agreed with the maintainer:
 | | Add-on | Python | Old browser tests | Aurora part | Size |
 | --- | --- | --- | --- | --- | --- |
 | 1 | bm3-compat (done) | no | 1 | None, see below | S |
-| 2 | Introduction | no | 2 | Text converts already, but needs an intro style | S |
+| 2 | Introduction (done) | no | 2 | Text converts already, but needs an intro style | S |
 | 3 | Banner | no | 1 | Simple shared view, image and text fields | S |
 | 4 | Infobox | no | 3, in Playwright | Rich text plus fields: its own editor node and a migration | M |
 | 5 | Carousel | no | 1 | Share the Embla logic; replace Volto's Teaser body | M |

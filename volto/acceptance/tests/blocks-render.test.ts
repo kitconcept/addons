@@ -12,6 +12,13 @@ test('Volto shows the blocks', async ({ page }) => {
   });
   await page.goto('/blocks-page');
 
+  const introduction = page.locator('.block.introduction');
+  await expect(introduction).toHaveText(
+    'Welcome to our services, see the overview.',
+  );
+  await expect(
+    introduction.getByRole('link', { name: 'overview' }),
+  ).toHaveAttribute('href', '/overview');
   await expect(
     page.getByRole('heading', { level: 3, name: 'Our services' }),
   ).toBeVisible();
