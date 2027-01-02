@@ -20,11 +20,11 @@ test('An editor adds a timeline with three items', async ({ page }) => {
   ];
   for (const [index, [time, content]] of items.entries()) {
     await page.getByRole('button', { name: 'Add Timeline' }).click();
-    const list = page.locator('.objectlist-widget .accordion');
+    const list = page.locator('.object-list-widget');
     await expect(
-      list.locator('.title.active .accordion-title-wrapper'),
+      list.locator('.olw-item-wrapper.active .olw-item-title'),
     ).toHaveText(`Timeline #${index + 1}`);
-    const item = list.locator('.content.active');
+    const item = list.locator('.olw-item-content.active');
     await item.getByRole('textbox', { name: 'Title' }).fill(time);
     await item.getByRole('textbox', { name: 'Description' }).fill(content);
   }

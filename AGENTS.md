@@ -23,7 +23,7 @@ Its GitHub repository is https://github.com/kitconcept/addons, which is public. 
 | Path | What |
 | --- | --- |
 | `packages/<addon>/` | The published packages |
-| `volto/` | Volto app, React 18, port 3000 |
+| `volto/` | Volto app with Volto Light Theme, React 18, port 3000 |
 | `aurora/` | Plone Aurora app, React 19, port 3100 |
 | `backend/` | Demo Plone with the sites `volto` and `aurora`, port 8080, never published |
 | `acceptance/volto-blocks.json` | A page saved by Volto that both apps must show |
@@ -80,6 +80,9 @@ Always check a page in the running app after a change in a core, a dependency or
 - **Cores** import neither Volto, Aurora, `react-intl`, Redux nor Semantic UI. They get data, translated strings, and link and image components as props, and support React 18 and 19. Their build writes one file per source file (`unbundle` in `tsdown.config.ts`), and `exports` has `./*`. Keep both: without them, no project can shadow a part of the core, or wrap the original.
 - **Aurora loses Volto content.** A Volto block type that Aurora doesn't know disappears when the page is converted, for good once someone saves it. Blocks with a `value` array keep only their text. Register the block or a migration (`somersaultBlockMigration`), and test it with data that Volto saved. Examples: `packages/heading/aurora-heading-block/config/`, `packages/button/aurora-button-block/config/`.
 - **Native first.** If Aurora has the feature, such as headings and separators, write a migration and settings, not a block.
-- **Styles.** Much of the CSS of the Volto add-ons lives in `@kitconcept/volto-light-theme` (VLT). In the plain Volto app here, some blocks look unstyled. That is not a bug of the block. Aurora packages bring their own CSS.
+- **Volto Light Theme (VLT)** is the baseline of the Volto add-ons, and the distributions build on both. The Volto app here loads the published `@kitconcept/volto-light-theme`, at the version pinned in `volto/package.json`, last, as the distributions do.
+  - A Volto add-on may import from VLT. Then it has VLT in its `peerDependencies`. A core never does, because Aurora uses it too.
+  - VLT needs no add-on to run, except `volto-bm3-compat`. Keep it that way.
+  - VLT changes settings of some add-ons and replaces widgets, such as the list editor and the color picker. Much of the CSS of the add-ons lives there too. Aurora packages bring their own CSS.
 - **Python packages** need a section in `backend/mx.ini` named like the folder. The README lists the other places.
 - **Mail.** Plone needs a sender address, or the contact form returns a 500.

@@ -21,6 +21,8 @@ The kitconcept add-ons for Volto and Plone Aurora in one repository, with the re
 
 `volto-bm3-compat`, which some of the Volto blocks use, is for Volto only.
 
+The Volto add-ons build on [Volto Light Theme](https://github.com/kitconcept/volto-light-theme), which stays in its own repository. The Volto app here loads its published version.
+
 See [docs/handover.md](docs/handover.md) for the state and the next steps, and [AGENTS.md](AGENTS.md) for the checks and the traps.
 
 ## Develop
@@ -63,7 +65,7 @@ These steps are for a block. For another kind of add-on, leave out `-block`, and
 1. Add `packages/<name>/volto-<name>-block` and `packages/<name>/aurora-<name>-block`. Their Vitest, ESLint and TypeScript configurations extend the ones of the apps.
 2. Add its host-neutral parts, if any, to a core of its own, `packages/<name>/<name>-block-core`, so that a site installs only the blocks it uses. The add-ons that use a core set `injected` for it in `dependenciesMeta`, in Volto only.
 3. If the block needs a backend, add `packages/<name>/kitconcept.<name>block`, a Python package of its own. It needs a section in `backend/mx.ini`, a `COPY` in both Dockerfiles in `backend/`, its profile in the acceptance settings (`backend/Dockerfile.acceptance` and `backend/Makefile`), and a dependency in `backend/pyproject.toml`. It goes to PyPI, with the version of the others.
-4. Add each package to the dependencies of its app, and to `repository.toml`. Add Volto packages and cores also to the `overrides` in `volto/pnpm-workspace.yaml`, as the distributions do, so that pnpm never installs a published copy of them.
+4. Add each package to the dependencies of its app, and to `repository.toml`. A Volto add-on that imports from Volto Light Theme has it in its `peerDependencies`. Add Volto packages and cores also to the `overrides` in `volto/pnpm-workspace.yaml`, as the distributions do, so that pnpm never installs a published copy of them.
 5. Add an example to `acceptance/volto-blocks.json`, which both apps test.
 
 Scripts, workspaces, container images and workflows find the packages by these names.

@@ -14,6 +14,7 @@ One repository for all kitconcept add-ons, for Volto and Plone Aurora, as their 
 - The contact block has no Aurora part for now.
 - Introduction and Infobox have no Aurora add-on. By their nature they are text, so in Aurora they become native Plate blocks.
 - Keep the git history of each add-on.
+- Volto Light Theme (VLT) stays in its own repository. It is the baseline of the Volto add-ons, so the Volto app here loads its published version, and the add-ons are no longer tested without it.
 
 ## What works
 
@@ -21,7 +22,7 @@ Button, Slider, Heading, Separator, Iframe (Volto and Aurora), Contact and Keywo
 
 Changed in comparison with the published packages, each with a news fragment: the Button view, the Slider carousel and arrows, the Banner settings without VLT, and the error handling of the contact form.
 
-Seen in the plain Volto app, not fixed:
+Seen before the Volto app loaded VLT, not fixed:
 
 - The Separator's group, `teasers`, is not in the block chooser, so editors find it only under "Most used". The published 5.1.0 has the same group, and neither Volto nor VLT defines it.
 - From the second slide on, the Slider's "Previous slide" arrow covers part of the "Source" button of an empty slide. The published 7.2.0 has the same arrow styles. Not checked with VLT.
@@ -43,6 +44,7 @@ Moving a published add-on later works the same way: import first, then change th
 | | Version |
 | --- | --- |
 | Volto | 19.9.0 |
+| Volto Light Theme | 8.3.2 |
 | pnpm in `volto/` | 12.30.1 |
 | Vitest | 4, as Aurora already used |
 | Plone | 6.2.4 |
@@ -88,7 +90,7 @@ The order of the Volto parts, agreed with the maintainer:
 | 9 | Maintenance Banner (postponed, see below) | yes | 6 | Not assessed. Not a block: a slot above the header, and a control panel | S |
 | 10 | Keyword Manager (done) | yes | 1 | Not assessed. Not a block: a control panel | M |
 | 11 | DSGVO Banner (done) | no | 1 | A rewrite without Redux and Semantic UI; consent also covers Aurora's Maps and Video | L |
-| 12 | Logos | no | 2 | The view comes from VLT (`LogosContainer`); move it into the core | M |
+| 12 | Logos | no | 2 | The view comes from VLT (`LogosContainer`); move it into a core when Aurora gets this block | M |
 | 13 | Calendar | no | 10 | Needs a search block in Aurora (https://github.com/plone/aurora/issues/41) | XL |
 
 What to know before moving them:
@@ -96,10 +98,9 @@ What to know before moving them:
 - **Vitest.** The shared configuration resolves `react-intl` from the add-on, so an add-on that doesn't use it needs it in its `devDependencies`, as bm3-compat has.
 - **bm3-compat is for Volto only.** It bridges Volto's block models, and Aurora doesn't need it. Only `volto-*` packages may depend on it, with `workspace:^`, as Button does, and Banner, Carousel and Infobox will. Its `BlockWrapper` stays in their Volto view: the cores render only what goes inside it, and never import it.
 - **READMEs.** The old release script copied the README of the repository into the package, and the package's `.gitignore` hides it. For each add-on, remove that line and bring the user documentation, the upgrade guide and the credits of the sponsors into the package.
-- **The old test apps often load VLT**, and the Volto app here doesn't. An add-on may rely on settings that only VLT makes, as Banner did with `config.blocks.widths`: add and edit its block in the app here.
 - **Maintenance Banner** waits for two pull requests in its old repository: https://github.com/kitconcept/volto-maintenance-banner/pull/4 and https://github.com/kitconcept/volto-maintenance-banner/pull/5. Each needs a fix first, see the comments there.
 - **DSGVO Banner** covers every page until the visitor answers it. The browser tests start with the cookie `confirm_cookies`, set in `volto/acceptance/tests/test.ts`.
-- **Logos and Calendar import from VLT**, which the Volto app here doesn't have.
+- **Logos and Calendar import from VLT:** Logos the component `LogosContainer`, Calendar `Card` and `DefaultSummary`. They keep these imports, with VLT in their `peerDependencies`.
 - **Timeline:** its `assets/` folder, with a video of 22.5 MB, was left out of the import. The README shows the screenshot from the old repository.
 - **Iframe:** `kitconcept.intranet` shadows `helpers/isValidUrl.js`, so that file has to keep its path. Its packages brought their Storybook stories and guides (`*.stories.*` and `.storybook/`), but this repository has no Storybook that shows them. The old repository has one for each app, in `volto/.storybook` and `aurora/.storybook`. Whether to bring them, for all add-ons, is the maintainer's decision.
 
@@ -118,6 +119,7 @@ Publishing is off. When the maintainer wants it on:
 Also for the maintainer to decide:
 
 - **The version.** repoplone gives all packages one version, and npm refuses a lower one as an update. The highest published so far is 7.2.0, of the Slider, so the first shared version has to be 8.0.0 or higher.
+- **A release of VLT right after the first one here.** VLT 8.3.2 asks for `@kitconcept/volto-bm3-compat` `^1.0.0-alpha.1`, which the first shared version doesn't match. Without a new VLT, a site without an override installs bm3-compat twice.
 - **Trusted publishing** on npm and PyPI for each package, and an environment called `release` on GitHub. New npm packages (`*-core`, `aurora-*`) may need a first manual publish.
 - **What happens to the old repositories and their open issues.**
 

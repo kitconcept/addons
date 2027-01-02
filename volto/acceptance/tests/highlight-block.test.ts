@@ -38,11 +38,11 @@ test('An editor adds a highlight with an image, texts, a button and a color', as
   await expect(button).toBeChecked();
   await page.locator('#field-buttonText').fill('read more');
 
-  // The theme turns the chosen color into CSS, which plain Volto doesn't.
-  const color = page.getByRole('button', { name: 'Sky Blue' });
-  await expect(color).not.toHaveClass(/active/);
-  await color.click();
-  await expect(color).toHaveClass(/active/);
+  const color = page.getByRole('radio', { name: 'Sky Blue' });
+  await expect(color).not.toBeChecked();
+  // The input of the color is hidden, its swatch is what an editor clicks
+  await page.locator('.color-swatch-widget .highlight-custom-color-3').click();
+  await expect(color).toBeChecked();
 
   const expectContent = async () => {
     await expectLoaded(highlight.locator('.highlight-image-wrapper > img'));
@@ -52,6 +52,10 @@ test('An editor adds a highlight with an image, texts, a button and a color', as
     ).toBeVisible();
     await expect(highlight.getByText('Description Text')).toBeVisible();
     await expect(highlight.getByText('read more')).toBeVisible();
+    await expect(highlight.locator('.highlight-description')).toHaveCSS(
+      'background-color',
+      'rgb(145, 201, 250)',
+    );
   };
   await expectContent();
   await save(page);
@@ -60,5 +64,5 @@ test('An editor adds a highlight with an image, texts, a button and a color', as
 
   await editDocument(page, '/document');
   await title.click();
-  await expect(color).toHaveClass(/active/);
+  await expect(color).toBeChecked();
 });
