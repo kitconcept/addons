@@ -11,6 +11,14 @@ export const test = base.extend<TestFixtures>({
     async ({ page, request }, use) => {
       await teardown(request);
       await setup(request);
+      // The DSGVO Banner covers the page until the visitor has answered it.
+      await page.context().addCookies([
+        {
+          name: 'confirm_cookies',
+          value: '1',
+          url: process.env.FRONTEND_URL || 'http://localhost:3000',
+        },
+      ]);
 
       try {
         await use();
