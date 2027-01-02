@@ -36,10 +36,10 @@ async function addCarousel(page: Page) {
 
 /** Five items, two of them visible at a time. */
 async function fillCarousel(page: Page) {
-  const columns = page.locator('.objectlist-widget');
+  const columns = page.locator('.object-list-widget');
   // A new item opens, and choosing its target fills the open item
   await columns.getByRole('button', { name: 'Add item' }).click();
-  const items = columns.locator('.accordion .title');
+  const items = columns.locator('.olw-item-title-bar');
   await expect(items).toHaveCount(5);
   await chooseTarget(page, TITLE);
   for (let i = 0; i < 4; i++) {
@@ -86,9 +86,7 @@ test('An editor adds a carousel, and hides the descriptions later', async ({
   await expect(carousel.locator('h2.headline')).toHaveText('Carousel Block');
   await expect(teasers).toHaveCount(5);
   await expectLoaded(teasers.first().locator('.image-wrapper img'));
-  await expect(
-    teasers.first().getByRole('heading', { name: TITLE }),
-  ).toBeVisible();
+  await expect(teasers.first().locator('.title')).toHaveText(TITLE);
   await expect(teasers.first().getByText(DESCRIPTION)).toBeVisible();
   await expect(teasers.first().getByRole('link')).toHaveAttribute(
     'href',
@@ -100,9 +98,7 @@ test('An editor adds a carousel, and hides the descriptions later', async ({
     .locator('.block-editor-carousel')
     .click({ position: { x: 1, y: 1 } });
   await hide.check({ force: true });
-  await expect(
-    teasers.first().getByRole('heading', { name: TITLE }),
-  ).toBeVisible();
+  await expect(teasers.first().locator('.title')).toHaveText(TITLE);
   await expect(carousel.getByText(DESCRIPTION)).toHaveCount(0);
   await save(page);
   await expect(teasers).toHaveCount(5);
@@ -133,14 +129,6 @@ test('The arrows and dots of a carousel move it', async ({ page }) => {
     }),
   });
   await page.goto('/saved');
-  // The theme lays out the items in a row, which plain Volto doesn't.
-  await page.addStyleTag({
-    content: `
-      .carousel-viewport { overflow: hidden; }
-      .carousel-container { display: flex; }
-      .carousel-container .block.teaser { flex: 0 0 50%; }
-    `,
-  });
 
   const teasers = page.locator('.block.carousel .block.teaser');
   const dots = page.getByRole('button', { name: 'Go to slide' });

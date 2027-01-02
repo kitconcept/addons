@@ -41,6 +41,7 @@ test('Volto shows the blocks', async ({ page }) => {
     /has--flagColor--slider-custom-color-2/,
   );
   const slides = page.locator('.slider-slide');
+  await slides.nth(0).scrollIntoViewIfNeeded();
   await expect(slides.nth(0)).toBeInViewport();
   await page.getByRole('button', { name: 'Next slide' }).click();
   await expect(slides.nth(1)).toBeInViewport();

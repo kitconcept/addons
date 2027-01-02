@@ -28,17 +28,25 @@ test('An editor adds a heading', async ({ page }) => {
   ).toBeVisible();
 });
 
-test('An editor chooses the level of a heading', async ({ page }) => {
-  const editable = await addHeading(page);
-  await page
-    .locator('#sidebar-properties .field-wrapper-tag .react-select__control')
-    .click();
-  await page
-    .locator('.react-select__option')
-    .getByText('h3', { exact: true })
-    .click();
+// Volto Light Theme allows only h2, so its sites offer no choice. The unit tests
+// of the add-on cover the choice of other levels.
+test('An editor keeps the level of a saved heading', async ({ page }) => {
+  await createContent(page, {
+    contentType: 'Document',
+    contentId: 'document',
+    contentTitle: 'Document',
+    bodyModifier: (body) => ({
+      ...body,
+      blocks: { heading: { '@type': 'heading', heading: 'Our', tag: 'h3' } },
+      blocks_layout: { items: ['heading'] },
+    }),
+  });
+  await login(page);
+  await editDocument(page, '/document');
+  const editable = page.locator('.block.heading .editable');
   await editable.click();
-  await editable.pressSequentially('Our services');
+  await editable.press('End');
+  await editable.pressSequentially(' services');
   await save(page);
   await page.goto('/document');
 
