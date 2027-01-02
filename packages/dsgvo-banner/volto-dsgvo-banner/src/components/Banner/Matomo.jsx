@@ -7,20 +7,17 @@ const Matomo = ({ matomoTracker }) => {
   const [cookies] = useCookies();
   const confirmTracking = !!Number(cookies.confirm_tracking);
   const settings = useSettings();
-  let tracker;
+  const urlBase = settings.tracker?.urlBase;
+  const siteId = settings.tracker?.id;
 
-  if (__CLIENT__) {
-    tracker = new matomoTracker.default({
-      urlBase: settings.tracker?.urlBase,
-      siteId: settings.tracker?.id,
-    });
-  }
-
+  // Creating the tracker loads Matomo's script, which sets a cookie, so it has
+  // to wait for the consent.
   useEffect(() => {
     if (confirmTracking) {
+      const tracker = new matomoTracker.default({ urlBase, siteId });
       tracker.trackPageView();
     }
-  }, [tracker, confirmTracking]);
+  }, [confirmTracking, matomoTracker, urlBase, siteId]);
 
   return null;
 };
