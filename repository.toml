@@ -128,6 +128,18 @@ mode = "trusted"
 
 [[package]]
 type = "node-volto"
+name = "@kitconcept/volto-dsgvo-banner"
+path = "packages/dsgvo-banner/volto-dsgvo-banner"
+code_path = "src"
+changelog = "packages/dsgvo-banner/volto-dsgvo-banner/CHANGELOG.md"
+towncrier.settings = "packages/dsgvo-banner/volto-dsgvo-banner/towncrier.toml"
+apps = ["volto"]
+
+[package.publishing]
+mode = "trusted"
+
+[[package]]
+type = "node-volto"
 name = "@kitconcept/volto-heading-block"
 path = "packages/heading/volto-heading-block"
 code_path = "src"

@@ -293,6 +293,7 @@ overrides:
   '@kitconcept/volto-button-block': workspace:*
   '@kitconcept/volto-carousel-block': workspace:*
   '@kitconcept/volto-contact-block': workspace:*
+  '@kitconcept/volto-dsgvo-banner': workspace:*
   '@kitconcept/volto-heading-block': workspace:*
   '@kitconcept/volto-highlight-block': workspace:*
   '@kitconcept/volto-iframe-block': workspace:*
@@ -332,6 +333,9 @@ importers:
       '@kitconcept/volto-contact-block':
         specifier: workspace:*
         version: link:../packages/contact/volto-contact-block
+      '@kitconcept/volto-dsgvo-banner':
+        specifier: workspace:*
+        version: link:../packages/dsgvo-banner/volto-dsgvo-banner
       '@kitconcept/volto-heading-block':
         specifier: workspace:*
         version: link:../packages/heading/volto-heading-block
@@ -598,6 +602,55 @@ importers:
       react-intl:
         specifier: ^3.12.1
         version: 3.12.1(@types/react@18.3.33)(react@18.2.0)
+    devDependencies:
+      '@plone/registry':
+        specifier: workspace:*
+        version: link:../../../volto/core/packages/registry
+      '@plone/scripts':
+        specifier: workspace:*
+        version: link:../../../volto/core/packages/scripts
+      '@plone/types':
+        specifier: workspace:*
+        version: link:../../../volto/core/packages/types
+      '@testing-library/react':
+        specifier: ^16.2.0
+        version: 16.3.3(@testing-library/dom@10.4.0)(@types/react-dom@18.3.7(@types/react@18.3.33))(@types/react@18.3.33)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
+      '@types/react':
+        specifier: ^18.3.1
+        version: 18.3.33
+      '@types/react-dom':
+        specifier: ^18.3.1
+        version: 18.3.7(@types/react@18.3.33)
+      typescript:
+        specifier: ^5.7.3
+        version: 5.9.3
+      vitest:
+        specifier: 'catalog:'
+        version: 4.1.12(@types/node@24.19.5)(@vitest/coverage-v8@4.1.12)(@vitest/ui@4.1.12)(jsdom@28.1.0(@noble/hashes@1.8.2)(supports-color@8.1.1))(vite@6.4.6(@types/node@24.19.5)(jiti@2.7.0)(less@3.13.1)(lightningcss@1.33.0)(sass@1.58.0)(terser@5.51.3)(yaml@2.9.1))
+
+  ../packages/dsgvo-banner/volto-dsgvo-banner:
+    dependencies:
+      '@datapunt/matomo-tracker-js':
+        specifier: 0.5.1
+        version: 0.5.1
+      react:
+        specifier: ^18.2.0
+        version: 18.2.0
+      react-dom:
+        specifier: ^18.2.0
+        version: 18.2.0(react@18.2.0)
+      react-ga4:
+        specifier: ^2.1.0
+        version: 2.1.0
+      react-intl:
+        specifier: ^3.12.1
+        version: 3.12.1(@types/react@18.3.33)(react@18.2.0)
+      react-redux:
+        specifier: 8.1.2
+        version: 8.1.2(@types/react-dom@18.3.7(@types/react@18.3.33))(@types/react@18.3.33)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(redux@4.2.1)
+      react-router-dom:
+        specifier: 5.2.0
+        version: 5.2.0(react@18.2.0)
     devDependencies:
       '@plone/registry':
         specifier: workspace:*
@@ -3147,6 +3200,9 @@ packages:
     engines: {node: '>=18'}
     peerDependencies:
       postcss-selector-parser: ^7.0.0
+
+  '@datapunt/matomo-tracker-js@0.5.1':
+    resolution: {integrity: sha512-9/MW9vt/BA5Db7tO6LqCeQKtuvBNjyq51faF3AzUmPMlYsJCnASIxcut3VqJKiribhUoey7aYbPIYuj9x4DLPA==}
 
   '@discoveryjs/json-ext@0.5.7':
     resolution: {integrity: sha512-dBVuXR082gk3jsFp7Rd/JI4kytwGHecnCoTtXFb7DB6CNHp4rg5k1bhg0nWdLGLnOV71lmDzGQaLMy8iPLY0pw==}
@@ -9878,6 +9934,9 @@ packages:
   react-fast-compare@3.2.4:
     resolution: {integrity: sha512-YbkgZfjvuokdt6zR8Oki8Bt4QXAZim/9HKSUr5J23GVyX2o8sYD/JlKSFrJvEFIPjotWvkGY7DgUS+udyr8cEw==}
 
+  react-ga4@2.1.0:
+    resolution: {integrity: sha512-ZKS7PGNFqqMd3PJ6+C2Jtz/o1iU9ggiy8Y8nUeksgVuvNISbmrQtJiZNvC/TjDsqD0QlU5Wkgs7i+w9+OjHhhQ==}
+
   react-image-gallery@1.2.7:
     resolution: {integrity: sha512-ts7yMWykvZhslGMuvVAUk7a1dJIx9QtIwK6Clv8dOGxPsJid92FRrLvXbZDvkYcUyj48sHalnBhqU6mZNCB2jg==}
     peerDependencies:
@@ -12782,6 +12841,8 @@ snapshots:
   '@csstools/selector-specificity@5.0.0(postcss-selector-parser@7.2.1)':
     dependencies:
       postcss-selector-parser: 7.2.1
+
+  '@datapunt/matomo-tracker-js@0.5.1': {}
 
   '@discoveryjs/json-ext@0.5.7': {}
 
@@ -20030,6 +20091,8 @@ snapshots:
   react-fast-compare@2.0.4: {}
 
   react-fast-compare@3.2.4: {}
+
+  react-ga4@2.1.0: {}
 
   react-image-gallery@1.2.7(react@18.2.0):
     dependencies:

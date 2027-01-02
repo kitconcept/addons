@@ -1,6 +1,6 @@
 # Handover
 
-State on 2027-01-01. Update this file when a step is done, and remove it when all are.
+State on 2027-01-02. Update this file when a step is done, and remove it when all are. The checklist of what is done and left is in https://github.com/kitconcept/addons/issues/19.
 
 ## Goal
 
@@ -17,7 +17,7 @@ One repository for all kitconcept add-ons, for Volto and Plone Aurora, as their 
 
 ## What works
 
-Button, Slider, Heading, Separator, Iframe (Volto and Aurora), Contact and Keyword Manager (Volto and Python), bm3-compat, Introduction, Banner, Infobox, Carousel, Highlight and Timeline (Volto). Both apps build. Lint, unit, backend and browser tests pass, and all images build.
+Button, Slider, Heading, Separator, Iframe (Volto and Aurora), Contact and Keyword Manager (Volto and Python), bm3-compat, Introduction, Banner, Infobox, Carousel, Highlight, Timeline and DSGVO Banner (Volto). Both apps build. Lint, unit, backend and browser tests pass, and all images build.
 
 Changed in comparison with the published packages, each with a news fragment: the Button view, the Slider carousel and arrows, the Banner settings without VLT, and the error handling of the contact form.
 
@@ -87,7 +87,7 @@ The order of the Volto parts, agreed with the maintainer:
 | 8 | Timeline (done) | no | 1 | Not assessed. It also has a template for the listing block | S |
 | 9 | Maintenance Banner (postponed, see below) | yes | 6 | Not assessed. Not a block: a slot above the header, and a control panel | S |
 | 10 | Keyword Manager (done) | yes | 1 | Not assessed. Not a block: a control panel | M |
-| 11 | DSGVO Banner | no | 1 | A rewrite without Redux and Semantic UI; consent also covers Aurora's Maps and Video | L |
+| 11 | DSGVO Banner (done) | no | 1 | A rewrite without Redux and Semantic UI; consent also covers Aurora's Maps and Video | L |
 | 12 | Logos | no | 2 | The view comes from VLT (`LogosContainer`); move it into the core | M |
 | 13 | Calendar | no | 10 | Needs a search block in Aurora (https://github.com/plone/aurora/issues/41) | XL |
 
@@ -98,6 +98,7 @@ What to know before moving them:
 - **READMEs.** The old release script copied the README of the repository into the package, and the package's `.gitignore` hides it. For each add-on, remove that line and bring the user documentation, the upgrade guide and the credits of the sponsors into the package.
 - **The old test apps often load VLT**, and the Volto app here doesn't. An add-on may rely on settings that only VLT makes, as Banner did with `config.blocks.widths`: add and edit its block in the app here.
 - **Maintenance Banner** waits for two pull requests in its old repository: https://github.com/kitconcept/volto-maintenance-banner/pull/4 and https://github.com/kitconcept/volto-maintenance-banner/pull/5. Each needs a fix first, see the comments there.
+- **DSGVO Banner** covers every page until the visitor answers it. The browser tests start with the cookie `confirm_cookies`, set in `volto/acceptance/tests/test.ts`.
 - **Logos and Calendar import from VLT**, which the Volto app here doesn't have.
 - **Timeline:** its `assets/` folder, with a video of 22.5 MB, was left out of the import. The README shows the screenshot from the old repository.
 - **Iframe:** `kitconcept.intranet` shadows `helpers/isValidUrl.js`, so that file has to keep its path. Its packages brought their Storybook stories and guides (`*.stories.*` and `.storybook/`), but this repository has no Storybook that shows them. The old repository has one for each app, in `volto/.storybook` and `aurora/.storybook`. Whether to bring them, for all add-ons, is the maintainer's decision.
