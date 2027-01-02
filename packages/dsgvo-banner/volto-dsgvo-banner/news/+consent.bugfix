@@ -1,0 +1,1 @@
+Load the scripts of Google Analytics and Matomo only after the visitor has agreed to tracking. Before, both loaded with the page, and Matomo set its `_pk_id` cookie. See https://github.com/kitconcept/volto-dsgvo-banner/issues/35.

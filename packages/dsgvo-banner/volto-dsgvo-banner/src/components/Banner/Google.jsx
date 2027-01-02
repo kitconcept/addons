@@ -11,18 +11,8 @@ const Google = ({ reactGa }) => {
   const settings = useSettings();
 
   const trackingId = settings.tracker?.id;
-  const gaOptions = settings.tracker?.gaOptions || {};
-  const gtagOptions = settings.tracker?.gtagOptions || {};
-
-  if (__CLIENT__) {
-    reactGa.default.initialize([
-      {
-        trackingId,
-        gaOptions,
-        gtagOptions,
-      },
-    ]);
-  }
+  const gaOptions = settings.tracker?.gaOptions;
+  const gtagOptions = settings.tracker?.gtagOptions;
 
   useEffect(() => {
     if (confirmTracking) {
@@ -34,6 +24,20 @@ const Google = ({ reactGa }) => {
       removeCookie('_gid');
     }
   }, [confirmTracking, removeCookie, trackingId]);
+
+  // Initializing loads Google's scripts, so it has to wait for the consent. The
+  // library does it only once, however often this runs.
+  useEffect(() => {
+    if (confirmTracking) {
+      reactGa.default.initialize([
+        {
+          trackingId,
+          gaOptions: gaOptions || {},
+          gtagOptions: gtagOptions || {},
+        },
+      ]);
+    }
+  }, [confirmTracking, reactGa, trackingId, gaOptions, gtagOptions]);
 
   useEffect(() => {
     if (confirmTracking) {
