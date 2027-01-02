@@ -18,7 +18,7 @@ One repository for all kitconcept add-ons, for Volto and Plone Aurora, as their 
 
 ## What works
 
-Button, Slider, Heading, Separator, Iframe (Volto and Aurora), Contact and Keyword Manager (Volto and Python), bm3-compat, Introduction, Banner, Infobox, Carousel, Highlight, Timeline and DSGVO Banner (Volto). Both apps build. Lint, unit, backend and browser tests pass, and all images build.
+Button, Slider, Heading, Separator, Iframe (Volto and Aurora), Contact and Keyword Manager (Volto and Python), bm3-compat, Introduction, Banner, Infobox, Carousel, Highlight, Timeline, DSGVO Banner and Logos (Volto). Both apps build. Lint, unit, backend and browser tests pass, and all images build.
 
 Changed in comparison with the published packages, each with a news fragment: the Button view, the Slider carousel and arrows, the Banner settings without VLT, and the error handling of the contact form.
 
@@ -90,7 +90,7 @@ The order of the Volto parts, agreed with the maintainer:
 | 9 | Maintenance Banner (postponed, see below) | yes | 6 | Not assessed. Not a block: a slot above the header, and a control panel | S |
 | 10 | Keyword Manager (done) | yes | 1 | Not assessed. Not a block: a control panel | M |
 | 11 | DSGVO Banner (done) | no | 1 | A rewrite without Redux and Semantic UI; consent also covers Aurora's Maps and Video | L |
-| 12 | Logos | no | 2 | The view comes from VLT (`LogosContainer`); move it into a core when Aurora gets this block | M |
+| 12 | Logos (done) | no | 2 | The view comes from VLT (`LogosContainer`); move it into a core when Aurora gets this block | M |
 | 13 | Calendar | no | 10 | Needs a search block in Aurora (https://github.com/plone/aurora/issues/41) | XL |
 
 What to know before moving them:

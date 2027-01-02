@@ -261,6 +261,18 @@ mode = "trusted"
 
 [[package]]
 type = "node-volto"
+name = "@kitconcept/volto-logos-block"
+path = "packages/logos/volto-logos-block"
+code_path = "src"
+changelog = "packages/logos/volto-logos-block/CHANGELOG.md"
+towncrier.settings = "packages/logos/volto-logos-block/towncrier.toml"
+apps = ["volto"]
+
+[package.publishing]
+mode = "trusted"
+
+[[package]]
+type = "node-volto"
 name = "@kitconcept/volto-separator-block"
 path = "packages/separator/volto-separator-block"
 code_path = "src"
