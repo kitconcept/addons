@@ -38,6 +38,7 @@ overrides:
   '@kitconcept/volto-infobox-block': 'workspace:*'
   '@kitconcept/volto-introduction-block': 'workspace:*'
   '@kitconcept/volto-keywordmanager': 'workspace:*'
+  '@kitconcept/volto-logos-block': 'workspace:*'
   '@kitconcept/volto-separator-block': 'workspace:*'
   '@kitconcept/volto-slider-block': 'workspace:*'
   '@kitconcept/volto-timeline-block': 'workspace:*'

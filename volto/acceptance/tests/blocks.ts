@@ -53,12 +53,19 @@ export async function save(page: Page) {
   await expect(page).toHaveURL(contentURL.toString());
 }
 
-/** Picks the target of the item that is open in the sidebar. */
-export async function chooseTarget(page: Page, title: string) {
+/**
+ * Picks the target of the item that is open in the sidebar, or the content of
+ * another of its fields. `field` is the name and the position of the field.
+ */
+export async function chooseTarget(
+  page: Page,
+  title: string,
+  field = 'href-0',
+) {
   // Only the fields of the open item are visible
   await page
     .locator(
-      '.objectbrowser-field[aria-labelledby^="fieldset-default-field-label-href-0-"]:visible',
+      `.objectbrowser-field[aria-labelledby^="fieldset-default-field-label-${field}-"]:visible`,
     )
     .getByRole('button', { name: 'Open object browser' })
     .click();
